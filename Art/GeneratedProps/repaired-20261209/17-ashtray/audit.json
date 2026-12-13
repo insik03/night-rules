@@ -1,0 +1,35 @@
+{
+  "id": "17-ashtray",
+  "name": "금속 재떨이",
+  "target_cm": [
+    25,
+    25,
+    60
+  ],
+  "source_raw_cm": [
+    48.216,
+    47.928,
+    100.0
+  ],
+  "after_cm": [
+    25.0,
+    24.85,
+    51.85
+  ],
+  "method": "uniform_fit",
+  "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+  "within_target_envelope": true,
+  "exact_target_dimensions": false,
+  "parts": [
+    "SM_17_ashtray"
+  ],
+  "triangles": 9953,
+  "detail": {},
+  "source_sha256": "b8ef2e9ce26fa16b53cccc7a6b50ab1f938ca68aab5a22692b0411403b73e352",
+  "runtime_applied": true,
+  "credits_spent": 0,
+  "runtime_imported": true,
+  "runtime_review_verified": true,
+  "runtime_report": "runtime/verification.json",
+  "runtime_status": "world_placed"
+}

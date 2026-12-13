@@ -1,0 +1,466 @@
+[
+  {
+    "id": "05-dish-rack",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          42.095,
+          30.0,
+          16.945
+        ],
+        "max_export_error_cm": 0.0004,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          42.095,
+          30.0,
+          16.945
+        ],
+        "max_export_error_cm": 0.0004,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "07-detergent",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          14.0,
+          7.28,
+          25.52
+        ],
+        "max_export_error_cm": 0.0001,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          14.0,
+          7.28,
+          25.52
+        ],
+        "max_export_error_cm": 0.0001,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "08-storage-box",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [
+        {
+          "part": "SM_CartonFlapY-1",
+          "rotation_degrees": 105.0,
+          "sample_vertex_travel_cm": 0.508
+        },
+        {
+          "part": "SM_CartonFlapY1",
+          "rotation_degrees": -105.0,
+          "sample_vertex_travel_cm": 30.943
+        },
+        {
+          "part": "SM_CartonFlapX-1",
+          "rotation_degrees": -105.0,
+          "sample_vertex_travel_cm": 0.405
+        },
+        {
+          "part": "SM_CartonFlapX1",
+          "rotation_degrees": 105.0,
+          "sample_vertex_travel_cm": 22.931
+        }
+      ],
+      "interior_floor_z_cm": 0.5,
+      "glb": {
+        "meshes": 5,
+        "dimensions_cm": [
+          60.0,
+          40.0,
+          50.0
+        ],
+        "max_export_error_cm": 0.0,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 5,
+        "dimensions_cm": [
+          60.0,
+          40.0,
+          50.0
+        ],
+        "max_export_error_cm": 0.0,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "09-mop",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          28.671,
+          12.0,
+          131.148
+        ],
+        "max_export_error_cm": 0.0005,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          28.671,
+          12.0,
+          131.148
+        ],
+        "max_export_error_cm": 0.0005,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "11-sneakers",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 2,
+        "dimensions_cm": [
+          25.0,
+          30.0,
+          10.908
+        ],
+        "max_export_error_cm": 0.0001,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 2,
+        "dimensions_cm": [
+          25.0,
+          30.0,
+          10.908
+        ],
+        "max_export_error_cm": 0.0001,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "12-crate",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          55.0,
+          35.0,
+          30.0
+        ],
+        "max_export_error_cm": 0.0,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          55.0,
+          35.0,
+          30.0
+        ],
+        "max_export_error_cm": 0.0,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "13-ac-unit",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          80.0,
+          32.0,
+          55.0
+        ],
+        "max_export_error_cm": 0.0001,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          80.0,
+          32.0,
+          55.0
+        ],
+        "max_export_error_cm": 0.0001,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "14-meter-box",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [
+        {
+          "part": "SM_MeterDoor",
+          "rotation_degrees": 105.0,
+          "sample_vertex_travel_cm": 53.831
+        }
+      ],
+      "open_door_center_access_clear": true,
+      "glb": {
+        "meshes": 2,
+        "dimensions_cm": [
+          45.0,
+          22.0,
+          65.0
+        ],
+        "max_export_error_cm": 0.0,
+        "materials": 3,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 2,
+        "dimensions_cm": [
+          45.0,
+          22.0,
+          65.0
+        ],
+        "max_export_error_cm": 0.0,
+        "materials": 3,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "15-vent-cap",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          45.0,
+          44.431,
+          60.0
+        ],
+        "max_export_error_cm": 0.0005,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          45.0,
+          44.431,
+          60.0
+        ],
+        "max_export_error_cm": 0.0005,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "16-trash-bag",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          50.59,
+          45.0,
+          32.472
+        ],
+        "max_export_error_cm": 0.0004,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          50.59,
+          45.0,
+          32.472
+        ],
+        "max_export_error_cm": 0.0004,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "17-ashtray",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          25.0,
+          24.85,
+          51.85
+        ],
+        "max_export_error_cm": 0.0005,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          25.0,
+          24.85,
+          51.85
+        ],
+        "max_export_error_cm": 0.0005,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "18-water-tank",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          106.692,
+          120.0,
+          129.672
+        ],
+        "max_export_error_cm": 0.0003,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          106.692,
+          120.0,
+          129.672
+        ],
+        "max_export_error_cm": 0.0003,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "19-neighbor-house",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          611.058,
+          513.599,
+          340.003
+        ],
+        "max_export_error_cm": 0.0003,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          611.058,
+          513.599,
+          340.003
+        ],
+        "max_export_error_cm": 0.0003,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "20-retaining-wall",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          200.0,
+          30.0,
+          200.0
+        ],
+        "max_export_error_cm": 0.0,
+        "materials": 2,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          200.0,
+          30.0,
+          200.0
+        ],
+        "max_export_error_cm": 0.0,
+        "materials": 2,
+        "uv_present": true
+      }
+    }
+  },
+  {
+    "id": "A04",
+    "source_unchanged": true,
+    "checks": {
+      "motion": [],
+      "glb": {
+        "meshes": 1,
+        "dimensions_cm": [
+          141.749,
+          55.983,
+          109.999
+        ],
+        "max_export_error_cm": 0.0003,
+        "materials": 1,
+        "uv_present": true
+      },
+      "fbx": {
+        "meshes": 1,
+        "dimensions_cm": [
+          141.749,
+          55.983,
+          109.999
+        ],
+        "max_export_error_cm": 0.0003,
+        "materials": 1,
+        "uv_present": true
+      }
+    }
+  }
+]

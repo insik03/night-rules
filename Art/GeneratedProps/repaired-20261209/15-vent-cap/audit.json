@@ -1,0 +1,45 @@
+{
+  "id": "15-vent-cap",
+  "name": "환기 덕트 캡",
+  "target_cm": [
+    45,
+    45,
+    60
+  ],
+  "source_raw_cm": [
+    99.695,
+    98.433,
+    100.0
+  ],
+  "after_cm": [
+    45.0,
+    44.431,
+    60.0
+  ],
+  "method": "extend_straight_pipe",
+  "note": "상부 캡과 받침 크기는 유지하고 직선 덕트 구간만 연장. 높이 60cm, 지름은 45cm 이내.",
+  "within_target_envelope": true,
+  "exact_target_dimensions": false,
+  "parts": [
+    "SM_15_vent_cap"
+  ],
+  "triangles": 10218,
+  "detail": {
+    "pipe_edit": {
+      "axis": 2,
+      "old_cm": 45.13767063617706,
+      "new_cm": 60.0,
+      "preserved_end_bands_cm": [
+        8.0,
+        27.137670636177063
+      ]
+    }
+  },
+  "source_sha256": "074e129d08cd37b194656c5ce9b3ead787987dac75b821f8ef89664104ed3b2e",
+  "runtime_applied": true,
+  "credits_spent": 0,
+  "runtime_imported": true,
+  "runtime_review_verified": true,
+  "runtime_report": "runtime/verification.json",
+  "runtime_status": "world_placed"
+}

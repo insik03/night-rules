@@ -1,0 +1,113 @@
+{
+  "id": "14-meter-box",
+  "name": "전기 계량기함",
+  "target_cm": [
+    45,
+    22,
+    65
+  ],
+  "source_raw_cm": [
+    61.636,
+    51.031,
+    100.0
+  ],
+  "after_cm": [
+    45.0,
+    22.0,
+    65.0
+  ],
+  "method": "rebuild_enclosure_retain_front",
+  "note": "45×22×65cm 외함·내부 패널 재제작. 기존 창·잠금장치가 있는 전면을 별도 문으로 보존하고 우측 힌지 추가. 문 열림 105도.",
+  "within_target_envelope": true,
+  "exact_target_dimensions": true,
+  "parts": [
+    "SM_MeterEnclosure",
+    "SM_MeterDoor"
+  ],
+  "triangles": 4944,
+  "detail": {},
+  "source_sha256": "551785fe2b672eb52edfa7b9e8447c96571d08176b6c9baaf2313d1f72b77fd7",
+  "runtime_applied": false,
+  "credits_spent": 0,
+  "motion_samples": [
+    {
+      "frame": 1,
+      "assembly_cm": [
+        45.0,
+        22.0,
+        65.0
+      ],
+      "leaf_origins_m": [
+        [
+          0.2035723775625229,
+          -0.1120000034570694,
+          0.32499998807907104
+        ]
+      ]
+    },
+    {
+      "frame": 16,
+      "assembly_cm": [
+        45.0,
+        33.0,
+        65.0
+      ],
+      "leaf_origins_m": [
+        [
+          0.2035723775625229,
+          -0.1120000034570694,
+          0.32499998807907104
+        ]
+      ]
+    },
+    {
+      "frame": 31,
+      "assembly_cm": [
+        45.0,
+        53.73,
+        65.0
+      ],
+      "leaf_origins_m": [
+        [
+          0.2035723775625229,
+          -0.1120000034570694,
+          0.32499998807907104
+        ]
+      ]
+    },
+    {
+      "frame": 46,
+      "assembly_cm": [
+        45.0,
+        62.482,
+        65.0
+      ],
+      "leaf_origins_m": [
+        [
+          0.2035723775625229,
+          -0.1120000034570694,
+          0.32499998807907104
+        ]
+      ]
+    },
+    {
+      "frame": 61,
+      "assembly_cm": [
+        52.704,
+        63.259,
+        65.0
+      ],
+      "leaf_origins_m": [
+        [
+          0.2035723775625229,
+          -0.1120000034570694,
+          0.32499998807907104
+        ]
+      ]
+    }
+  ],
+  "runtime_imported": true,
+  "runtime_review_verified": true,
+  "runtime_report": "runtime/verification.json",
+  "runtime_status": "review_only_pending_placement"
+}

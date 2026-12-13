@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-09",
+  "engine": "UE5.8",
+  "source": "packaged Windows executable",
+  "exe_sha256": "326ff03ab72b7da66ccdfef9f3627eb3b6d62fa20235b0a9c3378ecd584c3400",
+  "tests": {
+    "NRRepairedAssetsTest": {
+      "failures": 0,
+      "pass_checks": 75
+    },
+    "NRRecentAssetsTest": {
+      "failures": 0,
+      "pass_checks": 89
+    },
+    "NRArchitectureTest": {
+      "failures": 0,
+      "pass_checks": 1080
+    }
+  },
+  "world_placements": {
+    "08-storage-box": "2층 (-200, -810, 320.2) / 3층 (-200, -810, 640.2), yaw 0°",
+    "09-mop": "1층 창고 (-440, -620, 0.2), yaw 0°",
+    "12-crate": "1층 창고 (-90, -850, 0.2), yaw 0°",
+    "13-ac-unit": "외벽 (800, -927, 120), yaw 180°",
+    "15-vent-cap": "옥상 (2650, -740, 960.2), yaw 0°",
+    "16-trash-bag": "외부 (450, 600), 실제 바닥 충돌면 +0.2cm",
+    "17-ashtray": "외부 (3200, 850), 실제 바닥 충돌면 +0.2cm"
+  },
+  "review_only": [
+    "05-dish-rack",
+    "07-detergent",
+    "11-sneakers",
+    "14-meter-box",
+    "18-water-tank",
+    "19-neighbor-house",
+    "20-retaining-wall",
+    "A04"
+  ],
+  "screenshots": [
+    "carton-closed-map.png",
+    "carton-open-map.png",
+    "meter-closed-review.png",
+    "meter-open-review.png",
+    "crate-map.png",
+    "mop-map.png",
+    "vent-roof-map.png",
+    "ac-exterior-map.png",
+    "trash-map.png",
+    "ashtray-map.png",
+    "crate-review.png"
+  ],
+  "generation_credits": 0,
+  "all_game_qa_complete": false
+}

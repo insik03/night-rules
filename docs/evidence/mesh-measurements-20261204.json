@@ -1,0 +1,1934 @@
+[
+  {
+    "dimensions_cm": [
+      32.0,
+      31.308,
+      31.522
+    ],
+    "min_cm": [
+      -16.0,
+      -15.654,
+      0.0
+    ],
+    "max_cm": [
+      16.0,
+      15.654,
+      31.522
+    ],
+    "triangles": 5999,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Bucket.fbx",
+    "name": "SM_RA_Bucket",
+    "sha256": "263478c52a0d27990a0d8629bdecdb504fb8d3baeb434a7573f1015e2a80c97a",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      80.0,
+      37.213,
+      105.102
+    ],
+    "min_cm": [
+      -40.0,
+      -18.607,
+      0.0
+    ],
+    "max_cm": [
+      40.0,
+      18.607,
+      105.102
+    ],
+    "triangles": 14000,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Cabinet.fbx",
+    "name": "SM_RA_Cabinet",
+    "sha256": "be0252cbfb422e5e84c4cbcbbf00d9c9081dcbb2782c43a2961d6b9e525d49d9",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      264.0,
+      55.0,
+      75.0
+    ],
+    "min_cm": [
+      -132.0,
+      -27.5,
+      0.0
+    ],
+    "max_cm": [
+      132.0,
+      27.5,
+      75.0
+    ],
+    "triangles": 972,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_DeskBody.fbx",
+    "name": "SM_RA_DeskBody",
+    "sha256": "78917d7b1894c810aa1a5252c484f439592ebe9f2acd789fe9be51bb077b14c9",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      34.3,
+      50.4,
+      31.2
+    ],
+    "min_cm": [
+      94.25,
+      -29.6,
+      5.5
+    ],
+    "max_cm": [
+      128.55,
+      20.8,
+      36.7
+    ],
+    "triangles": 864,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Drawer1.fbx",
+    "name": "SM_RA_Drawer1",
+    "sha256": "6b8c82bf116a8006f27ebe1da659c879cf87a10be122d87e38468d18ebdecbd1",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      34.3,
+      50.4,
+      15.9
+    ],
+    "min_cm": [
+      94.25,
+      -29.6,
+      37.3
+    ],
+    "max_cm": [
+      128.55,
+      20.8,
+      53.2
+    ],
+    "triangles": 864,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Drawer2.fbx",
+    "name": "SM_RA_Drawer2",
+    "sha256": "e79e5fea46a465090afb4963833c23779a8076138af38fd5c60f97c65385e242",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      34.3,
+      50.4,
+      16.3
+    ],
+    "min_cm": [
+      94.25,
+      -29.6,
+      53.8
+    ],
+    "max_cm": [
+      128.55,
+      20.8,
+      70.1
+    ],
+    "triangles": 864,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Drawer3.fbx",
+    "name": "SM_RA_Drawer3",
+    "sha256": "3868b4ed7b4d59fafab3422b37edcd9b19ba7893acb9f9f0cb9117f52d47a0ba",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      4418.0,
+      1148.0,
+      960.0
+    ],
+    "min_cm": [
+      -509.0,
+      -239.0,
+      0.0
+    ],
+    "max_cm": [
+      3909.0,
+      909.0,
+      960.0
+    ],
+    "triangles": 25518,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_ExteriorSkin.fbx",
+    "name": "SM_RA_ExteriorSkin",
+    "sha256": "1bb5260568160e8c73124c3607fae41a290350df8252232200930066a52d8830",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      36.967,
+      28.872,
+      55.0
+    ],
+    "min_cm": [
+      -18.484,
+      -14.436,
+      0.0
+    ],
+    "max_cm": [
+      18.484,
+      14.436,
+      55.0
+    ],
+    "triangles": 10000,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_LaundryBasket.fbx",
+    "name": "SM_RA_LaundryBasket",
+    "sha256": "675501962f6a44580ea1ac9de7b803d07fe8a0b61c0f91b4ef22df6d8426824a",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      30.167,
+      32.0,
+      23.035
+    ],
+    "min_cm": [
+      -15.084,
+      -16.0,
+      0.0
+    ],
+    "max_cm": [
+      15.084,
+      16.0,
+      23.035
+    ],
+    "triangles": 11998,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_RiceCooker.fbx",
+    "name": "SM_RA_RiceCooker",
+    "sha256": "fc7036d91e59e316641b0c4612c6ff95903440e2b8cc39cf9a3857ed42778e08",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      37.095,
+      70.0,
+      70.288
+    ],
+    "min_cm": [
+      -18.547,
+      -35.0,
+      0.0
+    ],
+    "max_cm": [
+      18.547,
+      35.0,
+      70.288
+    ],
+    "triangles": 18000,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Toilet.fbx",
+    "name": "SM_RA_Toilet",
+    "sha256": "fd185f8cc08a08934376fc52245e5fb0d6ad2e67e9539347b8902e51edcdec08",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      26.998,
+      27.283,
+      40.0
+    ],
+    "min_cm": [
+      -13.499,
+      -13.641,
+      0.0
+    ],
+    "max_cm": [
+      13.499,
+      13.641,
+      40.0
+    ],
+    "triangles": 6000,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Trashcan.fbx",
+    "name": "SM_RA_Trashcan",
+    "sha256": "e3f68409511ae57511dc3f07ba41f2b419a278dc331fdf35ea10e9ee44f548b7",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      49.684,
+      47.583,
+      85.0
+    ],
+    "min_cm": [
+      -24.842,
+      -23.791,
+      0.0
+    ],
+    "max_cm": [
+      24.842,
+      23.791,
+      85.0
+    ],
+    "triangles": 18000,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Washbasin.fbx",
+    "name": "SM_RA_Washbasin",
+    "sha256": "ec82ae0d9dd8b5418df94a6e364953107328f4d4e219100c04e387c1557fbe7a",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      65.0,
+      65.589,
+      83.59
+    ],
+    "min_cm": [
+      -32.5,
+      -32.794,
+      0.0
+    ],
+    "max_cm": [
+      32.5,
+      32.794,
+      83.59
+    ],
+    "triangles": 16000,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Washer.fbx",
+    "name": "SM_RA_Washer",
+    "sha256": "5d196365017b5aab34d81eb38d539291470eb94ef90dbe3c81d3670c10afb4d6",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      88.062,
+      194.988,
+      26.947
+    ],
+    "min_cm": [
+      -44.093,
+      -97.466,
+      0.032
+    ],
+    "max_cm": [
+      43.968,
+      97.522,
+      26.979
+    ],
+    "triangles": 14998,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_Bedding.fbx",
+    "name": "SM_GP_Bedding",
+    "sha256": "aa97d2ef4091f5718aaee0b5239d6c3df242d8f781765383dfaa7792c5dd0886",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      90.0,
+      197.0,
+      31.0
+    ],
+    "min_cm": [
+      -45.0,
+      -98.5,
+      0.0
+    ],
+    "max_cm": [
+      45.0,
+      98.5,
+      31.0
+    ],
+    "triangles": 60,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_BedSupport.fbx",
+    "name": "SM_GP_BedSupport",
+    "sha256": "5f9ab200ac5aa3db50afc4a45910d1efa15b7d13c5219ed50be9b829adbde11a",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      29.559,
+      20.728,
+      19.858
+    ],
+    "min_cm": [
+      -14.831,
+      -10.257,
+      -0.542
+    ],
+    "max_cm": [
+      14.728,
+      10.471,
+      19.316
+    ],
+    "triangles": 5624,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_Books.fbx",
+    "name": "SM_GP_Books",
+    "sha256": "5a34c62e4b6b2f427a6b41e2d1ed45e0411818e19e799d9da52a88aac2351f52",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      49.52,
+      54.351,
+      79.991
+    ],
+    "min_cm": [
+      -24.767,
+      -27.166,
+      0.013
+    ],
+    "max_cm": [
+      24.753,
+      27.185,
+      80.004
+    ],
+    "triangles": 9000,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_Chair.fbx",
+    "name": "SM_GP_Chair",
+    "sha256": "c09f17f6afdee4d9f473a13256d2b8c8a54bce3fb44bd3b3326b8791bb24f5db",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      32.208,
+      19.063,
+      109.973
+    ],
+    "min_cm": [
+      -16.102,
+      -9.54,
+      0.009
+    ],
+    "max_cm": [
+      16.106,
+      9.523,
+      109.982
+    ],
+    "triangles": 16000,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_Shower.fbx",
+    "name": "SM_GP_Shower",
+    "sha256": "70c5d2b3626b1a987abcc2b201fd4acdad8b717fa733dd87018f1e8aab5a5cbe",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      119.985,
+      57.711,
+      99.959
+    ],
+    "min_cm": [
+      -59.996,
+      -27.643,
+      0.0
+    ],
+    "max_cm": [
+      59.989,
+      30.068,
+      99.959
+    ],
+    "triangles": 9654,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_SinkBody.001.fbx",
+    "name": "SM_GP_SinkBody.001",
+    "sha256": "142622c8fee8486cac1ed63a67b5fa0644db3673b33f4d8956276118013804a5",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      119.985,
+      57.711,
+      99.959
+    ],
+    "min_cm": [
+      -59.996,
+      -27.643,
+      0.0
+    ],
+    "max_cm": [
+      59.989,
+      30.068,
+      99.959
+    ],
+    "triangles": 9654,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_SinkBody.fbx",
+    "name": "SM_GP_SinkBody",
+    "sha256": "46759b0c44e4ffafb74018d32d57a1ef5e4dd999932197b734ba003e98610afb",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      59.596,
+      7.491,
+      63.0
+    ],
+    "min_cm": [
+      -1.8,
+      -7.491,
+      18.5
+    ],
+    "max_cm": [
+      57.796,
+      0.0,
+      81.5
+    ],
+    "triangles": 1854,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_SinkLeft.fbx",
+    "name": "SM_GP_SinkLeft",
+    "sha256": "995cc31a66cd505e87a14a62b36af00f7bf954bc090df8705d78bb5a48190152",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      59.437,
+      7.5,
+      63.0
+    ],
+    "min_cm": [
+      -57.789,
+      -7.5,
+      18.5
+    ],
+    "max_cm": [
+      1.648,
+      0.0,
+      81.5
+    ],
+    "triangles": 1129,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_SinkRight.fbx",
+    "name": "SM_GP_SinkRight",
+    "sha256": "cf1f3d9f413b49ba5e2c65724b6a4f931965efa3cdfab58e29bea371ecbdd27b",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      24.371,
+      28.0,
+      6.931
+    ],
+    "min_cm": [
+      -12.185,
+      -13.992,
+      0.002
+    ],
+    "max_cm": [
+      12.186,
+      14.008,
+      6.933
+    ],
+    "triangles": 4000,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_Slippers.fbx",
+    "name": "SM_GP_Slippers",
+    "sha256": "7718edd619aa9d6ed51359f9f3515656f50a1cb0068366c3c415d97dd18f596c",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      80.0,
+      195.0,
+      70.0
+    ],
+    "min_cm": [
+      -40.0,
+      -97.5,
+      0.0
+    ],
+    "max_cm": [
+      40.0,
+      97.5,
+      70.0
+    ],
+    "triangles": 18000,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_BedFrame.fbx",
+    "name": "SM_CP_BedFrame",
+    "sha256": "d7bbc1a09613bfcd7cfa9f16b9d4efb81cd795b509b7d4d4e914d5349e626dac",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      7.5,
+      4.0,
+      4.0
+    ],
+    "min_cm": [
+      -3.713,
+      -2.0,
+      0.0
+    ],
+    "max_cm": [
+      3.787,
+      2.0,
+      4.0
+    ],
+    "triangles": 6000,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_Cartridge.fbx",
+    "name": "SM_CP_Cartridge",
+    "sha256": "43301da451692b09fd5cf1a5d61a72e70609c78bb0aeda5160c08ed92fe05edc",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      32.0,
+      30.0,
+      30.0
+    ],
+    "min_cm": [
+      -16.0,
+      -15.0,
+      0.0
+    ],
+    "max_cm": [
+      16.0,
+      15.0,
+      30.0
+    ],
+    "triangles": 14000,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_CRT.fbx",
+    "name": "SM_CP_CRT",
+    "sha256": "e6dfceb5d57552c6894345fdf14e4cdb51e74fbbfc5cb08c542e261ea3221f72",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      264.0,
+      55.0,
+      75.0
+    ],
+    "min_cm": [
+      -132.0,
+      -27.5,
+      0.0
+    ],
+    "max_cm": [
+      132.0,
+      27.5,
+      75.0
+    ],
+    "triangles": 18642,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_DeskBody.fbx",
+    "name": "SM_CP_DeskBody",
+    "sha256": "e2c52ac77d56863f8678071b18f1d22a6e165b861ad87e4c45cb1d70208bdb9d",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      78.0,
+      7.5,
+      200.0
+    ],
+    "min_cm": [
+      0.104,
+      -3.75,
+      0.5
+    ],
+    "max_cm": [
+      78.104,
+      3.75,
+      200.5
+    ],
+    "triangles": 37346,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_Door.fbx",
+    "name": "SM_CP_Door",
+    "sha256": "f7cfbb5bb05b0b7d18c2afe4ed5e85cb0065a6807401ff6f1c10382306c7a861",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      33.55,
+      47.343,
+      31.4
+    ],
+    "min_cm": [
+      95.55,
+      -26.543,
+      5.4
+    ],
+    "max_cm": [
+      129.1,
+      20.8,
+      36.8
+    ],
+    "triangles": 1524,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_Drawer1.fbx",
+    "name": "SM_CP_Drawer1",
+    "sha256": "8aa092d80badea4038640fb4d117004c741bcceb62579fc1745f24b998fb4f5f",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      33.55,
+      47.319,
+      16.1
+    ],
+    "min_cm": [
+      95.55,
+      -26.519,
+      37.2
+    ],
+    "max_cm": [
+      129.1,
+      20.8,
+      53.3
+    ],
+    "triangles": 1287,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_Drawer2.fbx",
+    "name": "SM_CP_Drawer2",
+    "sha256": "ed72b9931f31c49932679d4d3606e21a7a460da407ffa0f4536eda6b58e28f7d",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      33.55,
+      47.345,
+      16.5
+    ],
+    "min_cm": [
+      95.55,
+      -26.545,
+      53.7
+    ],
+    "max_cm": [
+      129.1,
+      20.8,
+      70.2
+    ],
+    "triangles": 1612,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_Drawer3.fbx",
+    "name": "SM_CP_Drawer3",
+    "sha256": "67dfd86376896c12d0fec162d7bb8dd8357744a9e5e9fb8f2a21693744cd2f74",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      25.0,
+      7.5,
+      7.5
+    ],
+    "min_cm": [
+      -12.546,
+      -3.75,
+      0.0
+    ],
+    "max_cm": [
+      12.454,
+      3.75,
+      7.5
+    ],
+    "triangles": 14000,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_Flashlight.fbx",
+    "name": "SM_CP_Flashlight",
+    "sha256": "11fd98e3ca29e3c3481d3e5a85eb5ad459ff32207bd3c078ec1d4a442323a111",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      61.983,
+      13.702,
+      50.5
+    ],
+    "min_cm": [
+      -60.192,
+      -13.452,
+      118.5
+    ],
+    "max_cm": [
+      1.791,
+      0.25,
+      169.0
+    ],
+    "triangles": 2109,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_FreezerDoor.fbx",
+    "name": "SM_CP_FreezerDoor",
+    "sha256": "2cbf429c035b54712bd32cccbb81076de353a9fedb5968df1b9d388b312ed6c6",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      62.0,
+      59.5,
+      169.927
+    ],
+    "min_cm": [
+      -31.0,
+      -27.0,
+      0.0
+    ],
+    "max_cm": [
+      31.0,
+      32.5,
+      169.927
+    ],
+    "triangles": 3491,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_FridgeBody.fbx",
+    "name": "SM_CP_FridgeBody",
+    "sha256": "68b6afbaad6d3df71a27fda4fddd5e1ccc5461f886ae149b770bfc9180787015",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      61.974,
+      13.75,
+      116.5
+    ],
+    "min_cm": [
+      -60.18,
+      -13.5,
+      2.0
+    ],
+    "max_cm": [
+      1.794,
+      0.25,
+      118.5
+    ],
+    "triangles": 7855,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_FridgeDoor.fbx",
+    "name": "SM_CP_FridgeDoor",
+    "sha256": "8584a1c63409e611cfa4a91193b45f8ec6f11c785be08c4b976eb37f8f642f72",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      32.0,
+      26.0,
+      14.0
+    ],
+    "min_cm": [
+      -16.0,
+      -13.0,
+      0.0
+    ],
+    "max_cm": [
+      16.0,
+      13.0,
+      14.0
+    ],
+    "triangles": 13999,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_Phone.fbx",
+    "name": "SM_CP_Phone",
+    "sha256": "d08193f081f21cfab96344996496536ee54dff7c96eaac831a72475cd4fa3181",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      150.0,
+      150.0,
+      75.0
+    ],
+    "min_cm": [
+      -75.0,
+      -75.0,
+      0.0
+    ],
+    "max_cm": [
+      75.0,
+      75.0,
+      75.0
+    ],
+    "triangles": 14000,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_RoundTable.fbx",
+    "name": "SM_CP_RoundTable",
+    "sha256": "21c514b0a4d624da5797eff10288a7324ea8ee88ba67e8c2ac8f698c3128dad6",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      45.0,
+      39.5,
+      174.977
+    ],
+    "min_cm": [
+      -22.5,
+      -17.0,
+      0.02
+    ],
+    "max_cm": [
+      22.5,
+      22.5,
+      174.997
+    ],
+    "triangles": 1258,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_WardrobeBody.fbx",
+    "name": "SM_CP_WardrobeBody",
+    "sha256": "e3791f03d8bfbdf070632640ab95f43b89d220ca48085ebbfa1affd14738ab97",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      44.991,
+      8.25,
+      169.9
+    ],
+    "min_cm": [
+      -43.199,
+      -8.0,
+      2.5
+    ],
+    "max_cm": [
+      1.792,
+      0.25,
+      172.4
+    ],
+    "triangles": 10565,
+    "mesh_objects": 1,
+    "file": "Art/CoreProps/v1/Unreal/SM_CP_WardrobeDoor.fbx",
+    "name": "SM_CP_WardrobeDoor",
+    "sha256": "922d86e24ac98f755c5611702ca69c228dbe7dc25b4c31f0c12cda7d58079123",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      50.0,
+      29.952,
+      32.0
+    ],
+    "min_cm": [
+      -25.0,
+      -14.976,
+      0.0
+    ],
+    "max_cm": [
+      25.0,
+      14.976,
+      32.0
+    ],
+    "triangles": 15997,
+    "mesh_objects": 1,
+    "file": "Art/GeneratedProps/approved-v2/Unreal/SM_AP_Toolbox.fbx",
+    "name": "SM_AP_Toolbox",
+    "sha256": "ad401aeae68b4f57da22c3eb83794dd651c285fd9f44397c0bb818bd7f6a2c4d",
+    "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+  },
+  {
+    "dimensions_cm": [
+      80.0,
+      20.5,
+      28.0
+    ],
+    "min_cm": [
+      -40.0,
+      -10.0,
+      0.0
+    ],
+    "max_cm": [
+      40.0,
+      10.5,
+      28.0
+    ],
+    "triangles": 132,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_AirCon.fbx",
+    "name": "SM_GS_AirCon",
+    "sha256": "9a22957c17dfe045f436c82e67ba8043c666a601f997dfedb31f74a2a4d78ba9"
+  },
+  {
+    "dimensions_cm": [
+      26.6,
+      4.2,
+      19.0
+    ],
+    "min_cm": [
+      -13.6,
+      -2.2,
+      -9.5
+    ],
+    "max_cm": [
+      13.0,
+      2.0,
+      9.5
+    ],
+    "triangles": 348,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_Binder.fbx",
+    "name": "SM_GS_Binder",
+    "sha256": "65c04cf3a0a2bba2b6991e1f341c2364ed68a626856976a7aac4464020bfa015"
+  },
+  {
+    "dimensions_cm": [
+      42.0,
+      10.0,
+      58.0
+    ],
+    "min_cm": [
+      -21.0,
+      -6.0,
+      -29.0
+    ],
+    "max_cm": [
+      21.0,
+      4.0,
+      29.0
+    ],
+    "triangles": 348,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_Breaker.fbx",
+    "name": "SM_GS_Breaker",
+    "sha256": "d98f7a1b73f816b65df007cde81a8f4283c27cf0aec5d8b06683e236da5ee2f5"
+  },
+  {
+    "dimensions_cm": [
+      100.0,
+      51.75,
+      160.0
+    ],
+    "min_cm": [
+      -50.0,
+      -25.0,
+      0.0
+    ],
+    "max_cm": [
+      50.0,
+      26.75,
+      160.0
+    ],
+    "triangles": 1836,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_Desk.fbx",
+    "name": "SM_GS_Desk",
+    "sha256": "9a7d57b735fc22425c039e7f014754505ded6514ffbf26950164d54fc281edfa"
+  },
+  {
+    "dimensions_cm": [
+      78.6,
+      15.0,
+      200.0
+    ],
+    "min_cm": [
+      -0.6,
+      -7.5,
+      0.5
+    ],
+    "max_cm": [
+      78.0,
+      7.5,
+      200.5
+    ],
+    "triangles": 1344,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_Door.fbx",
+    "name": "SM_GS_Door",
+    "sha256": "41155b5ea852b828b3325daa5c737b412c87791e2381d3b044bcc73f06ff6202"
+  },
+  {
+    "dimensions_cm": [
+      99.0,
+      14.4,
+      211.5
+    ],
+    "min_cm": [
+      -49.5,
+      -7.2,
+      0.0
+    ],
+    "max_cm": [
+      49.5,
+      7.2,
+      211.5
+    ],
+    "triangles": 1080,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_DoorFrame.fbx",
+    "name": "SM_GS_DoorFrame",
+    "sha256": "d688f51091661234c5bac9a659e87f6a7fc1138039f57b59ab534609aafe6c0d"
+  },
+  {
+    "dimensions_cm": [
+      15.0,
+      4.0,
+      4.0
+    ],
+    "min_cm": [
+      -7.5,
+      -2.0,
+      -2.0
+    ],
+    "max_cm": [
+      7.5,
+      2.0,
+      2.0
+    ],
+    "triangles": 228,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_Fuse.fbx",
+    "name": "SM_GS_Fuse",
+    "sha256": "8b1265d50b1170ff51c061e895caf378437252772b974568b287683fb8b0e41b"
+  },
+  {
+    "dimensions_cm": [
+      48.0,
+      3.8,
+      68.0
+    ],
+    "min_cm": [
+      -24.0,
+      -1.3,
+      -34.0
+    ],
+    "max_cm": [
+      24.0,
+      2.5,
+      34.0
+    ],
+    "triangles": 448,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_Hatch.fbx",
+    "name": "SM_GS_Hatch",
+    "sha256": "7209a5a22f6ba673edab64ca2fb31602f7f82c43c1099ac26dafc1b06f7e36f6"
+  },
+  {
+    "dimensions_cm": [
+      15.8,
+      4.5,
+      1.4
+    ],
+    "min_cm": [
+      -6.0,
+      -2.25,
+      -0.6
+    ],
+    "max_cm": [
+      9.8,
+      2.25,
+      0.8
+    ],
+    "triangles": 196,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_KeyTag.fbx",
+    "name": "SM_GS_KeyTag",
+    "sha256": "2626c7c4ef78bfeb2f8fa149368fbee6b5f10bba595f975ed1da5a0e0973ecfc"
+  },
+  {
+    "dimensions_cm": [
+      31.0,
+      22.5,
+      1.4
+    ],
+    "min_cm": [
+      -15.5,
+      -11.25,
+      0.0
+    ],
+    "max_cm": [
+      15.5,
+      11.25,
+      1.4
+    ],
+    "triangles": 552,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_Logbook.fbx",
+    "name": "SM_GS_Logbook",
+    "sha256": "799b1cf2146b343e05dc33403838b0458a9a5ce3763a66fd37fc2d2779089892"
+  },
+  {
+    "dimensions_cm": [
+      90.0,
+      25.0,
+      14.0
+    ],
+    "min_cm": [
+      -45.0,
+      -12.5,
+      -12.0
+    ],
+    "max_cm": [
+      45.0,
+      12.5,
+      2.0
+    ],
+    "triangles": 324,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_WallShelf.fbx",
+    "name": "SM_GS_WallShelf",
+    "sha256": "0855648a8d8636f620227e33a1ba2d74bf4af2a0fb217280d1e6a4a133cc5e78"
+  },
+  {
+    "dimensions_cm": [
+      90.466,
+      200.173,
+      120.148
+    ],
+    "min_cm": [
+      -45.233,
+      -100.086,
+      0.0
+    ],
+    "max_cm": [
+      45.233,
+      100.086,
+      120.148
+    ],
+    "triangles": 49990,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Bed.fbx",
+    "name": "SM_PH_Bed",
+    "sha256": "ec900ff5b842db66a04ef91a3eee822ea08a83f74e7eb2d9dc70cd54928891b8"
+  },
+  {
+    "dimensions_cm": [
+      48.0,
+      52.0,
+      88.0
+    ],
+    "min_cm": [
+      -24.0,
+      -26.0,
+      0.0
+    ],
+    "max_cm": [
+      24.0,
+      26.0,
+      88.0
+    ],
+    "triangles": 3356,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Chair.fbx",
+    "name": "SM_PH_Chair",
+    "sha256": "537e113b5864648fd0172fe0b5d9328538e07dce1bfafc001069f8f8972f0061"
+  },
+  {
+    "dimensions_cm": [
+      39.975,
+      35.019,
+      41.141
+    ],
+    "min_cm": [
+      -19.987,
+      -17.51,
+      0.0
+    ],
+    "max_cm": [
+      19.987,
+      17.51,
+      41.141
+    ],
+    "triangles": 2310,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_CRT.fbx",
+    "name": "SM_PH_CRT",
+    "sha256": "efe9aa0282d0cd0e7b75fed8cdde37b2f3118b43d43afd68f22d20b562347301"
+  },
+  {
+    "dimensions_cm": [
+      140.0,
+      65.0,
+      76.0
+    ],
+    "min_cm": [
+      -70.0,
+      -32.5,
+      0.0
+    ],
+    "max_cm": [
+      70.0,
+      32.5,
+      76.0
+    ],
+    "triangles": 6898,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Desk.fbx",
+    "name": "SM_PH_Desk",
+    "sha256": "fbafa0b4a0d90deebd1a0c3639f2fef0c7501e86c66f589d1351ed9ae9ec480f"
+  },
+  {
+    "dimensions_cm": [
+      140.0,
+      62.932,
+      76.0
+    ],
+    "min_cm": [
+      -70.0,
+      -30.432,
+      0.0
+    ],
+    "max_cm": [
+      70.0,
+      32.5,
+      76.0
+    ],
+    "triangles": 4690,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_DeskBody.fbx",
+    "name": "SM_PH_DeskBody",
+    "sha256": "98afb0d0ca5f19a6b8f4f499262465e026f2069698221ba665edcec3f9142fb2"
+  },
+  {
+    "dimensions_cm": [
+      28.793,
+      53.435,
+      15.627
+    ],
+    "min_cm": [
+      35.857,
+      -32.5,
+      53.111
+    ],
+    "max_cm": [
+      64.65,
+      20.935,
+      68.739
+    ],
+    "triangles": 368,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Drawer1.fbx",
+    "name": "SM_PH_Drawer1",
+    "sha256": "da5365a33abd63248cd1a3115285341bcaf13f8f1100f4f40b7ca281938140f6"
+  },
+  {
+    "dimensions_cm": [
+      28.793,
+      53.435,
+      15.627
+    ],
+    "min_cm": [
+      35.929,
+      -32.387,
+      37.34
+    ],
+    "max_cm": [
+      64.722,
+      21.049,
+      52.967
+    ],
+    "triangles": 368,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Drawer2.fbx",
+    "name": "SM_PH_Drawer2",
+    "sha256": "d9a2155d51473a7a1184a2bf6a779c2558653f0b4ee38f89b9d086e2ca0654f4"
+  },
+  {
+    "dimensions_cm": [
+      28.793,
+      53.435,
+      15.627
+    ],
+    "min_cm": [
+      35.848,
+      -32.187,
+      21.408
+    ],
+    "max_cm": [
+      64.642,
+      21.248,
+      37.035
+    ],
+    "triangles": 368,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Drawer3.fbx",
+    "name": "SM_PH_Drawer3",
+    "sha256": "791fdd41ddc311c6ed49458c93885319593f6b44d0a7eff1bfec32bf8f6e50bc"
+  },
+  {
+    "dimensions_cm": [
+      28.793,
+      53.435,
+      15.627
+    ],
+    "min_cm": [
+      -64.642,
+      -32.37,
+      52.819
+    ],
+    "max_cm": [
+      -35.848,
+      21.065,
+      68.446
+    ],
+    "triangles": 368,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Drawer4.fbx",
+    "name": "SM_PH_Drawer4",
+    "sha256": "d64d2c9fa166e6db76bb112bbc6341e6be205b737b08617556e76e097add0f66"
+  },
+  {
+    "dimensions_cm": [
+      28.793,
+      53.435,
+      15.627
+    ],
+    "min_cm": [
+      -64.636,
+      -32.187,
+      37.085
+    ],
+    "max_cm": [
+      -35.843,
+      21.248,
+      52.712
+    ],
+    "triangles": 368,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Drawer5.fbx",
+    "name": "SM_PH_Drawer5",
+    "sha256": "0bec0323b23ca3deb64a5735f080e0ddfd3c1207d7381d99a41ba664b896df98"
+  },
+  {
+    "dimensions_cm": [
+      28.793,
+      53.435,
+      15.627
+    ],
+    "min_cm": [
+      -64.642,
+      -32.187,
+      21.408
+    ],
+    "max_cm": [
+      -35.848,
+      21.248,
+      37.035
+    ],
+    "triangles": 368,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Drawer6.fbx",
+    "name": "SM_PH_Drawer6",
+    "sha256": "d7cd2ad6c761b281f671c9951c77763adc01bd800eb744c784938b4fae017773"
+  },
+  {
+    "dimensions_cm": [
+      27.996,
+      36.744,
+      65.925
+    ],
+    "min_cm": [
+      -13.998,
+      -18.372,
+      0.0
+    ],
+    "max_cm": [
+      13.998,
+      18.372,
+      65.925
+    ],
+    "triangles": 9913,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Extinguisher.fbx",
+    "name": "SM_PH_Extinguisher",
+    "sha256": "4e3820f9903a556b1fe1bc6a41def3e336150847e9a3332c82a7bdb9034b2c5a"
+  },
+  {
+    "dimensions_cm": [
+      22.0,
+      20.0,
+      28.0
+    ],
+    "min_cm": [
+      -11.0,
+      -10.0,
+      0.0
+    ],
+    "max_cm": [
+      11.0,
+      10.0,
+      28.0
+    ],
+    "triangles": 14838,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Kettle.fbx",
+    "name": "SM_PH_Kettle",
+    "sha256": "d3a213ffcd4ea9d833de95e8579ff0b8783d713afd242588728c26f4449320ae"
+  },
+  {
+    "dimensions_cm": [
+      52.0,
+      40.0,
+      32.0
+    ],
+    "min_cm": [
+      -26.0,
+      -20.0,
+      0.0
+    ],
+    "max_cm": [
+      26.0,
+      20.0,
+      32.0
+    ],
+    "triangles": 8120,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Microwave.fbx",
+    "name": "SM_PH_Microwave",
+    "sha256": "d811d30debfe9698bddf3c2bf30943c2abd2261f8e5751b4abed44d4a76393e8"
+  },
+  {
+    "dimensions_cm": [
+      30.0,
+      24.0,
+      18.0
+    ],
+    "min_cm": [
+      -15.0,
+      -12.0,
+      0.0
+    ],
+    "max_cm": [
+      15.0,
+      12.0,
+      18.0
+    ],
+    "triangles": 11416,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Pot.fbx",
+    "name": "SM_PH_Pot",
+    "sha256": "afbf64f74a935dd3bb15db5c5b945a0139a1b5d16e17e9d1aa2be5f3bb82bfb7"
+  },
+  {
+    "dimensions_cm": [
+      16.955,
+      55.367,
+      28.605
+    ],
+    "min_cm": [
+      -8.478,
+      -27.684,
+      0.0
+    ],
+    "max_cm": [
+      8.478,
+      27.684,
+      28.605
+    ],
+    "triangles": 13571,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_SecurityCamera.fbx",
+    "name": "SM_PH_SecurityCamera",
+    "sha256": "b22aabf23b354d4b34e436d6045ad8f9429d60c592a7fb07e7ba7dd6065dfcca"
+  },
+  {
+    "dimensions_cm": [
+      80.0,
+      35.0,
+      155.0
+    ],
+    "min_cm": [
+      -40.0,
+      -17.5,
+      0.0
+    ],
+    "max_cm": [
+      40.0,
+      17.5,
+      155.0
+    ],
+    "triangles": 8396,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Shelves.fbx",
+    "name": "SM_PH_Shelves",
+    "sha256": "3b2abf581f67ec9624167d1d0db3cb88e40570b243da754f79e67684533005ab"
+  },
+  {
+    "dimensions_cm": [
+      32.049,
+      4.722,
+      32.049
+    ],
+    "min_cm": [
+      -16.025,
+      -2.361,
+      0.0
+    ],
+    "max_cm": [
+      16.025,
+      2.361,
+      32.049
+    ],
+    "triangles": 3658,
+    "mesh_objects": 1,
+    "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_WallClock.fbx",
+    "name": "SM_PH_WallClock",
+    "sha256": "136751af80538ee9aa44ef7ad95cc74972090139f73a9181638bdc148f1fecd0"
+  },
+  {
+    "dimensions_cm": [
+      95.0,
+      195.0,
+      54.0
+    ],
+    "min_cm": [
+      -47.5,
+      -97.5,
+      9.0
+    ],
+    "max_cm": [
+      47.5,
+      97.5,
+      63.0
+    ],
+    "triangles": 432,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Bed.fbx",
+    "name": "SM_Bed",
+    "sha256": "83260f6936bd8f1100adc0babb13562a52ae19e28364dd36bf1e0f0f7a3d5d8a"
+  },
+  {
+    "dimensions_cm": [
+      20.75,
+      8.0,
+      7.0
+    ],
+    "min_cm": [
+      -9.0,
+      -4.0,
+      0.0
+    ],
+    "max_cm": [
+      11.75,
+      4.0,
+      7.0
+    ],
+    "triangles": 216,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Cartridge.fbx",
+    "name": "SM_Cartridge",
+    "sha256": "b8a6f57f9869e0dbe0e8b094052bc5fc818706cafbecf824c6e9ab6c93e13446"
+  },
+  {
+    "dimensions_cm": [
+      45.0,
+      45.0,
+      93.0
+    ],
+    "min_cm": [
+      -22.5,
+      -22.5,
+      0.0
+    ],
+    "max_cm": [
+      22.5,
+      22.5,
+      93.0
+    ],
+    "triangles": 648,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Chair.fbx",
+    "name": "SM_Chair",
+    "sha256": "f7547061f1d31d5bb75e572aec77dc71cf374283a40164555b229446e7a0b7d1"
+  },
+  {
+    "dimensions_cm": [
+      180.0,
+      65.0,
+      76.0
+    ],
+    "min_cm": [
+      -90.0,
+      -32.5,
+      0.0
+    ],
+    "max_cm": [
+      90.0,
+      32.5,
+      76.0
+    ],
+    "triangles": 540,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Desk.fbx",
+    "name": "SM_Desk",
+    "sha256": "796f876812ac5e30193ce00b821e3d967986d27b5b23574603e5e95d14287625"
+  },
+  {
+    "dimensions_cm": [
+      140.0,
+      80.0,
+      76.0
+    ],
+    "min_cm": [
+      -70.0,
+      -40.0,
+      0.0
+    ],
+    "max_cm": [
+      70.0,
+      40.0,
+      76.0
+    ],
+    "triangles": 540,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_DiningTable.fbx",
+    "name": "SM_DiningTable",
+    "sha256": "513ae907f3d46d7af075a91655ee40ad5f398e44ef6f7e72baff5cc4ff4c22a9"
+  },
+  {
+    "dimensions_cm": [
+      115.0,
+      11.0,
+      210.0
+    ],
+    "min_cm": [
+      -0.0,
+      -8.5,
+      0.0
+    ],
+    "max_cm": [
+      115.0,
+      2.5,
+      210.0
+    ],
+    "triangles": 216,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Door.fbx",
+    "name": "SM_Door",
+    "sha256": "0e12bc1d3f2c6f57e4b62c2899ed39ba498484f346e3f227052c0186a272ca97"
+  },
+  {
+    "dimensions_cm": [
+      130.0,
+      11.75,
+      220.0
+    ],
+    "min_cm": [
+      -65.0,
+      -9.0,
+      0.0
+    ],
+    "max_cm": [
+      65.0,
+      2.75,
+      220.0
+    ],
+    "triangles": 756,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_EntranceDoor.fbx",
+    "name": "SM_EntranceDoor",
+    "sha256": "66c47ea8d305fdb86eff19898e92fcb9aa769af87d8e1665cb6d68972fcc06e5"
+  },
+  {
+    "dimensions_cm": [
+      29.0,
+      9.0,
+      9.0
+    ],
+    "min_cm": [
+      -11.0,
+      -4.5,
+      -0.5
+    ],
+    "max_cm": [
+      18.0,
+      4.5,
+      8.5
+    ],
+    "triangles": 216,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Flashlight.fbx",
+    "name": "SM_Flashlight",
+    "sha256": "97e77d179753b06c82ef31d8c6e2756474c778fc2d4bf2bb63de51ab500c2fb5"
+  },
+  {
+    "dimensions_cm": [
+      95.0,
+      22.0,
+      8.25
+    ],
+    "min_cm": [
+      -47.5,
+      -11.0,
+      -8.25
+    ],
+    "max_cm": [
+      47.5,
+      11.0,
+      0.0
+    ],
+    "triangles": 540,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Fluorescent.fbx",
+    "name": "SM_Fluorescent",
+    "sha256": "d0ae62011aca2378038bf70edd711839aea3aed7c34b65f2547d3aa679ca907c"
+  },
+  {
+    "dimensions_cm": [
+      68.0,
+      77.25,
+      180.0
+    ],
+    "min_cm": [
+      -34.0,
+      -42.25,
+      0.0
+    ],
+    "max_cm": [
+      34.0,
+      35.0,
+      180.0
+    ],
+    "triangles": 756,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Fridge.fbx",
+    "name": "SM_Fridge",
+    "sha256": "fe6e51fccc39226b0e44760529eb630e1b12ea53761a9f4d464fb3b92dfe9eb3"
+  },
+  {
+    "dimensions_cm": [
+      240.0,
+      67.75,
+      89.0
+    ],
+    "min_cm": [
+      -120.0,
+      -35.25,
+      0.0
+    ],
+    "max_cm": [
+      120.0,
+      32.5,
+      89.0
+    ],
+    "triangles": 1080,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_KitchenCounter.fbx",
+    "name": "SM_KitchenCounter",
+    "sha256": "763dc38e8215139e78053088ea932d84dce3c1568f4dbeece4321fe1b1d25f85"
+  },
+  {
+    "dimensions_cm": [
+      45.0,
+      50.0,
+      180.0
+    ],
+    "min_cm": [
+      -22.5,
+      -27.5,
+      0.0
+    ],
+    "max_cm": [
+      22.5,
+      22.5,
+      180.0
+    ],
+    "triangles": 756,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Locker.fbx",
+    "name": "SM_Locker",
+    "sha256": "17274476be67fce652a9040c2c87db9b9d049f6c32e0b09e6de0793ba0895880"
+  },
+  {
+    "dimensions_cm": [
+      52.0,
+      43.0,
+      32.0
+    ],
+    "min_cm": [
+      -26.0,
+      -23.0,
+      0.0
+    ],
+    "max_cm": [
+      26.0,
+      20.0,
+      32.0
+    ],
+    "triangles": 756,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Microwave.fbx",
+    "name": "SM_Microwave",
+    "sha256": "4ab935b1747cc262c9d8b685b3dfcd748d2643748f00e7141ec41fd6ec5b7b0c"
+  },
+  {
+    "dimensions_cm": [
+      43.25,
+      34.6,
+      40.0
+    ],
+    "min_cm": [
+      -21.5,
+      -12.6,
+      0.0
+    ],
+    "max_cm": [
+      21.75,
+      22.0,
+      40.0
+    ],
+    "triangles": 1188,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Monitor.fbx",
+    "name": "SM_Monitor",
+    "sha256": "eb5f3c4cdc3a6e26281a1ac831a98bde7bf91dfba33d57d9e06b2f5e9c9cecf6"
+  },
+  {
+    "dimensions_cm": [
+      35.0,
+      24.0,
+      14.0
+    ],
+    "min_cm": [
+      -17.5,
+      -12.0,
+      0.0
+    ],
+    "max_cm": [
+      17.5,
+      12.0,
+      14.0
+    ],
+    "triangles": 1188,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Phone.fbx",
+    "name": "SM_Phone",
+    "sha256": "5841b251a6d247845043ab0037a271b595703a8ff14948905f369affd5062d48"
+  },
+  {
+    "dimensions_cm": [
+      150.0,
+      55.0,
+      111.5
+    ],
+    "min_cm": [
+      -75.0,
+      -27.5,
+      0.0
+    ],
+    "max_cm": [
+      75.0,
+      27.5,
+      111.5
+    ],
+    "triangles": 540,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Sink.fbx",
+    "name": "SM_Sink",
+    "sha256": "83cd52560751b95ec84bcd70f93bcdb3264949c7b9cb3ce072af5959d1314548"
+  },
+  {
+    "dimensions_cm": [
+      44.0,
+      62.5,
+      83.4
+    ],
+    "min_cm": [
+      -22.0,
+      -33.0,
+      0.0
+    ],
+    "max_cm": [
+      22.0,
+      29.5,
+      83.4
+    ],
+    "triangles": 1472,
+    "mesh_objects": 1,
+    "file": "Art/Generated/SM_Toilet.fbx",
+    "name": "SM_Toilet",
+    "sha256": "ee59b285487c4405a5d4d33cbb2b5f2a349fc768b64c7fabee64cb4a7bfd7b0a"
+  }
+]

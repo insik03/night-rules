@@ -1,0 +1,377 @@
+[
+  {
+    "id": "05-dish-rack",
+    "label": "식기 건조대",
+    "dimensions_cm": [
+      42.095,
+      30.0,
+      16.945
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_05_dish_rack_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "07-detergent",
+    "label": "세제 용기",
+    "dimensions_cm": [
+      14.0,
+      7.28,
+      25.52
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_07_detergent_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "08-storage-box",
+    "label": "종이 보관 상자",
+    "dimensions_cm": [
+      60.0,
+      40.0,
+      50.0
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_08_storage_box_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      },
+      {
+        "mesh": "SM_RP_08_storage_box_1",
+        "at_cm": [
+          0.0,
+          19.75,
+          49.75
+        ],
+        "axis": 0,
+        "angle": 105.0
+      },
+      {
+        "mesh": "SM_RP_08_storage_box_2",
+        "at_cm": [
+          0.0,
+          -19.75,
+          49.75
+        ],
+        "axis": 0,
+        "angle": -105.0
+      },
+      {
+        "mesh": "SM_RP_08_storage_box_3",
+        "at_cm": [
+          -29.75,
+          -0.0,
+          49.25
+        ],
+        "axis": 1,
+        "angle": -105.0
+      },
+      {
+        "mesh": "SM_RP_08_storage_box_4",
+        "at_cm": [
+          29.75,
+          -0.0,
+          49.25
+        ],
+        "axis": 1,
+        "angle": 105.0
+      }
+    ]
+  },
+  {
+    "id": "09-mop",
+    "label": "대걸레",
+    "dimensions_cm": [
+      28.671,
+      12.0,
+      131.148
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_09_mop_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "11-sneakers",
+    "label": "운동화 한 켤레",
+    "dimensions_cm": [
+      25.0,
+      30.0,
+      10.908
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_11_sneakers_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      },
+      {
+        "mesh": "SM_RP_11_sneakers_1",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "12-crate",
+    "label": "플라스틱 운반 상자",
+    "dimensions_cm": [
+      55.0,
+      35.0,
+      30.0
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_12_crate_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "13-ac-unit",
+    "label": "에어컨 실외기",
+    "dimensions_cm": [
+      80.0,
+      32.0,
+      55.0
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_13_ac_unit_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "14-meter-box",
+    "label": "전기 계량기함",
+    "dimensions_cm": [
+      45.0,
+      22.0,
+      65.0
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_14_meter_box_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      },
+      {
+        "mesh": "SM_RP_14_meter_box_1",
+        "at_cm": [
+          20.3572,
+          11.2,
+          32.5
+        ],
+        "axis": 2,
+        "angle": 105.0
+      }
+    ]
+  },
+  {
+    "id": "15-vent-cap",
+    "label": "환기 덕트 캡",
+    "dimensions_cm": [
+      45.0,
+      44.431,
+      60.0
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_15_vent_cap_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "16-trash-bag",
+    "label": "묶인 쓰레기봉투",
+    "dimensions_cm": [
+      50.59,
+      45.0,
+      32.472
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_16_trash_bag_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "17-ashtray",
+    "label": "금속 재떨이",
+    "dimensions_cm": [
+      25.0,
+      24.85,
+      51.85
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_17_ashtray_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "18-water-tank",
+    "label": "옥상 물탱크",
+    "dimensions_cm": [
+      106.692,
+      120.0,
+      129.672
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_18_water_tank_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "19-neighbor-house",
+    "label": "낡은 저층 주택 외관",
+    "dimensions_cm": [
+      611.058,
+      513.599,
+      340.003
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_19_neighbor_house_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "20-retaining-wall",
+    "label": "옹벽 마감 모듈",
+    "dimensions_cm": [
+      200.0,
+      30.0,
+      200.0
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_20_retaining_wall_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  },
+  {
+    "id": "A04",
+    "label": "접이식 건조대",
+    "dimensions_cm": [
+      141.749,
+      55.983,
+      109.999
+    ],
+    "parts": [
+      {
+        "mesh": "SM_RP_A04_0",
+        "at_cm": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "axis": -1,
+        "angle": 0.0
+      }
+    ]
+  }
+]

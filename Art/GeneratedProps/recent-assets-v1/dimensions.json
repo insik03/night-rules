@@ -1,0 +1,130 @@
+[
+  {
+    "slug": "toilet",
+    "source": "Art/GeneratedProps/tripo-studio-batch-2026-11-09/models/toilet/preview.glb",
+    "target_envelope_cm": [
+      42,
+      70,
+      75
+    ],
+    "actual_cm": [
+      37.095,
+      70.0,
+      70.288
+    ],
+    "scale_policy": "uniform fit within target envelope; shape preserved",
+    "triangles": 18000
+  },
+  {
+    "slug": "washbasin",
+    "source": "Art/GeneratedProps/tripo-studio-batch-2026-11-09/models/washbasin/preview.glb",
+    "target_envelope_cm": [
+      55,
+      60,
+      85
+    ],
+    "actual_cm": [
+      49.684,
+      47.583,
+      85.0
+    ],
+    "scale_policy": "uniform fit within target envelope; shape preserved",
+    "triangles": 18000
+  },
+  {
+    "slug": "rice-cooker",
+    "source": "Art/GeneratedProps/tripo-studio-batch-2026-11-09/models/rice-cooker/preview.glb",
+    "target_envelope_cm": [
+      38,
+      32,
+      32
+    ],
+    "actual_cm": [
+      30.167,
+      32.0,
+      23.035
+    ],
+    "scale_policy": "uniform fit within target envelope; shape preserved",
+    "triangles": 11998
+  },
+  {
+    "slug": "washer",
+    "source": "Art/GeneratedProps/recent-assets-v1/models/washer/source.glb",
+    "target_envelope_cm": [
+      65,
+      70,
+      95
+    ],
+    "actual_cm": [
+      65.0,
+      65.589,
+      83.59
+    ],
+    "scale_policy": "uniform fit within target envelope; shape preserved",
+    "triangles": 16000
+  },
+  {
+    "slug": "cabinet",
+    "source": "Art/GeneratedProps/recent-assets-v1/models/cabinet/source.glb",
+    "target_envelope_cm": [
+      80,
+      40,
+      120
+    ],
+    "actual_cm": [
+      80.0,
+      37.213,
+      105.102
+    ],
+    "scale_policy": "uniform fit within target envelope; shape preserved",
+    "triangles": 14000
+  },
+  {
+    "slug": "trashcan",
+    "source": "Art/GeneratedProps/recent-assets-v1/models/trashcan/source.glb",
+    "target_envelope_cm": [
+      28,
+      28,
+      40
+    ],
+    "actual_cm": [
+      26.998,
+      27.283,
+      40.0
+    ],
+    "scale_policy": "uniform fit within target envelope; shape preserved",
+    "triangles": 6000
+  },
+  {
+    "slug": "laundry-basket",
+    "source": "Art/GeneratedProps/recent-assets-v1/models/laundry-basket/source.glb",
+    "target_envelope_cm": [
+      45,
+      35,
+      55
+    ],
+    "actual_cm": [
+      36.967,
+      28.872,
+      55.0
+    ],
+    "scale_policy": "uniform fit within target envelope; shape preserved",
+    "triangles": 10000
+  },
+  {
+    "slug": "bucket",
+    "source": "Art/GeneratedProps/recent-assets-v1/models/bucket/source.glb",
+    "target_envelope_cm": [
+      32,
+      32,
+      32
+    ],
+    "actual_cm": [
+      32.0,
+      31.308,
+      31.522
+    ],
+    "scale_policy": "uniform fit within target envelope; shape preserved",
+    "triangles": 5999
+  }
+]

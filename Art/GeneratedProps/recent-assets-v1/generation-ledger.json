@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-14",
+  "provider": "Meshy",
+  "approved_items": [
+    "trashcan",
+    "laundry-basket",
+    "bucket"
+  ],
+  "quoted_ceiling_credits": 90,
+  "actual_credits": 45,
+  "balance_after_generation": 1455,
+  "model": "Meshy 2.5 smart topology + n1 texture",
+  "items": [
+    {
+      "slug": "trashcan",
+      "task_id": "01a1d5ec-a29e-75c5-9061-95ece3cac7c0",
+      "credits": 15
+    },
+    {
+      "slug": "laundry-basket",
+      "task_id": "01a1d5ec-b95d-731c-b5da-95b39a96fe08",
+      "credits": 15
+    },
+    {
+      "slug": "bucket",
+      "task_id": "01a1d5ec-cf88-7053-88b4-3baf59229e5a",
+      "credits": 15
+    }
+  ],
+  "other_work": "Existing washer/cabinet downloaded; desk rebuilt locally. No further generation charges."
+}

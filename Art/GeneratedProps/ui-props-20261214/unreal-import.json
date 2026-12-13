@@ -1,0 +1,78 @@
+[
+  {
+    "mesh": "SM_UI_Board",
+    "source": "game/board.fbx",
+    "uniform_scale": 0.6305685409695518,
+    "dimensions_cm": [
+      90.15365219116211,
+      9.369510173797607,
+      120.00000762939453
+    ],
+    "min_cm": [
+      -45.1003303527832,
+      -4.680216312408447,
+      -60.02191925048828
+    ],
+    "slots": 1,
+    "materials": [
+      "/Game/PrototypeAssets/UIProps20261214/M_UI_Board.M_UI_Board"
+    ]
+  },
+  {
+    "mesh": "SM_UI_Ledger",
+    "source": "game/ledger-clean.fbx",
+    "uniform_scale": 0.15752617373957248,
+    "dimensions_cm": [
+      30.000000953674316,
+      1.837999552488327,
+      23.12027645111084
+    ],
+    "min_cm": [
+      -14.999753952026367,
+      -1.3965846300125122,
+      -11.551252365112305
+    ],
+    "slots": 1,
+    "materials": [
+      "/Game/PrototypeAssets/UIProps20261214/M_UI_Ledger.M_UI_Ledger"
+    ]
+  },
+  {
+    "mesh": "SM_UI_Pen",
+    "source": "game/pen.fbx",
+    "uniform_scale": 0.15752616790121154,
+    "dimensions_cm": [
+      5.823109149932861,
+      0.8852338790893555,
+      13.390820503234863
+    ],
+    "min_cm": [
+      6.614867687225342,
+      0.4497612714767456,
+      -8.082545280456543
+    ],
+    "slots": 1,
+    "materials": [
+      "/Game/PrototypeAssets/UIProps20261214/M_UI_Ledger.M_UI_Ledger"
+    ]
+  },
+  {
+    "mesh": "SM_UI_DVR",
+    "source": "game/dvr-clean.fbx",
+    "uniform_scale": 0.21385851912017603,
+    "dimensions_cm": [
+      33.967411041259766,
+      40.70000076293945,
+      4.920980453491211
+    ],
+    "min_cm": [
+      -16.998870849609375,
+      -20.369905471801758,
+      -2.545464515686035
+    ],
+    "slots": 1,
+    "materials": [
+      "/Game/PrototypeAssets/UIProps20261214/M_UI_DVR.M_UI_DVR"
+    ]
+  }
+]

@@ -1,0 +1,808 @@
+[
+  {
+    "dimensions_cm": [
+      42.0,
+      44.0,
+      80.0
+    ],
+    "min_cm": [
+      -21.0,
+      -22.0,
+      0.0
+    ],
+    "max_cm": [
+      21.0,
+      22.0,
+      80.0
+    ],
+    "triangles": 864,
+    "mesh_objects": 8,
+    "name": "의자42",
+    "target_cm": [
+      42,
+      44,
+      80
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      88.0,
+      195.0,
+      18.0
+    ],
+    "min_cm": [
+      -44.0,
+      -97.5,
+      0.0
+    ],
+    "max_cm": [
+      44.0,
+      97.5,
+      18.0
+    ],
+    "triangles": 324,
+    "mesh_objects": 3,
+    "name": "침구",
+    "target_cm": [
+      88,
+      195,
+      18
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      120.0,
+      60.0,
+      85.0
+    ],
+    "min_cm": [
+      -60.0,
+      -30.0,
+      0.0
+    ],
+    "max_cm": [
+      60.0,
+      30.0,
+      85.0
+    ],
+    "triangles": 228,
+    "mesh_objects": 19,
+    "name": "싱크대",
+    "target_cm": [
+      120,
+      60,
+      85
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      25.0,
+      15.0,
+      110.0
+    ],
+    "min_cm": [
+      -12.5,
+      -7.5,
+      0.0
+    ],
+    "max_cm": [
+      12.5,
+      7.5,
+      110.0
+    ],
+    "triangles": 732,
+    "mesh_objects": 17,
+    "name": "샤워수전",
+    "target_cm": [
+      25,
+      15,
+      110
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      24.0,
+      28.0,
+      10.0
+    ],
+    "min_cm": [
+      -12.0,
+      -14.0,
+      0.0
+    ],
+    "max_cm": [
+      12.0,
+      14.0,
+      10.0
+    ],
+    "triangles": 864,
+    "mesh_objects": 8,
+    "name": "슬리퍼",
+    "target_cm": [
+      24,
+      28,
+      10
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      30.0,
+      22.0,
+      25.0
+    ],
+    "min_cm": [
+      -15.0,
+      -11.0,
+      0.0
+    ],
+    "max_cm": [
+      15.0,
+      11.0,
+      25.0
+    ],
+    "triangles": 336,
+    "mesh_objects": 28,
+    "name": "책",
+    "target_cm": [
+      30,
+      22,
+      25
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      264.0,
+      55.0,
+      75.0
+    ],
+    "min_cm": [
+      -132.0,
+      -27.5,
+      0.0
+    ],
+    "max_cm": [
+      132.0,
+      27.5,
+      75.0
+    ],
+    "triangles": 180,
+    "mesh_objects": 15,
+    "name": "관리실책상",
+    "target_cm": [
+      264,
+      55,
+      75
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      106.0,
+      55.0,
+      75.0
+    ],
+    "min_cm": [
+      -53.0,
+      -27.5,
+      0.0
+    ],
+    "max_cm": [
+      53.0,
+      27.5,
+      75.0
+    ],
+    "triangles": 552,
+    "mesh_objects": 6,
+    "name": "객실책상",
+    "target_cm": [
+      106,
+      55,
+      75
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      45.0,
+      45.0,
+      175.0
+    ],
+    "min_cm": [
+      -22.5,
+      -22.5,
+      0.0
+    ],
+    "max_cm": [
+      22.5,
+      22.5,
+      175.0
+    ],
+    "triangles": 1248,
+    "mesh_objects": 16,
+    "name": "옷장",
+    "target_cm": [
+      45,
+      45,
+      175
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      90.0,
+      200.0,
+      45.0
+    ],
+    "min_cm": [
+      -45.0,
+      -100.0,
+      0.0
+    ],
+    "max_cm": [
+      45.0,
+      100.0,
+      45.0
+    ],
+    "triangles": 624,
+    "mesh_objects": 20,
+    "name": "침대프레임",
+    "target_cm": [
+      90,
+      200,
+      45
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      200.0,
+      200.0,
+      75.0
+    ],
+    "min_cm": [
+      -100.0,
+      -100.0,
+      0.0
+    ],
+    "max_cm": [
+      100.0,
+      100.0,
+      75.0
+    ],
+    "triangles": 564,
+    "mesh_objects": 3,
+    "name": "식탁",
+    "target_cm": [
+      200,
+      200,
+      75
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      45.0,
+      45.0,
+      90.0
+    ],
+    "min_cm": [
+      -22.5,
+      -22.5,
+      0.0
+    ],
+    "max_cm": [
+      22.5,
+      22.5,
+      90.0
+    ],
+    "triangles": 96,
+    "mesh_objects": 8,
+    "name": "총무의자",
+    "target_cm": [
+      45,
+      45,
+      90
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      20.0,
+      20.0,
+      28.0
+    ],
+    "min_cm": [
+      -10.0,
+      -10.0,
+      0.0
+    ],
+    "max_cm": [
+      10.0,
+      10.0,
+      28.0
+    ],
+    "triangles": 108,
+    "mesh_objects": 1,
+    "name": "작은 쓰레기통",
+    "target_cm": [
+      20,
+      20,
+      28
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      30.0,
+      21.0,
+      12.0
+    ],
+    "min_cm": [
+      -15.0,
+      -10.5,
+      0.0
+    ],
+    "max_cm": [
+      15.0,
+      10.5,
+      12.0
+    ],
+    "triangles": 12,
+    "mesh_objects": 1,
+    "name": "전화기",
+    "target_cm": [
+      30,
+      21,
+      12
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      42.0,
+      20.0,
+      38.0
+    ],
+    "min_cm": [
+      -21.0,
+      -10.0,
+      0.0
+    ],
+    "max_cm": [
+      21.0,
+      10.0,
+      38.0
+    ],
+    "triangles": 48,
+    "mesh_objects": 4,
+    "name": "입주자 PC",
+    "target_cm": [
+      42,
+      20,
+      38
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      28.0,
+      27.0,
+      30.0
+    ],
+    "min_cm": [
+      -14.0,
+      -13.5,
+      0.0
+    ],
+    "max_cm": [
+      14.0,
+      13.5,
+      30.0
+    ],
+    "triangles": 48,
+    "mesh_objects": 4,
+    "name": "CCTV 모니터 하단",
+    "target_cm": [
+      28,
+      27,
+      30
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      35.0,
+      80.0,
+      155.0
+    ],
+    "min_cm": [
+      -17.5,
+      -40.0,
+      0.0
+    ],
+    "max_cm": [
+      17.5,
+      40.0,
+      155.0
+    ],
+    "triangles": 96,
+    "mesh_objects": 8,
+    "name": "수납 선반",
+    "target_cm": [
+      35,
+      80,
+      155
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      80.0,
+      35.0,
+      155.0
+    ],
+    "min_cm": [
+      -40.0,
+      -17.5,
+      0.0
+    ],
+    "max_cm": [
+      40.0,
+      17.5,
+      155.0
+    ],
+    "triangles": 96,
+    "mesh_objects": 8,
+    "name": "청소 선반",
+    "target_cm": [
+      80,
+      35,
+      155
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      50.0,
+      30.0,
+      32.0
+    ],
+    "min_cm": [
+      -25.0,
+      -15.0,
+      0.0
+    ],
+    "max_cm": [
+      25.0,
+      15.0,
+      32.0
+    ],
+    "triangles": 12,
+    "mesh_objects": 1,
+    "name": "공구함",
+    "target_cm": [
+      50,
+      30,
+      32
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      35.0,
+      70.0,
+      140.0
+    ],
+    "min_cm": [
+      -17.5,
+      -35.0,
+      0.0
+    ],
+    "max_cm": [
+      17.5,
+      35.0,
+      140.0
+    ],
+    "triangles": 12,
+    "mesh_objects": 1,
+    "name": "청소도구",
+    "target_cm": [
+      35,
+      70,
+      140
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      240.0,
+      65.0,
+      88.0
+    ],
+    "min_cm": [
+      -120.0,
+      -32.5,
+      0.0
+    ],
+    "max_cm": [
+      120.0,
+      32.5,
+      88.0
+    ],
+    "triangles": 12,
+    "mesh_objects": 1,
+    "name": "조리대",
+    "target_cm": [
+      240,
+      65,
+      88
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      120.0,
+      30.0,
+      70.0
+    ],
+    "min_cm": [
+      -60.0,
+      -15.0,
+      0.0
+    ],
+    "max_cm": [
+      60.0,
+      15.0,
+      70.0
+    ],
+    "triangles": 84,
+    "mesh_objects": 7,
+    "name": "상부장",
+    "target_cm": [
+      120,
+      30,
+      70
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      70.0,
+      65.0,
+      165.0
+    ],
+    "min_cm": [
+      -35.0,
+      -32.5,
+      0.0
+    ],
+    "max_cm": [
+      35.0,
+      32.5,
+      165.0
+    ],
+    "triangles": 36,
+    "mesh_objects": 3,
+    "name": "냉장고",
+    "target_cm": [
+      70,
+      65,
+      165
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      55.0,
+      60.0,
+      85.0
+    ],
+    "min_cm": [
+      -27.5,
+      -30.0,
+      0.0
+    ],
+    "max_cm": [
+      27.5,
+      30.0,
+      85.0
+    ],
+    "triangles": 12,
+    "mesh_objects": 1,
+    "name": "세면대",
+    "target_cm": [
+      55,
+      60,
+      85
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      42.0,
+      70.0,
+      75.0
+    ],
+    "min_cm": [
+      -21.0,
+      -35.0,
+      0.0
+    ],
+    "max_cm": [
+      21.0,
+      35.0,
+      75.0
+    ],
+    "triangles": 12,
+    "mesh_objects": 1,
+    "name": "변기",
+    "target_cm": [
+      42,
+      70,
+      75
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      80.0,
+      35.0,
+      155.0
+    ],
+    "min_cm": [
+      -40.0,
+      -17.5,
+      0.0
+    ],
+    "max_cm": [
+      40.0,
+      17.5,
+      155.0
+    ],
+    "triangles": 96,
+    "mesh_objects": 8,
+    "name": "창고 선반",
+    "target_cm": [
+      80,
+      35,
+      155
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      60.0,
+      40.0,
+      50.0
+    ],
+    "min_cm": [
+      -30.0,
+      -20.0,
+      0.0
+    ],
+    "max_cm": [
+      30.0,
+      20.0,
+      50.0
+    ],
+    "triangles": 12,
+    "mesh_objects": 1,
+    "name": "보관 상자",
+    "target_cm": [
+      60,
+      40,
+      50
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      65.0,
+      70.0,
+      95.0
+    ],
+    "min_cm": [
+      -32.5,
+      -35.0,
+      0.0
+    ],
+    "max_cm": [
+      32.5,
+      35.0,
+      95.0
+    ],
+    "triangles": 12,
+    "mesh_objects": 1,
+    "name": "세탁기",
+    "target_cm": [
+      65,
+      70,
+      95
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      80.0,
+      40.0,
+      120.0
+    ],
+    "min_cm": [
+      -40.0,
+      -20.0,
+      0.0
+    ],
+    "max_cm": [
+      40.0,
+      20.0,
+      120.0
+    ],
+    "triangles": 12,
+    "mesh_objects": 1,
+    "name": "세제 수납장",
+    "target_cm": [
+      80,
+      40,
+      120
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      90.0,
+      8.0,
+      130.0
+    ],
+    "min_cm": [
+      -45.0,
+      -4.0,
+      0.0
+    ],
+    "max_cm": [
+      45.0,
+      4.0,
+      130.0
+    ],
+    "triangles": 12,
+    "mesh_objects": 1,
+    "name": "널린 빨래",
+    "target_cm": [
+      90,
+      8,
+      130
+    ],
+    "within_0_1cm": true
+  },
+  {
+    "dimensions_cm": [
+      150.0,
+      60.0,
+      110.0
+    ],
+    "min_cm": [
+      -75.0,
+      -30.0,
+      0.0
+    ],
+    "max_cm": [
+      75.0,
+      30.0,
+      110.0
+    ],
+    "triangles": 12,
+    "mesh_objects": 1,
+    "name": "접이식 건조대",
+    "target_cm": [
+      150,
+      60,
+      110
+    ],
+    "within_0_1cm": true
+  }
+]

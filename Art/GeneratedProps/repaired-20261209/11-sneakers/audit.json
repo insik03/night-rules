@@ -1,0 +1,36 @@
+{
+  "id": "11-sneakers",
+  "name": "운동화 한 켤레",
+  "target_cm": [
+    25,
+    30,
+    12
+  ],
+  "source_raw_cm": [
+    95.016,
+    100.0,
+    36.372
+  ],
+  "after_cm": [
+    25.0,
+    30.0,
+    10.908
+  ],
+  "method": "separate_pair_uniform_scale",
+  "note": "삼각형을 자르지 않고 신발 사이 빈 공간에서 좌우 분리. 각 신발 형태 유지, 한 켤레 폭25cm 안으로 간격 조정.",
+  "within_target_envelope": true,
+  "exact_target_dimensions": false,
+  "parts": [
+    "SM_ShoeLeft",
+    "SM_ShoeRight"
+  ],
+  "triangles": 7886,
+  "detail": {},
+  "source_sha256": "fddaaf42d9ff95d7c27b5893d74c63ad8d521850516f151ef7293e919384bff0",
+  "runtime_applied": false,
+  "credits_spent": 0,
+  "runtime_imported": true,
+  "runtime_review_verified": true,
+  "runtime_report": "runtime/verification.json",
+  "runtime_status": "review_only_pending_placement"
+}

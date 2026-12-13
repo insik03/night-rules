@@ -1,0 +1,35 @@
+{
+  "id": "19-neighbor-house",
+  "name": "낡은 저층 주택 외관",
+  "target_cm": [
+    700,
+    550,
+    340
+  ],
+  "source_raw_cm": [
+    100.012,
+    84.061,
+    55.648
+  ],
+  "after_cm": [
+    611.058,
+    513.599,
+    340.003
+  ],
+  "method": "uniform_fit",
+  "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+  "within_target_envelope": true,
+  "exact_target_dimensions": false,
+  "parts": [
+    "SM_19_neighbor_house"
+  ],
+  "triangles": 13739,
+  "detail": {},
+  "source_sha256": "a2e9ecf80ad325ea12d86f37bf01ecba9ac9b2357e197468c838e74e761d02f5",
+  "runtime_applied": false,
+  "credits_spent": 0,
+  "runtime_imported": true,
+  "runtime_review_verified": true,
+  "runtime_report": "runtime/verification.json",
+  "runtime_status": "review_only_pending_placement"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "20-retaining-wall",
+  "name": "옹벽 마감 모듈",
+  "target_cm": [
+    200,
+    30,
+    200
+  ],
+  "source_raw_cm": [
+    94.231,
+    19.352,
+    100.0
+  ],
+  "after_cm": [
+    200.0,
+    30.0,
+    200.0
+  ],
+  "method": "rebuild_backing_keep_stone",
+  "note": "기존 돌 표면을 보존하고 뒤쪽 지지체·양끝 마감·상단 캡을 재제작. 모듈 점유 200×30×200cm. 지형 배치 미정.",
+  "within_target_envelope": true,
+  "exact_target_dimensions": true,
+  "parts": [
+    "SM_RetainingWallModule"
+  ],
+  "triangles": 5187,
+  "detail": {},
+  "source_sha256": "a23ddabfc40ddfeceb33b541f1371c5da49d23c66d1b055868cb959bae1dc588",
+  "runtime_applied": false,
+  "credits_spent": 0,
+  "runtime_imported": true,
+  "runtime_review_verified": true,
+  "runtime_report": "runtime/verification.json",
+  "runtime_status": "review_only_pending_placement"
+}

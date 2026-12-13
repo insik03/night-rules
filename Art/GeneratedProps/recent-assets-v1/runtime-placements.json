@@ -1,0 +1,482 @@
+[
+  {
+    "id": "sink",
+    "mesh": "SM_RA_Washbasin",
+    "world_bounds_min_cm": [
+      1686.0,
+      -644.842,
+      0.0
+    ],
+    "world_bounds_max_cm": [
+      1733.583,
+      -595.158,
+      85.0
+    ],
+    "bounds_center_cm": [
+      1709.7915,
+      -620.0,
+      42.5
+    ],
+    "floor": 1
+  },
+  {
+    "id": "toilet",
+    "mesh": "SM_RA_Toilet",
+    "world_bounds_min_cm": [
+      1981.453,
+      -892.0,
+      0.0
+    ],
+    "world_bounds_max_cm": [
+      2018.547,
+      -822.0,
+      70.288
+    ],
+    "bounds_center_cm": [
+      2000.0,
+      -857.0,
+      35.144
+    ],
+    "floor": 1
+  },
+  {
+    "id": "toilet",
+    "mesh": "SM_RA_Toilet",
+    "world_bounds_min_cm": [
+      2201.453,
+      -892.0,
+      0.0
+    ],
+    "world_bounds_max_cm": [
+      2238.547,
+      -822.0,
+      70.288
+    ],
+    "bounds_center_cm": [
+      2220.0,
+      -857.0,
+      35.144
+    ],
+    "floor": 1
+  },
+  {
+    "id": "toilet",
+    "mesh": "SM_RA_Toilet",
+    "world_bounds_min_cm": [
+      2421.453,
+      -892.0,
+      0.0
+    ],
+    "world_bounds_max_cm": [
+      2458.547,
+      -822.0,
+      70.288
+    ],
+    "bounds_center_cm": [
+      2440.0,
+      -857.0,
+      35.144
+    ],
+    "floor": 1
+  },
+  {
+    "id": "sink",
+    "mesh": "SM_RA_Washbasin",
+    "world_bounds_min_cm": [
+      2581.0,
+      -644.842,
+      320.0
+    ],
+    "world_bounds_max_cm": [
+      2628.583,
+      -595.158,
+      405.0
+    ],
+    "bounds_center_cm": [
+      2604.7915000000003,
+      -620.0,
+      362.5
+    ],
+    "floor": 2
+  },
+  {
+    "id": "toilet",
+    "mesh": "SM_RA_Toilet",
+    "world_bounds_min_cm": [
+      2885.619,
+      -892.0,
+      320.0
+    ],
+    "world_bounds_max_cm": [
+      2922.714,
+      -822.0,
+      390.288
+    ],
+    "bounds_center_cm": [
+      2904.1665000000003,
+      -857.0,
+      355.144
+    ],
+    "floor": 2
+  },
+  {
+    "id": "toilet",
+    "mesh": "SM_RA_Toilet",
+    "world_bounds_min_cm": [
+      3123.953,
+      -892.0,
+      320.0
+    ],
+    "world_bounds_max_cm": [
+      3161.047,
+      -822.0,
+      390.288
+    ],
+    "bounds_center_cm": [
+      3142.5,
+      -857.0,
+      355.144
+    ],
+    "floor": 2
+  },
+  {
+    "id": "toilet",
+    "mesh": "SM_RA_Toilet",
+    "world_bounds_min_cm": [
+      3362.286,
+      -892.0,
+      320.0
+    ],
+    "world_bounds_max_cm": [
+      3399.381,
+      -822.0,
+      390.288
+    ],
+    "bounds_center_cm": [
+      3380.8334999999997,
+      -857.0,
+      355.144
+    ],
+    "floor": 2
+  },
+  {
+    "id": "sink",
+    "mesh": "SM_RA_Washbasin",
+    "world_bounds_min_cm": [
+      2581.0,
+      -644.842,
+      640.0
+    ],
+    "world_bounds_max_cm": [
+      2628.583,
+      -595.158,
+      725.0
+    ],
+    "bounds_center_cm": [
+      2604.7915000000003,
+      -620.0,
+      682.5
+    ],
+    "floor": 3
+  },
+  {
+    "id": "toilet",
+    "mesh": "SM_RA_Toilet",
+    "world_bounds_min_cm": [
+      2885.619,
+      -892.0,
+      640.0
+    ],
+    "world_bounds_max_cm": [
+      2922.714,
+      -822.0,
+      710.288
+    ],
+    "bounds_center_cm": [
+      2904.1665000000003,
+      -857.0,
+      675.144
+    ],
+    "floor": 3
+  },
+  {
+    "id": "toilet",
+    "mesh": "SM_RA_Toilet",
+    "world_bounds_min_cm": [
+      3123.953,
+      -892.0,
+      640.0
+    ],
+    "world_bounds_max_cm": [
+      3161.047,
+      -822.0,
+      710.288
+    ],
+    "bounds_center_cm": [
+      3142.5,
+      -857.0,
+      675.144
+    ],
+    "floor": 3
+  },
+  {
+    "id": "toilet",
+    "mesh": "SM_RA_Toilet",
+    "world_bounds_min_cm": [
+      3362.286,
+      -892.0,
+      640.0
+    ],
+    "world_bounds_max_cm": [
+      3399.381,
+      -822.0,
+      710.288
+    ],
+    "bounds_center_cm": [
+      3380.8334999999997,
+      -857.0,
+      675.144
+    ],
+    "floor": 3
+  },
+  {
+    "id": "recent_rice_0",
+    "mesh": "SM_RA_RiceCooker",
+    "world_bounds_min_cm": [
+      964.916,
+      -857.375,
+      89.1
+    ],
+    "world_bounds_max_cm": [
+      995.084,
+      -825.375,
+      112.135
+    ],
+    "bounds_center_cm": [
+      980.0,
+      -841.375,
+      100.6175
+    ],
+    "floor": 1
+  },
+  {
+    "id": "recent_bin_0",
+    "mesh": "SM_RA_Trashcan",
+    "world_bounds_min_cm": [
+      1711.501,
+      -373.641,
+      0.1
+    ],
+    "world_bounds_max_cm": [
+      1738.499,
+      -346.359,
+      40.1
+    ],
+    "bounds_center_cm": [
+      1725.0,
+      -360.0,
+      20.1
+    ],
+    "floor": 1
+  },
+  {
+    "id": "recent_bucket_0",
+    "mesh": "SM_RA_Bucket",
+    "world_bounds_min_cm": [
+      2579.0,
+      -395.654,
+      0.1
+    ],
+    "world_bounds_max_cm": [
+      2611.0,
+      -364.346,
+      31.622
+    ],
+    "bounds_center_cm": [
+      2595.0,
+      -380.0,
+      15.861
+    ],
+    "floor": 1
+  },
+  {
+    "id": "recent_rice_1",
+    "mesh": "SM_RA_RiceCooker",
+    "world_bounds_min_cm": [
+      1414.916,
+      -857.375,
+      409.1
+    ],
+    "world_bounds_max_cm": [
+      1445.084,
+      -825.375,
+      432.135
+    ],
+    "bounds_center_cm": [
+      1430.0,
+      -841.375,
+      420.6175
+    ],
+    "floor": 2
+  },
+  {
+    "id": "recent_bin_1",
+    "mesh": "SM_RA_Trashcan",
+    "world_bounds_min_cm": [
+      2606.501,
+      -373.641,
+      320.1
+    ],
+    "world_bounds_max_cm": [
+      2633.499,
+      -346.359,
+      360.1
+    ],
+    "bounds_center_cm": [
+      2620.0,
+      -360.0,
+      340.1
+    ],
+    "floor": 2
+  },
+  {
+    "id": "recent_bucket_1",
+    "mesh": "SM_RA_Bucket",
+    "world_bounds_min_cm": [
+      2204.0,
+      -395.654,
+      320.1
+    ],
+    "world_bounds_max_cm": [
+      2236.0,
+      -364.346,
+      351.622
+    ],
+    "bounds_center_cm": [
+      2220.0,
+      -380.0,
+      335.861
+    ],
+    "floor": 2
+  },
+  {
+    "id": "recent_rice_2",
+    "mesh": "SM_RA_RiceCooker",
+    "world_bounds_min_cm": [
+      1414.916,
+      -857.375,
+      729.1
+    ],
+    "world_bounds_max_cm": [
+      1445.084,
+      -825.375,
+      752.135
+    ],
+    "bounds_center_cm": [
+      1430.0,
+      -841.375,
+      740.6175000000001
+    ],
+    "floor": 3
+  },
+  {
+    "id": "recent_bin_2",
+    "mesh": "SM_RA_Trashcan",
+    "world_bounds_min_cm": [
+      2606.501,
+      -373.641,
+      640.1
+    ],
+    "world_bounds_max_cm": [
+      2633.499,
+      -346.359,
+      680.1
+    ],
+    "bounds_center_cm": [
+      2620.0,
+      -360.0,
+      660.1
+    ],
+    "floor": 3
+  },
+  {
+    "id": "recent_bucket_2",
+    "mesh": "SM_RA_Bucket",
+    "world_bounds_min_cm": [
+      2204.0,
+      -395.654,
+      640.1
+    ],
+    "world_bounds_max_cm": [
+      2236.0,
+      -364.346,
+      671.622
+    ],
+    "bounds_center_cm": [
+      2220.0,
+      -380.0,
+      655.861
+    ],
+    "floor": 3
+  },
+  {
+    "id": "recent_washer",
+    "mesh": "SM_RA_Washer",
+    "world_bounds_min_cm": [
+      2867.5,
+      -782.794,
+      960.1
+    ],
+    "world_bounds_max_cm": [
+      2932.5,
+      -717.206,
+      1043.69
+    ],
+    "bounds_center_cm": [
+      2900.0,
+      -750.0,
+      1001.895
+    ],
+    "floor": 4
+  },
+  {
+    "id": "recent_cabinet",
+    "mesh": "SM_RA_Cabinet",
+    "world_bounds_min_cm": [
+      3260.0,
+      -768.607,
+      960.1
+    ],
+    "world_bounds_max_cm": [
+      3340.0,
+      -731.393,
+      1065.202
+    ],
+    "bounds_center_cm": [
+      3300.0,
+      -750.0,
+      1012.6510000000001
+    ],
+    "floor": 4
+  },
+  {
+    "id": "recent_basket",
+    "mesh": "SM_RA_LaundryBasket",
+    "world_bounds_min_cm": [
+      3041.516,
+      -764.436,
+      960.1
+    ],
+    "world_bounds_max_cm": [
+      3078.484,
+      -735.564,
+      1015.1
+    ],
+    "bounds_center_cm": [
+      3060.0,
+      -750.0,
+      987.6
+    ],
+    "floor": 4
+  }
+]

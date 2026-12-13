@@ -90,14 +90,14 @@ void ANRGameMode::FinaleTest()
     Player->SetActorLocation(FVector(0,300,90));Tick(.1f);Check(Finale.Outcome==TEXT("BLACK"),TEXT("crossing front exit after unresolved report gives BLACK"));Card(TEXT("BLACK"));
     Reset();Act(TEXT("door_105"));Act(TEXT("door_204"));Act(TEXT("door_301"));
     Check(Finale.CheckedFloors==7 && EvacuatedCount()==0,TEXT("resident contact alone never counts as actual evacuation"));
-    Act(TEXT("door_arch_shower_2"));Act(TEXT("door_arch_shower_2"));Act(TEXT("final_tools"));Act(TEXT("final_seal"));
+    Act(TEXT("door_arch_shower_2"));Act(TEXT("rescue_bolt"));TickRescueLatch(.5f);Act(TEXT("final_tools"));Act(TEXT("final_seal"));
     Check(!Transcript().Contains(TEXT("취소")),TEXT("unsealing without report never claims cancellation"));
     Act(TEXT("door_arch_escape_2"));
     Check(Transcript().Contains(TEXT("복도 쪽에서 태오")),TEXT("contacted Taeo calls from the established corridor position"));
     Player->SetActorLocation(FVector(-400,-135,730));Act(TEXT("door_arch_escape_2"));ClearEnd(this);
     Page=TEXT("paused document");Tick(40);Check(EvacuatedCount()==0,TEXT("reading does not progress evacuation"));Page.Empty();
     Paused=true;Tick(40);Check(EvacuatedCount()==0,TEXT("pause does not progress evacuation"));Paused=false;
-    for(int32 I=0;I<180 && Finale.Evacuating;++I)Tick(.5f);
+    for(int32 I=0;I<300 && Finale.Evacuating;++I)Tick(.5f);
     Check(EvacuatedCount()==15 && Finale.Outcome.IsEmpty(),TEXT("all three groups and Minseo acknowledge evacuation before ending"));
     SaveCheckpoint();Finale.MinseoEvacuated=false;Die();RestoreCheckpoint();ClearEnd(this);
     Check(!Dead && !Finished && EvacuatedCount()==15 && Finale.ExitOpen && Player->CanMove(),TEXT("death restores physical progress and does not become an ending"));

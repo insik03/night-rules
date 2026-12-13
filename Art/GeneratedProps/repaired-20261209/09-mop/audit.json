@@ -1,0 +1,35 @@
+{
+  "id": "09-mop",
+  "name": "대걸레",
+  "target_cm": [
+    30,
+    12,
+    135
+  ],
+  "source_raw_cm": [
+    21.862,
+    9.15,
+    100.0
+  ],
+  "after_cm": [
+    28.671,
+    12.0,
+    131.148
+  ],
+  "method": "uniform_fit",
+  "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+  "within_target_envelope": true,
+  "exact_target_dimensions": false,
+  "parts": [
+    "SM_09_mop"
+  ],
+  "triangles": 8668,
+  "detail": {},
+  "source_sha256": "a4f7d5679364b4119801c1019206d1637cd5008b972a1321f575059976025aff",
+  "runtime_applied": true,
+  "credits_spent": 0,
+  "runtime_imported": true,
+  "runtime_review_verified": true,
+  "runtime_report": "runtime/verification.json",
+  "runtime_status": "world_placed"
+}

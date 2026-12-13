@@ -1,0 +1,35 @@
+{
+  "id": "16-trash-bag",
+  "name": "묶인 쓰레기봉투",
+  "target_cm": [
+    65,
+    45,
+    50
+  ],
+  "source_raw_cm": [
+    100.0,
+    88.95,
+    64.186
+  ],
+  "after_cm": [
+    50.59,
+    45.0,
+    32.472
+  ],
+  "method": "uniform_fit",
+  "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+  "within_target_envelope": true,
+  "exact_target_dimensions": false,
+  "parts": [
+    "SM_16_trash_bag"
+  ],
+  "triangles": 11133,
+  "detail": {},
+  "source_sha256": "7afcfbb7afff57ab0c21d41104276fb6469f5463275984549aee8800f8553419",
+  "runtime_applied": true,
+  "credits_spent": 0,
+  "runtime_imported": true,
+  "runtime_review_verified": true,
+  "runtime_report": "runtime/verification.json",
+  "runtime_status": "world_placed"
+}

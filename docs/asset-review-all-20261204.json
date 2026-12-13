@@ -1,0 +1,894 @@
+{
+  "date": "2026-12-04",
+  "scope": "Image review before any generation. No new image or 3D orders.",
+  "pending": [
+    {
+      "id": "05-dish-rack",
+      "name": "식기 건조대",
+      "dimensions_cm": [
+        45,
+        30,
+        18
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/05-dish-rack.png",
+      "status": "추가·교체 후보",
+      "parts": "배수 트레이·수저통 분리 권장. 철망은 막힌 면 없이 제작.",
+      "location": "층별 주방 — 싱크대 추가안 / 기존 조리대 위안 중 선택",
+      "evidence": null
+    },
+    {
+      "id": "07-detergent",
+      "name": "세제 용기",
+      "dimensions_cm": [
+        14,
+        9,
+        26
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/07-detergent.png",
+      "status": "추가·교체 후보",
+      "parts": "닫힌 장식 소품. 뚜껑 개폐는 필요한 경우에만.",
+      "location": "옥상 세제 수납장 내부",
+      "evidence": null
+    },
+    {
+      "id": "08-storage-box",
+      "name": "종이 보관 상자",
+      "dimensions_cm": [
+        60,
+        40,
+        50
+      ],
+      "dimension_status": "도면 목표",
+      "image": "Art/AssetConcepts/remaining-20-v1/08-storage-box.png",
+      "status": "추가·교체 후보",
+      "parts": "상자 본체·뚜껑 분리. 내부 조사 가능하도록 빈 공간 확보.",
+      "location": "2·3층 수납실",
+      "evidence": null
+    },
+    {
+      "id": "09-mop",
+      "name": "대걸레",
+      "dimensions_cm": [
+        30,
+        12,
+        135
+      ],
+      "dimension_status": "청소구역 점유 외형 내 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/09-mop.png",
+      "status": "추가·교체 후보",
+      "parts": "고정 소품. 귀신 소품으로 임의 전환하지 않음.",
+      "location": "1층 창고·청소 공간",
+      "evidence": null
+    },
+    {
+      "id": "11-sneakers",
+      "name": "운동화 한 켤레",
+      "dimensions_cm": [
+        25,
+        30,
+        12
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/11-sneakers.png",
+      "status": "추가·교체 후보",
+      "parts": "왼쪽·오른쪽 신발 분리.",
+      "location": "입주민 객실 안쪽",
+      "evidence": null
+    },
+    {
+      "id": "12-crate",
+      "name": "플라스틱 운반 상자",
+      "dimensions_cm": [
+        55,
+        35,
+        30
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/12-crate.png",
+      "status": "추가·교체 후보",
+      "parts": "손잡이·통풍 구멍 유지. 반복 적재.",
+      "location": "창고·옥상",
+      "evidence": null
+    },
+    {
+      "id": "13-ac-unit",
+      "name": "에어컨 실외기",
+      "dimensions_cm": [
+        80,
+        32,
+        55
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/13-ac-unit.png",
+      "status": "추가·교체 후보",
+      "parts": "기존 SM_GS_AirCon과 비교 후 재사용 우선.",
+      "location": "외벽·이웃집",
+      "evidence": null
+    },
+    {
+      "id": "14-meter-box",
+      "name": "전기 계량기함",
+      "dimensions_cm": [
+        45,
+        22,
+        65
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/14-meter-box.png",
+      "status": "추가·교체 후보",
+      "parts": "함 본체·문 분리. 미터 숫자·표시는 별도 텍스처.",
+      "location": "현관 밖 외벽",
+      "evidence": null
+    },
+    {
+      "id": "15-vent-cap",
+      "name": "환기 덕트 캡",
+      "dimensions_cm": [
+        45,
+        45,
+        60
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/15-vent-cap.png",
+      "status": "추가·교체 후보",
+      "parts": "회전 연출이 필요하면 상부 캡을 분리.",
+      "location": "옥상·이웃 지붕",
+      "evidence": null
+    },
+    {
+      "id": "16-trash-bag",
+      "name": "묶인 쓰레기봉투",
+      "dimensions_cm": [
+        65,
+        45,
+        50
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/16-trash-bag.png",
+      "status": "추가·교체 후보",
+      "parts": "장식용. 동일 메시 회전·색상 변형 가능.",
+      "location": "건물 측면 수거 자리",
+      "evidence": null
+    },
+    {
+      "id": "17-ashtray",
+      "name": "금속 재떨이",
+      "dimensions_cm": [
+        25,
+        25,
+        60
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/17-ashtray.png",
+      "status": "추가·교체 후보",
+      "parts": "고정 소품. 출입구 유효 폭 밖에 배치.",
+      "location": "외부 출입구 옆",
+      "evidence": null
+    },
+    {
+      "id": "18-water-tank",
+      "name": "옥상 물탱크",
+      "dimensions_cm": [
+        120,
+        120,
+        140
+      ],
+      "dimension_status": "이웃집 배경용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/18-water-tank.png",
+      "status": "추가·교체 후보",
+      "parts": "탱크·받침·배관 연결부 구분. 옥상 위치는 제안.",
+      "location": "옥상·이웃 주택 후보",
+      "evidence": null
+    },
+    {
+      "id": "19-neighbor-house",
+      "name": "낡은 저층 주택 외관",
+      "dimensions_cm": [
+        700,
+        550,
+        340
+      ],
+      "dimension_status": "배경용 제안·고시원 본체 아님",
+      "image": "Art/AssetConcepts/remaining-20-v1/19-neighbor-house.png",
+      "status": "추가·교체 후보",
+      "parts": "고시원 본체 아님. 창밖 배경용 저층 주택.",
+      "location": "드문드문 보이는 주변 저층 주택",
+      "evidence": null
+    },
+    {
+      "id": "20-retaining-wall",
+      "name": "옹벽 마감 모듈",
+      "dimensions_cm": [
+        200,
+        30,
+        200
+      ],
+      "dimension_status": "반복 마감 모듈 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/20-retaining-wall.png",
+      "status": "추가·교체 후보",
+      "parts": "지형·충돌은 별도 정확한 모듈. 표면 마감 후보.",
+      "location": "대지 주변 비탈",
+      "evidence": null
+    },
+    {
+      "id": "A04",
+      "name": "접이식 건조대",
+      "dimensions_cm": [
+        150,
+        60,
+        110
+      ],
+      "dimension_status": "도면 제작·배치 제안",
+      "image": "Art/AssetConcepts/tripo-studio-v1/A04.png",
+      "status": "추가·교체 후보",
+      "parts": "상부 프레임·다리 분리; 펼친 상태 외형",
+      "location": "옥상 빨래 공간 / 1개",
+      "evidence": null
+    }
+  ],
+  "existing": [
+    {
+      "id": "01-toilet",
+      "name": "변기",
+      "dimensions_cm": [
+        42,
+        70,
+        75
+      ],
+      "dimension_status": "도면 목표",
+      "image": "Art/AssetConcepts/remaining-20-v1/01-toilet.png",
+      "status": "기존 반입 파일 확인",
+      "parts": "기존 모델 사용. 신규 생성 대상에서 제외.",
+      "location": "기존 배치 유지",
+      "evidence": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_Toilet.uasset"
+    },
+    {
+      "id": "02-washbasin",
+      "name": "세면대·수전",
+      "dimensions_cm": [
+        55,
+        60,
+        85
+      ],
+      "dimension_status": "도면 목표",
+      "image": "Art/AssetConcepts/remaining-20-v1/02-washbasin.png",
+      "status": "기존 반입 파일 확인",
+      "parts": "기존 모델 사용. 신규 생성 대상에서 제외.",
+      "location": "기존 배치 유지",
+      "evidence": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_Washbasin.uasset"
+    },
+    {
+      "id": "03-trashcan",
+      "name": "작은 휴지통",
+      "dimensions_cm": [
+        20,
+        20,
+        28
+      ],
+      "dimension_status": "도면 목표",
+      "image": "Art/AssetConcepts/remaining-20-v1/03-trashcan.png",
+      "status": "기존 반입 파일 확인",
+      "parts": "기존 모델 사용. 신규 생성 대상에서 제외.",
+      "location": "기존 배치 유지",
+      "evidence": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_Trashcan.uasset"
+    },
+    {
+      "id": "04-rice-cooker",
+      "name": "전기밥솥",
+      "dimensions_cm": [
+        38,
+        32,
+        32
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/04-rice-cooker.png",
+      "status": "기존 반입 파일 확인",
+      "parts": "기존 모델 사용. 신규 생성 대상에서 제외.",
+      "location": "기존 배치 유지",
+      "evidence": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_RiceCooker.uasset"
+    },
+    {
+      "id": "06-laundry-basket",
+      "name": "빨래 바구니",
+      "dimensions_cm": [
+        40,
+        30,
+        50
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/06-laundry-basket.png",
+      "status": "기존 반입 파일 확인",
+      "parts": "기존 모델 사용. 신규 생성 대상에서 제외.",
+      "location": "기존 배치 유지",
+      "evidence": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_LaundryBasket.uasset"
+    },
+    {
+      "id": "10-bucket",
+      "name": "청소 양동이",
+      "dimensions_cm": [
+        32,
+        32,
+        32
+      ],
+      "dimension_status": "청소구역 점유 외형 내 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/10-bucket.png",
+      "status": "기존 반입 파일 확인",
+      "parts": "기존 모델 사용. 신규 생성 대상에서 제외.",
+      "location": "기존 배치 유지",
+      "evidence": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_Bucket.uasset"
+    }
+  ],
+  "catalog": [
+    {
+      "id": "O01",
+      "name": "관리실 책상",
+      "target": "264 × 55 × 75 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_DeskBody.uasset"
+    },
+    {
+      "id": "O02",
+      "name": "사무용 의자",
+      "target": "45 × 45 × 90 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "source": "NightRulesPrototype/Content/ThirdParty/PolyHaven/SM_PH_Chair.uasset"
+    },
+    {
+      "id": "O03",
+      "name": "유선 전화기",
+      "target": "30 × 21 × 12 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_Phone.uasset"
+    },
+    {
+      "id": "O04",
+      "name": "입주자 관리 PC",
+      "target": "42 × 20 × 38 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_Monitor.uasset"
+    },
+    {
+      "id": "O05",
+      "name": "CCTV 모니터",
+      "target": "28 × 27 × 30 cm",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "source": null
+    },
+    {
+      "id": "O06",
+      "name": "CCTV 녹화기",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "source": null
+    },
+    {
+      "id": "O07",
+      "name": "열쇠 보관함",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "source": null
+    },
+    {
+      "id": "O08",
+      "name": "야간수칙 게시판",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "문서·텍스처 제작 / 3D 재생성 불필요",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "source": null
+    },
+    {
+      "id": "O09",
+      "name": "서류 보관함",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "source": null
+    },
+    {
+      "id": "I01",
+      "name": "일반/UV 손전등",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_Flashlight.uasset"
+    },
+    {
+      "id": "I02",
+      "name": "교체형 UV 카트리지",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_Cartridge.uasset"
+    },
+    {
+      "id": "I03",
+      "name": "방 열쇠",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "source": "NightRulesPrototype/Content/ThirdParty/PolyHaven/SM_GS_KeyTag.uasset"
+    },
+    {
+      "id": "I04",
+      "name": "입주자 명부",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "문서·텍스처 제작 / 3D 재생성 불필요",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "source": null
+    },
+    {
+      "id": "I05",
+      "name": "근무일지·메모",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "문서·텍스처 제작 / 3D 재생성 불필요",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "source": "NightRulesPrototype/Content/ThirdParty/PolyHaven/SM_GS_Logbook.uasset"
+    },
+    {
+      "id": "I06",
+      "name": "사진·봉투",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "문서·텍스처 제작 / 3D 재생성 불필요",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "source": null
+    },
+    {
+      "id": "I07",
+      "name": "음성 녹음기",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "source": null
+    },
+    {
+      "id": "I08",
+      "name": "소형 보관함",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "source": null
+    },
+    {
+      "id": "I09",
+      "name": "자물쇠",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "source": null
+    },
+    {
+      "id": "K01",
+      "name": "냉장고",
+      "target": "70 × 65 × 165 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_Fridge.uasset"
+    },
+    {
+      "id": "K02",
+      "name": "전자레인지",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "source": "NightRulesPrototype/Content/ThirdParty/PolyHaven/SM_PH_Microwave.uasset"
+    },
+    {
+      "id": "K03",
+      "name": "전기밥솥",
+      "target": "38 × 32 × 32 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_RiceCooker.uasset"
+    },
+    {
+      "id": "K04",
+      "name": "싱크대·하부장",
+      "target": "120 × 60 × 85 cm",
+      "status": "기존 생성물 있음 · 치수/분리 검수 우선",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "source": null
+    },
+    {
+      "id": "K05",
+      "name": "조리대·전기레인지",
+      "target": "240 × 65 × 88 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_KitchenCounter.uasset"
+    },
+    {
+      "id": "K06",
+      "name": "원형 식탁",
+      "target": "200 × 200 × 75 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_DiningTable.uasset"
+    },
+    {
+      "id": "K07",
+      "name": "식탁 의자",
+      "target": "42 × 44 × 80 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_Chair.uasset"
+    },
+    {
+      "id": "K08",
+      "name": "주방 상부장",
+      "target": "120 × 30 × 70 cm",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "source": null
+    },
+    {
+      "id": "K09",
+      "name": "식기·주방용품",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "source": null
+    },
+    {
+      "id": "R01",
+      "name": "빈 침대 프레임",
+      "target": "90 × 200 × 45 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_Bed.uasset"
+    },
+    {
+      "id": "R02",
+      "name": "매트리스·침구",
+      "target": "88 × 195 × 18 cm",
+      "status": "기존 생성물 있음 · 치수/분리 검수 우선",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "source": null
+    },
+    {
+      "id": "R03",
+      "name": "개인실 책상",
+      "target": "106 × 55 × 75 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_Desk.uasset"
+    },
+    {
+      "id": "R04",
+      "name": "좁은 옷장",
+      "target": "45 × 45 × 175 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/CoreProps/SM_CP_WardrobeDoor.uasset"
+    },
+    {
+      "id": "R05",
+      "name": "작은 책장",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "source": null
+    },
+    {
+      "id": "R06",
+      "name": "선풍기",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "source": null
+    },
+    {
+      "id": "R07",
+      "name": "옷·가방·슬리퍼",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 생성물 있음 · 치수/분리 검수 우선",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "source": null
+    },
+    {
+      "id": "R08",
+      "name": "휴지통",
+      "target": "20 × 20 × 28 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_Trashcan.uasset"
+    },
+    {
+      "id": "R09",
+      "name": "스탠드·멀티탭·시계",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "source": null
+    },
+    {
+      "id": "W01",
+      "name": "변기",
+      "target": "42 × 70 × 75 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_Toilet.uasset"
+    },
+    {
+      "id": "W02",
+      "name": "화장실 칸막이·문",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "source": null
+    },
+    {
+      "id": "W03",
+      "name": "세면대",
+      "target": "55 × 60 × 85 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_Washbasin.uasset"
+    },
+    {
+      "id": "W04",
+      "name": "거울 수납장",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "source": null
+    },
+    {
+      "id": "W05",
+      "name": "샤워 수전",
+      "target": "25 × 15 × 110 cm",
+      "status": "기존 생성물 있음 · 치수/분리 검수 우선",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "source": null
+    },
+    {
+      "id": "W06",
+      "name": "샤워실 칸막이·문",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "source": null
+    },
+    {
+      "id": "W07",
+      "name": "탈의 수납함",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "source": null
+    },
+    {
+      "id": "W08",
+      "name": "배수구·매트·환풍기",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "source": null
+    },
+    {
+      "id": "W09",
+      "name": "목욕용품",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "source": null
+    },
+    {
+      "id": "B01",
+      "name": "방문·문틀",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_Door.uasset"
+    },
+    {
+      "id": "B02",
+      "name": "안전 걸쇠",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": null
+    },
+    {
+      "id": "B03",
+      "name": "방화문",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": null
+    },
+    {
+      "id": "B04",
+      "name": "외부 출입문",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_EntranceDoor.uasset"
+    },
+    {
+      "id": "B05",
+      "name": "관리실 반유리 벽·옆문",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "정확한 치수의 구조 모듈 / 기존 구조 재사용",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": null
+    },
+    {
+      "id": "B06",
+      "name": "미닫이 창문",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": null
+    },
+    {
+      "id": "B07",
+      "name": "형광등",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/SM_Fluorescent.uasset"
+    },
+    {
+      "id": "B08",
+      "name": "CCTV 카메라",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": "NightRulesPrototype/Content/ThirdParty/PolyHaven/SM_PH_SecurityCamera.uasset"
+    },
+    {
+      "id": "B09",
+      "name": "소화기·유도등",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": "NightRulesPrototype/Content/ThirdParty/PolyHaven/SM_PH_Extinguisher.uasset"
+    },
+    {
+      "id": "B10",
+      "name": "계단·난간",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "정확한 치수의 구조 모듈 / 기존 구조 재사용",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": null
+    },
+    {
+      "id": "B11",
+      "name": "벽·문틀 구멍·바닥 모듈",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "정확한 치수의 구조 모듈 / 기존 구조 재사용",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": null
+    },
+    {
+      "id": "B12",
+      "name": "분전함·스위치·콘센트",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "source": null
+    },
+    {
+      "id": "U01",
+      "name": "접이식 빨래건조대",
+      "target": "150 × 60 × 110 cm",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "source": null
+    },
+    {
+      "id": "U02",
+      "name": "옥상 빨랫줄",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "source": null
+    },
+    {
+      "id": "U03",
+      "name": "널린 빨래·시트",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "source": null
+    },
+    {
+      "id": "U04",
+      "name": "세탁기",
+      "target": "65 × 70 × 95 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "source": "NightRulesPrototype/Content/PrototypeAssets/RecentAssetsV1/SM_RA_Washer.uasset"
+    },
+    {
+      "id": "U05",
+      "name": "세탁용품",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "source": null
+    },
+    {
+      "id": "U06",
+      "name": "창고 선반·상자",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "source": null
+    },
+    {
+      "id": "U07",
+      "name": "옥상 벽·배수·환기·배관",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "정확한 치수의 구조 모듈 / 기존 구조 재사용",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "source": null
+    },
+    {
+      "id": "U08",
+      "name": "에어컨 실외기",
+      "target": "80 × 32 × 55 cm",
+      "status": "기존 UE 파일 있음 · 외형 검토",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "source": "NightRulesPrototype/Content/ThirdParty/PolyHaven/SM_GS_AirCon.uasset"
+    },
+    {
+      "id": "U09",
+      "name": "청소도구·사다리",
+      "target": "치수 확정 전 / 생성 보류",
+      "status": "기존 구현·모델 대조 후 결정",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "source": null
+    }
+  ],
+  "images": [
+    "Art/AssetConcepts/v1/01-office.png",
+    "Art/AssetConcepts/v1/02-investigation.png",
+    "Art/AssetConcepts/v1/03-kitchen.png",
+    "Art/AssetConcepts/v1/04-rooms.png",
+    "Art/AssetConcepts/v1/05-washrooms.png",
+    "Art/AssetConcepts/v1/06-building.png",
+    "Art/AssetConcepts/v1/07-roof-utility.png",
+    "Art/Characters/Residents-Tripo-v1/residents-board.png",
+    "Art/EnvironmentConcepts/floor-material-review-v3/corridor-floor-comparison.png",
+    "Art/AssetConcepts/tripo-studio-v2/exterior-code-matched.png",
+    "Art/AssetConcepts/environment-v3/sparse-hillside.png",
+    "Art/EnvironmentConcepts/furniture-review-v2/floor-2.png",
+    "Art/GeneratedProps/six-v1/references/chair.png",
+    "Art/GeneratedProps/six-v1/references/bedding.png",
+    "Art/GeneratedProps/six-v1/references/sink.png",
+    "Art/GeneratedProps/six-v1/references/shower.png",
+    "Art/GeneratedProps/six-v1/references/slippers.png",
+    "Art/GeneratedProps/six-v1/references/books.png",
+    "Art/AssetConcepts/remaining-20-v1/05-dish-rack.png",
+    "Art/AssetConcepts/remaining-20-v1/07-detergent.png",
+    "Art/AssetConcepts/remaining-20-v1/08-storage-box.png",
+    "Art/AssetConcepts/remaining-20-v1/09-mop.png",
+    "Art/AssetConcepts/remaining-20-v1/11-sneakers.png",
+    "Art/AssetConcepts/remaining-20-v1/12-crate.png",
+    "Art/AssetConcepts/remaining-20-v1/13-ac-unit.png",
+    "Art/AssetConcepts/remaining-20-v1/14-meter-box.png",
+    "Art/AssetConcepts/remaining-20-v1/15-vent-cap.png",
+    "Art/AssetConcepts/remaining-20-v1/16-trash-bag.png",
+    "Art/AssetConcepts/remaining-20-v1/17-ashtray.png",
+    "Art/AssetConcepts/remaining-20-v1/18-water-tank.png",
+    "Art/AssetConcepts/remaining-20-v1/19-neighbor-house.png",
+    "Art/AssetConcepts/remaining-20-v1/20-retaining-wall.png",
+    "Art/AssetConcepts/tripo-studio-v1/A04.png",
+    "Art/AssetConcepts/remaining-20-v1/01-toilet.png",
+    "Art/AssetConcepts/remaining-20-v1/02-washbasin.png",
+    "Art/AssetConcepts/remaining-20-v1/03-trashcan.png",
+    "Art/AssetConcepts/remaining-20-v1/04-rice-cooker.png",
+    "Art/AssetConcepts/remaining-20-v1/06-laundry-basket.png",
+    "Art/AssetConcepts/remaining-20-v1/10-bucket.png"
+  ]
+}

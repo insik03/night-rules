@@ -1,0 +1,791 @@
+[
+  {
+    "id": "05-dish-rack",
+    "name": "식기 건조대",
+    "target_cm": [
+      45,
+      30,
+      18
+    ],
+    "source_raw_cm": [
+      100.0,
+      71.268,
+      40.254
+    ],
+    "after_cm": [
+      42.095,
+      30.0,
+      16.945
+    ],
+    "method": "uniform_fit",
+    "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": false,
+    "parts": [
+      "SM_05_dish_rack"
+    ],
+    "triangles": 12817,
+    "detail": {},
+    "source_sha256": "f2714b2389d6667cabc5ebab97144e3f7847068aecada54e4d2f8feff1d4b4d7",
+    "runtime_applied": false,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "review_only_pending_placement"
+  },
+  {
+    "id": "07-detergent",
+    "name": "세제 용기",
+    "target_cm": [
+      14,
+      9,
+      26
+    ],
+    "source_raw_cm": [
+      54.859,
+      28.526,
+      100.0
+    ],
+    "after_cm": [
+      14.0,
+      7.28,
+      25.52
+    ],
+    "method": "uniform_fit",
+    "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": false,
+    "parts": [
+      "SM_07_detergent"
+    ],
+    "triangles": 8182,
+    "detail": {},
+    "source_sha256": "c243935010f1b0efa46fb78418bcbe7405b30a9ea672b12678beb5bea03dd610",
+    "runtime_applied": false,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "review_only_pending_placement"
+  },
+  {
+    "id": "08-storage-box",
+    "name": "종이 보관 상자",
+    "target_cm": [
+      60,
+      40,
+      50
+    ],
+    "source_raw_cm": [
+      100.0,
+      78.549,
+      82.6
+    ],
+    "after_cm": [
+      60.0,
+      40.0,
+      50.0
+    ],
+    "method": "rebuild_hollow_carton",
+    "note": "60×40×50cm 빈 상자 본체와 네 개 덮개를 별도 제작. 기존 봉인 테이프는 제거한 개봉 상태. 새 골판지 재질 사용.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": true,
+    "parts": [
+      "SM_CartonBody",
+      "SM_CartonFlapY-1",
+      "SM_CartonFlapY1",
+      "SM_CartonFlapX-1",
+      "SM_CartonFlapX1"
+    ],
+    "triangles": 972,
+    "detail": {},
+    "source_sha256": "b83d9d77f4deb8c5ddffcf8f08862e5c1ba4fc2944d133f88c8539eda760dc21",
+    "runtime_applied": true,
+    "credits_spent": 0,
+    "motion_samples": [
+      {
+        "frame": 1,
+        "assembly_cm": [
+          60.0,
+          40.0,
+          50.0
+        ],
+        "leaf_origins_m": [
+          [
+            0.0,
+            -0.19750000536441803,
+            0.4975000023841858
+          ],
+          [
+            0.0,
+            0.19750000536441803,
+            0.4975000023841858
+          ],
+          [
+            -0.29750001430511475,
+            0.0,
+            0.4925000071525574
+          ],
+          [
+            0.29750001430511475,
+            0.0,
+            0.4925000071525574
+          ]
+        ]
+      },
+      {
+        "frame": 16,
+        "assembly_cm": [
+          60.0,
+          40.093,
+          55.498
+        ],
+        "leaf_origins_m": [
+          [
+            0.0,
+            -0.19750000536441803,
+            0.4975000023841858
+          ],
+          [
+            0.0,
+            0.19750000536441803,
+            0.4975000023841858
+          ],
+          [
+            -0.29750001430511475,
+            0.0,
+            0.4925000071525574
+          ],
+          [
+            0.29750001430511475,
+            0.0,
+            0.4925000071525574
+          ]
+        ]
+      },
+      {
+        "frame": 31,
+        "assembly_cm": [
+          60.0,
+          40.16,
+          65.392
+        ],
+        "leaf_origins_m": [
+          [
+            0.0,
+            -0.19750000536441803,
+            0.4975000023841858
+          ],
+          [
+            0.0,
+            0.19750000536441803,
+            0.4975000023841858
+          ],
+          [
+            -0.29750001430511475,
+            0.0,
+            0.4925000071525574
+          ],
+          [
+            0.29750001430511475,
+            0.0,
+            0.4925000071525574
+          ]
+        ]
+      },
+      {
+        "frame": 46,
+        "assembly_cm": [
+          60.0,
+          40.01,
+          69.299
+        ],
+        "leaf_origins_m": [
+          [
+            0.0,
+            -0.19750000536441803,
+            0.4975000023841858
+          ],
+          [
+            0.0,
+            0.19750000536441803,
+            0.4975000023841858
+          ],
+          [
+            -0.29750001430511475,
+            0.0,
+            0.4925000071525574
+          ],
+          [
+            0.29750001430511475,
+            0.0,
+            0.4925000071525574
+          ]
+        ]
+      },
+      {
+        "frame": 61,
+        "assembly_cm": [
+          67.463,
+          50.077,
+          68.686
+        ],
+        "leaf_origins_m": [
+          [
+            0.0,
+            -0.19750000536441803,
+            0.4975000023841858
+          ],
+          [
+            0.0,
+            0.19750000536441803,
+            0.4975000023841858
+          ],
+          [
+            -0.29750001430511475,
+            0.0,
+            0.4925000071525574
+          ],
+          [
+            0.29750001430511475,
+            0.0,
+            0.4925000071525574
+          ]
+        ]
+      }
+    ],
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "world_placed"
+  },
+  {
+    "id": "09-mop",
+    "name": "대걸레",
+    "target_cm": [
+      30,
+      12,
+      135
+    ],
+    "source_raw_cm": [
+      21.862,
+      9.15,
+      100.0
+    ],
+    "after_cm": [
+      28.671,
+      12.0,
+      131.148
+    ],
+    "method": "uniform_fit",
+    "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": false,
+    "parts": [
+      "SM_09_mop"
+    ],
+    "triangles": 8668,
+    "detail": {},
+    "source_sha256": "a4f7d5679364b4119801c1019206d1637cd5008b972a1321f575059976025aff",
+    "runtime_applied": true,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "world_placed"
+  },
+  {
+    "id": "11-sneakers",
+    "name": "운동화 한 켤레",
+    "target_cm": [
+      25,
+      30,
+      12
+    ],
+    "source_raw_cm": [
+      95.016,
+      100.0,
+      36.372
+    ],
+    "after_cm": [
+      25.0,
+      30.0,
+      10.908
+    ],
+    "method": "separate_pair_uniform_scale",
+    "note": "삼각형을 자르지 않고 신발 사이 빈 공간에서 좌우 분리. 각 신발 형태 유지, 한 켤레 폭25cm 안으로 간격 조정.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": false,
+    "parts": [
+      "SM_ShoeLeft",
+      "SM_ShoeRight"
+    ],
+    "triangles": 7886,
+    "detail": {},
+    "source_sha256": "fddaaf42d9ff95d7c27b5893d74c63ad8d521850516f151ef7293e919384bff0",
+    "runtime_applied": false,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "review_only_pending_placement"
+  },
+  {
+    "id": "12-crate",
+    "name": "플라스틱 운반 상자",
+    "target_cm": [
+      55,
+      35,
+      30
+    ],
+    "source_raw_cm": [
+      100.0,
+      73.475,
+      52.464
+    ],
+    "after_cm": [
+      55.0,
+      35.0,
+      30.0
+    ],
+    "method": "rebuild_open_grid",
+    "note": "55×35×30cm로 림·세로 리브·바닥 슬랫을 다시 제작. 내부와 격자 구멍을 실제로 비움. 새 플라스틱 재질 사용.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": true,
+    "parts": [
+      "SM_CrateBody"
+    ],
+    "triangles": 11772,
+    "detail": {},
+    "source_sha256": "13b115631d859cb3d1eb7407325c1494fc950c32412366c9371b763193d2965d",
+    "runtime_applied": true,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "world_placed"
+  },
+  {
+    "id": "13-ac-unit",
+    "name": "에어컨 실외기",
+    "target_cm": [
+      80,
+      32,
+      55
+    ],
+    "source_raw_cm": [
+      100.0,
+      70.805,
+      70.786
+    ],
+    "after_cm": [
+      80.0,
+      32.0,
+      55.0
+    ],
+    "method": "local_case_span_edit",
+    "note": "팬이 있는 전면과 뒤쪽 4.5cm 구간은 형상 유지. 몸통 중간 깊이와 오른쪽 서비스 패널 폭만 조정하여 80×32×55cm. 측면 UV 밀도 변화 검토 필요.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": true,
+    "parts": [
+      "SM_13_ac_unit"
+    ],
+    "triangles": 8107,
+    "detail": {
+      "x_case_edit": {
+        "axis": 0,
+        "old_cm": 77.69898176193237,
+        "new_cm": 80.0,
+        "preserved_end_bands_cm": [
+          55.9432668685913,
+          1.5
+        ]
+      },
+      "y_case_edit": {
+        "axis": 1,
+        "old_cm": 55.01452684402466,
+        "new_cm": 32.0,
+        "preserved_end_bands_cm": [
+          4.5,
+          4.5
+        ]
+      }
+    },
+    "source_sha256": "707c8134d4b84dda7a816aac67933c3ed6f5a4a6f2f041d06e3bc32a22ea6734",
+    "runtime_applied": true,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "world_placed"
+  },
+  {
+    "id": "14-meter-box",
+    "name": "전기 계량기함",
+    "target_cm": [
+      45,
+      22,
+      65
+    ],
+    "source_raw_cm": [
+      61.636,
+      51.031,
+      100.0
+    ],
+    "after_cm": [
+      45.0,
+      22.0,
+      65.0
+    ],
+    "method": "rebuild_enclosure_retain_front",
+    "note": "45×22×65cm 외함·내부 패널 재제작. 기존 창·잠금장치가 있는 전면을 별도 문으로 보존하고 우측 힌지 추가. 문 열림 105도.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": true,
+    "parts": [
+      "SM_MeterEnclosure",
+      "SM_MeterDoor"
+    ],
+    "triangles": 4944,
+    "detail": {},
+    "source_sha256": "551785fe2b672eb52edfa7b9e8447c96571d08176b6c9baaf2313d1f72b77fd7",
+    "runtime_applied": false,
+    "credits_spent": 0,
+    "motion_samples": [
+      {
+        "frame": 1,
+        "assembly_cm": [
+          45.0,
+          22.0,
+          65.0
+        ],
+        "leaf_origins_m": [
+          [
+            0.2035723775625229,
+            -0.1120000034570694,
+            0.32499998807907104
+          ]
+        ]
+      },
+      {
+        "frame": 16,
+        "assembly_cm": [
+          45.0,
+          33.0,
+          65.0
+        ],
+        "leaf_origins_m": [
+          [
+            0.2035723775625229,
+            -0.1120000034570694,
+            0.32499998807907104
+          ]
+        ]
+      },
+      {
+        "frame": 31,
+        "assembly_cm": [
+          45.0,
+          53.73,
+          65.0
+        ],
+        "leaf_origins_m": [
+          [
+            0.2035723775625229,
+            -0.1120000034570694,
+            0.32499998807907104
+          ]
+        ]
+      },
+      {
+        "frame": 46,
+        "assembly_cm": [
+          45.0,
+          62.482,
+          65.0
+        ],
+        "leaf_origins_m": [
+          [
+            0.2035723775625229,
+            -0.1120000034570694,
+            0.32499998807907104
+          ]
+        ]
+      },
+      {
+        "frame": 61,
+        "assembly_cm": [
+          52.704,
+          63.259,
+          65.0
+        ],
+        "leaf_origins_m": [
+          [
+            0.2035723775625229,
+            -0.1120000034570694,
+            0.32499998807907104
+          ]
+        ]
+      }
+    ],
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "review_only_pending_placement"
+  },
+  {
+    "id": "15-vent-cap",
+    "name": "환기 덕트 캡",
+    "target_cm": [
+      45,
+      45,
+      60
+    ],
+    "source_raw_cm": [
+      99.695,
+      98.433,
+      100.0
+    ],
+    "after_cm": [
+      45.0,
+      44.431,
+      60.0
+    ],
+    "method": "extend_straight_pipe",
+    "note": "상부 캡과 받침 크기는 유지하고 직선 덕트 구간만 연장. 높이 60cm, 지름은 45cm 이내.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": false,
+    "parts": [
+      "SM_15_vent_cap"
+    ],
+    "triangles": 10218,
+    "detail": {
+      "pipe_edit": {
+        "axis": 2,
+        "old_cm": 45.13767063617706,
+        "new_cm": 60.0,
+        "preserved_end_bands_cm": [
+          8.0,
+          27.137670636177063
+        ]
+      }
+    },
+    "source_sha256": "074e129d08cd37b194656c5ce9b3ead787987dac75b821f8ef89664104ed3b2e",
+    "runtime_applied": true,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "world_placed"
+  },
+  {
+    "id": "16-trash-bag",
+    "name": "묶인 쓰레기봉투",
+    "target_cm": [
+      65,
+      45,
+      50
+    ],
+    "source_raw_cm": [
+      100.0,
+      88.95,
+      64.186
+    ],
+    "after_cm": [
+      50.59,
+      45.0,
+      32.472
+    ],
+    "method": "uniform_fit",
+    "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": false,
+    "parts": [
+      "SM_16_trash_bag"
+    ],
+    "triangles": 11133,
+    "detail": {},
+    "source_sha256": "7afcfbb7afff57ab0c21d41104276fb6469f5463275984549aee8800f8553419",
+    "runtime_applied": true,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "world_placed"
+  },
+  {
+    "id": "17-ashtray",
+    "name": "금속 재떨이",
+    "target_cm": [
+      25,
+      25,
+      60
+    ],
+    "source_raw_cm": [
+      48.216,
+      47.928,
+      100.0
+    ],
+    "after_cm": [
+      25.0,
+      24.85,
+      51.85
+    ],
+    "method": "uniform_fit",
+    "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": false,
+    "parts": [
+      "SM_17_ashtray"
+    ],
+    "triangles": 9953,
+    "detail": {},
+    "source_sha256": "b8ef2e9ce26fa16b53cccc7a6b50ab1f938ca68aab5a22692b0411403b73e352",
+    "runtime_applied": true,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "world_placed"
+  },
+  {
+    "id": "18-water-tank",
+    "name": "옥상 물탱크",
+    "target_cm": [
+      120,
+      120,
+      140
+    ],
+    "source_raw_cm": [
+      82.278,
+      92.541,
+      100.0
+    ],
+    "after_cm": [
+      106.692,
+      120.0,
+      129.672
+    ],
+    "method": "uniform_fit",
+    "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": false,
+    "parts": [
+      "SM_18_water_tank"
+    ],
+    "triangles": 10495,
+    "detail": {},
+    "source_sha256": "1c52dcff8e3726caef30eb566832ea7729fa237cd048b77d6832235eedf91fc3",
+    "runtime_applied": false,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "review_only_pending_placement"
+  },
+  {
+    "id": "19-neighbor-house",
+    "name": "낡은 저층 주택 외관",
+    "target_cm": [
+      700,
+      550,
+      340
+    ],
+    "source_raw_cm": [
+      100.012,
+      84.061,
+      55.648
+    ],
+    "after_cm": [
+      611.058,
+      513.599,
+      340.003
+    ],
+    "method": "uniform_fit",
+    "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": false,
+    "parts": [
+      "SM_19_neighbor_house"
+    ],
+    "triangles": 13739,
+    "detail": {},
+    "source_sha256": "a2e9ecf80ad325ea12d86f37bf01ecba9ac9b2357e197468c838e74e761d02f5",
+    "runtime_applied": false,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "review_only_pending_placement"
+  },
+  {
+    "id": "20-retaining-wall",
+    "name": "옹벽 마감 모듈",
+    "target_cm": [
+      200,
+      30,
+      200
+    ],
+    "source_raw_cm": [
+      94.231,
+      19.352,
+      100.0
+    ],
+    "after_cm": [
+      200.0,
+      30.0,
+      200.0
+    ],
+    "method": "rebuild_backing_keep_stone",
+    "note": "기존 돌 표면을 보존하고 뒤쪽 지지체·양끝 마감·상단 캡을 재제작. 모듈 점유 200×30×200cm. 지형 배치 미정.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": true,
+    "parts": [
+      "SM_RetainingWallModule"
+    ],
+    "triangles": 5187,
+    "detail": {},
+    "source_sha256": "a23ddabfc40ddfeceb33b541f1371c5da49d23c66d1b055868cb959bae1dc588",
+    "runtime_applied": false,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "review_only_pending_placement"
+  },
+  {
+    "id": "A04",
+    "name": "접이식 건조대",
+    "target_cm": [
+      150,
+      60,
+      110
+    ],
+    "source_raw_cm": [
+      100.0,
+      39.494,
+      77.602
+    ],
+    "after_cm": [
+      141.749,
+      55.983,
+      109.999
+    ],
+    "method": "uniform_fit",
+    "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+    "within_target_envelope": true,
+    "exact_target_dimensions": false,
+    "parts": [
+      "SM_A04"
+    ],
+    "triangles": 15298,
+    "detail": {},
+    "source_sha256": "6dec846d5a1570fb00db0869f9cf011961f4fcc15bbda0aaa672e65a339a7e94",
+    "runtime_applied": false,
+    "credits_spent": 0,
+    "runtime_imported": true,
+    "runtime_review_verified": true,
+    "runtime_report": "runtime/verification.json",
+    "runtime_status": "review_only_pending_placement"
+  }
+]

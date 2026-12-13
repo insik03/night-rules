@@ -44,7 +44,7 @@ void ANRGameMode::SetupCCTV()
         auto* Target=NewObject<UTextureRenderTarget2D>(this); Target->InitCustomFormat(512,288,PF_B8G8R8A8,false);
         Capture->TextureTarget=Target; Capture->bCaptureEveryFrame=false; Capture->bCaptureOnMovement=false; Capture->CaptureSource=ESceneCaptureSource::SCS_FinalColorLDR;
         CCTVCameras.Add(Capture); CCTVTargets.Add(Target);
-        auto* UI=UMaterialInstanceDynamic::Create(LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/PrototypeAssets/M_CCTVUI.M_CCTVUI")),this);
+        auto* UI=UMaterialInstanceDynamic::Create(LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/PrototypeAssets/UIProps20261214/M_UI_CCTVSoft.M_UI_CCTVSoft")),this);
         UI->SetTextureParameterValue(TEXT("Feed"),Target); CCTVUIMaterials.Add(UI);
         CCTVBrushes[I].SetResourceObject(UI); CCTVBrushes[I].ImageSize=FVector2D(280,157.5f);
         auto* Housing=Prop(TEXT("cctvcam"),TEXT(""),Locations[I]+FVector(0,0,5),FVector(1));
@@ -78,7 +78,7 @@ void ANRGameMode::SetupCCTV()
         Surface->SetRelativeLocation(IsCCTV?FVector(0,15.1,18):FVector(0,17.7,25.5)); Surface->SetRelativeRotation(FRotator(0,0,90));
         Surface->SetRelativeScale3D(IsCCTV?FVector(.255,.195,1):FVector(.31,.225,1)); Surface->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         Surface->SetCastShadow(false); Surface->RegisterComponent();
-        auto* Material=UMaterialInstanceDynamic::Create(LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/PrototypeAssets/M_Display.M_Display")),P);
+        auto* Material=UMaterialInstanceDynamic::Create(LoadObject<UMaterialInterface>(nullptr,IsCCTV?TEXT("/Game/PrototypeAssets/UIProps20261214/M_UI_CRT.M_UI_CRT"):TEXT("/Game/PrototypeAssets/M_Display.M_Display")),P);
         Surface->SetMaterial(0,Material);
         if(IsCCTV) CCTVMonitorMaterials[Monitor]=Material;
         else Material->SetTextureParameterValue(TEXT("Feed"),LoadObject<UTexture2D>(nullptr,TEXT("/Game/PrototypeAssets/T_ResidentScreen.T_ResidentScreen")));

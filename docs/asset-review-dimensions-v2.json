@@ -1,0 +1,3491 @@
+{
+  "date": "2026-12-04",
+  "unit": "cm",
+  "generation_count": 0,
+  "credits_spent": 0,
+  "mesh_files_measured": 86,
+  "authored_review_models": {
+    "blender": "5.2.2 LTS",
+    "fbx_count": 40,
+    "review_count": 31,
+    "review_pass": 31,
+    "source_blend_sha256": "d9f6cd9b5e07b267808dcfafb958d4ca48c6fb726d2e400dd3f2ce14c6e240b3",
+    "source_files_modified": false
+  },
+  "source_sha256": {
+    "Art/EnvironmentConcepts/unified-v15/furniture-layout.json": "0d6171a8fb61d3e5f9867e2965fcabff3313a543fccdec05f3070f1c61a1ef44",
+    "NightRulesPrototype/Source/NightRulesPrototype/NRArchitecture.cpp": "e3cc133bbadc1ac986ca77b24151744c4798f1dfb7b2cbbf500dc3456efe5093",
+    "NightRulesPrototype/Source/NightRulesPrototype/NRRecentAssets.cpp": "ecd2c8c74f4b0d59e8dc52ec48552728df1381e22f001ab22537dd7dd8bf2e3b",
+    "NightRulesPrototype/Source/NightRulesPrototype/NRCoreProps.cpp": "03616ae087c37ae5ebc2af19a7c1401acc77b66795727ee3babf6506cebe9fc3",
+    "NightRulesPrototype/Source/NightRulesPrototype/NRGame.cpp": "79634d8c3e1a897e6747c321ab470bdba8b1a801633c442a3c85e45ae2c3d773",
+    "NightRulesPrototype/Content/Data/demo-walk.json": "b746f055a29599d90647bcfe94a2cd822ad2912f213751593a03d16256855b60"
+  },
+  "pending": [
+    {
+      "id": "05-dish-rack",
+      "name": "식기 건조대",
+      "dimensions_cm": [
+        45,
+        30,
+        18
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/05-dish-rack.png",
+      "status": "추가·교체 후보",
+      "parts": "배수 트레이·수저통 분리 권장. 철망은 막힌 면 없이 제작.",
+      "location": "층별 주방 — 싱크대 추가안 / 기존 조리대 위안 중 선택",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 1,
+          "x": 740,
+          "y": -840,
+          "z": 85,
+          "yaw": 0,
+          "option": "A",
+          "bounds_cm": [
+            [
+              717.5,
+              -855.0,
+              85
+            ],
+            [
+              762.5,
+              -825.0,
+              103
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        },
+        {
+          "floor": 1,
+          "x": 990,
+          "y": -840,
+          "z": 89,
+          "yaw": 0,
+          "option": "B",
+          "bounds_cm": [
+            [
+              967.5,
+              -855.0,
+              89
+            ],
+            [
+              1012.5,
+              -825.0,
+              107
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": [
+            {
+              "with_id": "recent_rice_0",
+              "overlap_xyz_cm": [
+                27.584,
+                29.625,
+                17.9
+              ]
+            }
+          ]
+        },
+        {
+          "floor": 2,
+          "x": 1190,
+          "y": -840,
+          "z": 405,
+          "yaw": 0,
+          "option": "A",
+          "bounds_cm": [
+            [
+              1167.5,
+              -855.0,
+              405
+            ],
+            [
+              1212.5,
+              -825.0,
+              423
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        },
+        {
+          "floor": 2,
+          "x": 1440,
+          "y": -840,
+          "z": 409,
+          "yaw": 0,
+          "option": "B",
+          "bounds_cm": [
+            [
+              1417.5,
+              -855.0,
+              409
+            ],
+            [
+              1462.5,
+              -825.0,
+              427
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": [
+            {
+              "with_id": "recent_rice_1",
+              "overlap_xyz_cm": [
+                27.584,
+                29.625,
+                17.9
+              ]
+            }
+          ]
+        },
+        {
+          "floor": 3,
+          "x": 1190,
+          "y": -840,
+          "z": 725,
+          "yaw": 0,
+          "option": "A",
+          "bounds_cm": [
+            [
+              1167.5,
+              -855.0,
+              725
+            ],
+            [
+              1212.5,
+              -825.0,
+              743
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        },
+        {
+          "floor": 3,
+          "x": 1440,
+          "y": -840,
+          "z": 729,
+          "yaw": 0,
+          "option": "B",
+          "bounds_cm": [
+            [
+              1417.5,
+              -855.0,
+              729
+            ],
+            [
+              1462.5,
+              -825.0,
+              747
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": [
+            {
+              "with_id": "recent_rice_2",
+              "overlap_xyz_cm": [
+                27.584,
+                29.625,
+                17.9
+              ]
+            }
+          ]
+        }
+      ],
+      "verdict": "결정·수정 필요",
+      "review_note": "B안은 현재 런타임 밥솥과 3개 층 모두 겹침. A안은 싱크대 제작·배수판 방향·상판 높이 확정 전 보류. A/B 동시 배치 금지.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "07-detergent",
+      "name": "세제 용기",
+      "dimensions_cm": [
+        14,
+        9,
+        26
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/07-detergent.png",
+      "status": "추가·교체 후보",
+      "parts": "닫힌 장식 소품. 뚜껑 개폐는 필요한 경우에만.",
+      "location": "옥상 세제 수납장 내부",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 4,
+          "x": 3300,
+          "y": -750,
+          "z": 1002,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              3293.0,
+              -754.5,
+              1002
+            ],
+            [
+              3307.0,
+              -745.5,
+              1028
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "결정·수정 필요",
+      "review_note": "14×9×26은 수납장 외형 안에 들어가지만 내부 선반 간격과 문 개폐는 미검증. 현재 수납장은 단일 메시여서 조사용 문 분리가 필요.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "08-storage-box",
+      "name": "종이 보관 상자",
+      "dimensions_cm": [
+        60,
+        40,
+        50
+      ],
+      "dimension_status": "도면 목표",
+      "image": "Art/AssetConcepts/remaining-20-v1/08-storage-box.png",
+      "status": "추가·교체 후보",
+      "parts": "상자 본체·뚜껑 분리. 내부 조사 가능하도록 빈 공간 확보.",
+      "location": "2·3층 수납실",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 2,
+          "x": -200,
+          "y": -810,
+          "z": 320,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              -230.0,
+              -830.0,
+              320
+            ],
+            [
+              -170.0,
+              -790.0,
+              370
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        },
+        {
+          "floor": 3,
+          "x": -200,
+          "y": -810,
+          "z": 640,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              -230.0,
+              -830.0,
+              640
+            ],
+            [
+              -170.0,
+              -790.0,
+              690
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "배치 조건부",
+      "review_note": "60×40×50cm 도면 점유와 일치. 종이상자 뚜껑을 별도 부품으로 제작해야 내부 조사 가능.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "09-mop",
+      "name": "대걸레",
+      "dimensions_cm": [
+        30,
+        12,
+        135
+      ],
+      "dimension_status": "청소구역 점유 외형 내 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/09-mop.png",
+      "status": "추가·교체 후보",
+      "parts": "고정 소품. 귀신 소품으로 임의 전환하지 않음.",
+      "location": "1층 창고·청소 공간",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 1,
+          "x": -440,
+          "y": -620,
+          "z": 0,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              -455.0,
+              -626.0,
+              0
+            ],
+            [
+              -425.0,
+              -614.0,
+              135
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "배치 조건부",
+      "review_note": "30×12×135cm는 청소도구 구역 35×70×140cm 안에 들어감. 기울이면 외형이 달라지므로 최종 기대는 각도 검수 필요.",
+      "dimensions_match_layout": "청소 구역 안에 단품 외형 포함",
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "11-sneakers",
+      "name": "운동화 한 켤레",
+      "dimensions_cm": [
+        25,
+        30,
+        12
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/11-sneakers.png",
+      "status": "추가·교체 후보",
+      "parts": "왼쪽·오른쪽 신발 분리.",
+      "location": "입주민 객실 안쪽",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 1,
+          "x": 2450,
+          "y": 130,
+          "z": 0,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              2437.5,
+              115.0,
+              0
+            ],
+            [
+              2462.5,
+              145.0,
+              12
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "배치 조건부",
+      "review_note": "25×30×12cm 한 켤레 기준. 110호 안쪽 제안 좌표여서 복도 점유 없음. 다른 방 반복 배치는 별도 검수.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "12-crate",
+      "name": "플라스틱 운반 상자",
+      "dimensions_cm": [
+        55,
+        35,
+        30
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/12-crate.png",
+      "status": "추가·교체 후보",
+      "parts": "손잡이·통풍 구멍 유지. 반복 적재.",
+      "location": "창고·옥상",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 1,
+          "x": -90,
+          "y": -850,
+          "z": 0,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              -117.5,
+              -867.5,
+              0
+            ],
+            [
+              -62.5,
+              -832.5,
+              30
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "배치 조건부",
+      "review_note": "55×35×30cm, 창고 서측 외벽·중앙 벽 밖으로 돌출하지 않음. 여러 단 적재 시 높이와 쓰러짐 연출은 별도.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "13-ac-unit",
+      "name": "에어컨 실외기",
+      "dimensions_cm": [
+        80,
+        32,
+        55
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/13-ac-unit.png",
+      "status": "추가·교체 후보",
+      "parts": "기존 SM_GS_AirCon과 비교 후 재사용 우선.",
+      "location": "외벽·이웃집",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 1,
+          "x": 800,
+          "y": -927,
+          "z": 120,
+          "yaw": 180,
+          "option": null,
+          "bounds_cm": [
+            [
+              760.0,
+              -943.0,
+              120
+            ],
+            [
+              840.0,
+              -911.0,
+              175
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "배치 조건부",
+      "review_note": "80×32×55cm 실외기. 기존 SM_GS_AirCon은 80×20.5×28cm 실내기이므로 재사용 대체 불가. 벽 브래킷·배관은 분리 제작.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "14-meter-box",
+      "name": "전기 계량기함",
+      "dimensions_cm": [
+        45,
+        22,
+        65
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/14-meter-box.png",
+      "status": "추가·교체 후보",
+      "parts": "함 본체·문 분리. 미터 숫자·표시는 별도 텍스처.",
+      "location": "현관 밖 외벽",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 1,
+          "x": 80,
+          "y": -919,
+          "z": 100,
+          "yaw": 180,
+          "option": null,
+          "bounds_cm": [
+            [
+              57.5,
+              -930.0,
+              100
+            ],
+            [
+              102.5,
+              -908.0,
+              165
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "결정·수정 필요",
+      "review_note": "45×22×65cm, 현 제안은 남측 외벽 좌표임. 이전 «현관 옆» 설명과 불일치. 현관 쪽 이동은 새 배치 결정이므로 보류.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "15-vent-cap",
+      "name": "환기 덕트 캡",
+      "dimensions_cm": [
+        45,
+        45,
+        60
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/15-vent-cap.png",
+      "status": "추가·교체 후보",
+      "parts": "회전 연출이 필요하면 상부 캡을 분리.",
+      "location": "옥상·이웃 지붕",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 4,
+          "x": 2650,
+          "y": -740,
+          "z": 960,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              2627.5,
+              -762.5,
+              960
+            ],
+            [
+              2672.5,
+              -717.5,
+              1020
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "배치 조건부",
+      "review_note": "45×45×60cm 옥상 제안. 물탱크와 X방향 여유 117.5cm. 관통 배관·받침 구조 미확정.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "16-trash-bag",
+      "name": "묶인 쓰레기봉투",
+      "dimensions_cm": [
+        65,
+        45,
+        50
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/16-trash-bag.png",
+      "status": "추가·교체 후보",
+      "parts": "장식용. 동일 메시 회전·색상 변형 가능.",
+      "location": "건물 측면 수거 자리",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 1,
+          "x": 450,
+          "y": 600,
+          "z": 0,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              417.5,
+              577.5,
+              0
+            ],
+            [
+              482.5,
+              622.5,
+              50
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "배치 조건부",
+      "review_note": "65×45×50cm는 묶음 점유 크기. 이미지가 단일 봉투처럼 보이므로 최종 단품/묶음 기준 확인 필요. 현관 중심과 분리.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "17-ashtray",
+      "name": "금속 재떨이",
+      "dimensions_cm": [
+        25,
+        25,
+        60
+      ],
+      "dimension_status": "배치 검토용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/17-ashtray.png",
+      "status": "추가·교체 후보",
+      "parts": "고정 소품. 출입구 유효 폭 밖에 배치.",
+      "location": "외부 출입구 옆",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 1,
+          "x": 3200,
+          "y": 850,
+          "z": 0,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              3187.5,
+              837.5,
+              0
+            ],
+            [
+              3212.5,
+              862.5,
+              60
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "배치 조건부",
+      "review_note": "25×25×60cm. 도로 시작선 Y=1050과 187.5cm 여유. 흡연 공간 지정은 아직 제안.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "18-water-tank",
+      "name": "옥상 물탱크",
+      "dimensions_cm": [
+        120,
+        120,
+        140
+      ],
+      "dimension_status": "이웃집 배경용 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/18-water-tank.png",
+      "status": "추가·교체 후보",
+      "parts": "탱크·받침·배관 연결부 구분. 옥상 위치는 제안.",
+      "location": "옥상·이웃 주택 후보",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 4,
+          "x": 2450,
+          "y": -750,
+          "z": 960,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              2390.0,
+              -810.0,
+              960
+            ],
+            [
+              2510.0,
+              -690.0,
+              1100
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "결정·수정 필요",
+      "review_note": "120×120×140cm. 도면에는 본 건물 옥상 대안이 있으나 초기 시안은 이웃집용. 위치 결정 전 배관·받침·3D 주문 보류.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "19-neighbor-house",
+      "name": "낡은 저층 주택 외관",
+      "dimensions_cm": [
+        700,
+        550,
+        340
+      ],
+      "dimension_status": "배경용 제안·고시원 본체 아님",
+      "image": "Art/AssetConcepts/remaining-20-v1/19-neighbor-house.png",
+      "status": "추가·교체 후보",
+      "parts": "고시원 본체 아님. 창밖 배경용 저층 주택.",
+      "location": "드문드문 보이는 주변 저층 주택",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 1,
+          "x": 1000,
+          "y": -2300,
+          "z": 0,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              650.0,
+              -2575.0,
+              0
+            ],
+            [
+              1350.0,
+              -2025.0,
+              340
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "결정·수정 필요",
+      "review_note": "700×550×340cm는 이웃집 1동 목표. 고시원 남측 외벽과 1117cm 이격. 지형/지지면 미구현, 창밖 시선·가림 검증 필요.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "20-retaining-wall",
+      "name": "옹벽 마감 모듈",
+      "dimensions_cm": [
+        200,
+        30,
+        200
+      ],
+      "dimension_status": "반복 마감 모듈 제안",
+      "image": "Art/AssetConcepts/remaining-20-v1/20-retaining-wall.png",
+      "status": "추가·교체 후보",
+      "parts": "지형·충돌은 별도 정확한 모듈. 표면 마감 후보.",
+      "location": "대지 주변 비탈",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 1,
+          "x": 1800,
+          "y": -1250,
+          "z": 0,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              1700.0,
+              -1265.0,
+              0
+            ],
+            [
+              1900.0,
+              -1235.0,
+              200
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "결정·수정 필요",
+      "review_note": "200×30×200cm 마감 모듈. 남측 외벽과 327cm 간격. 지형과 단차가 없으므로 반복 수량·지지체 미확정.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    },
+    {
+      "id": "A04",
+      "name": "접이식 건조대",
+      "dimensions_cm": [
+        150,
+        60,
+        110
+      ],
+      "dimension_status": "도면 제작·배치 제안",
+      "image": "Art/AssetConcepts/tripo-studio-v1/A04.png",
+      "status": "추가·교체 후보",
+      "parts": "상부 프레임·다리 분리; 펼친 상태 외형",
+      "location": "옥상 빨래 공간 / 1개",
+      "evidence": null,
+      "placement_audit": [
+        {
+          "floor": 4,
+          "x": 400,
+          "y": -600,
+          "z": 960,
+          "yaw": 0,
+          "option": null,
+          "bounds_cm": [
+            [
+              325.0,
+              -630.0,
+              960
+            ],
+            [
+              475.0,
+              -570.0,
+              1070
+            ]
+          ],
+          "demo_segment_candidates": [],
+          "door_broadphase_candidates": [],
+          "corridor_2f_overlap": false,
+          "runtime_overlaps": []
+        }
+      ],
+      "verdict": "배치 조건부",
+      "review_note": "150×60×110cm 펼친 상태. 현재 옥상 제안 위치로는 계단실과 분리. 접는 애니메이션은 요구하지 않았으므로 추가하지 않음.",
+      "dimensions_match_layout": true,
+      "generation": "미주문 / 사용자 이미지 확인 전"
+    }
+  ],
+  "catalog": [
+    {
+      "id": "O01",
+      "name": "관리실 책상",
+      "group": "관리실",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "target_cm": [
+        264,
+        55,
+        75
+      ],
+      "actual": {
+        "dimensions_cm": [
+          264.0,
+          55.0,
+          75.0
+        ],
+        "min_cm": [
+          -132.0,
+          -27.5,
+          0.0
+        ],
+        "max_cm": [
+          132.0,
+          27.5,
+          75.0
+        ],
+        "triangles": 972,
+        "mesh_objects": 1,
+        "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_DeskBody.fbx",
+        "name": "SM_RA_DeskBody",
+        "sha256": "78917d7b1894c810aa1a5252c484f439592ebe9f2acd789fe9be51bb077b14c9",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "264×55×75cm 실측 일치. 초기 시트의 100cm 책상 외형은 폐기 기준. 새로 늘리지 않음."
+    },
+    {
+      "id": "O02",
+      "name": "사무용 의자",
+      "group": "관리실",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "target_cm": [
+        45,
+        45,
+        90
+      ],
+      "actual": {
+        "dimensions_cm": [
+          48.0,
+          52.0,
+          88.0
+        ],
+        "min_cm": [
+          -24.0,
+          -26.0,
+          0.0
+        ],
+        "max_cm": [
+          24.0,
+          26.0,
+          88.0
+        ],
+        "triangles": 3356,
+        "mesh_objects": 1,
+        "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Chair.fbx",
+        "name": "SM_PH_Chair",
+        "sha256": "537e113b5864648fd0172fe0b5d9328538e07dce1bfafc001069f8f8972f0061"
+      },
+      "status": "기존 파일 검토",
+      "note": "현재 의자 48×52×88cm. 도면 45×45×90cm와 다름. 목표 공간과 앉기 위치 검수 후 유지/교체 결정."
+    },
+    {
+      "id": "O03",
+      "name": "유선 전화기",
+      "group": "관리실",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "target_cm": [
+        30,
+        21,
+        12
+      ],
+      "actual": {
+        "dimensions_cm": [
+          32.0,
+          26.0,
+          14.0
+        ],
+        "min_cm": [
+          -16.0,
+          -13.0,
+          0.0
+        ],
+        "max_cm": [
+          16.0,
+          13.0,
+          14.0
+        ],
+        "triangles": 13999,
+        "mesh_objects": 1,
+        "file": "Art/CoreProps/v1/Unreal/SM_CP_Phone.fbx",
+        "name": "SM_CP_Phone",
+        "sha256": "d08193f081f21cfab96344996496536ee54dff7c96eaac831a72475cd4fa3181",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "도면 목표 치수는 확인. 실제 조립·개폐·지지면 치수는 반입 전 검수."
+    },
+    {
+      "id": "O04",
+      "name": "입주자 관리 PC",
+      "group": "관리실",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "target_cm": [
+        42,
+        20,
+        38
+      ],
+      "actual": {
+        "dimensions_cm": [
+          39.975,
+          35.019,
+          41.141
+        ],
+        "min_cm": [
+          -19.987,
+          -17.51,
+          0.0
+        ],
+        "max_cm": [
+          19.987,
+          17.51,
+          41.141
+        ],
+        "triangles": 2310,
+        "mesh_objects": 1,
+        "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_CRT.fbx",
+        "name": "SM_PH_CRT",
+        "sha256": "efe9aa0282d0cd0e7b75fed8cdde37b2f3118b43d43afd68f22d20b562347301"
+      },
+      "status": "기존 파일 검토",
+      "note": "화면·본체·키보드를 합친 세트 치수가 아님. 현재 수치는 CRT 단품 외형."
+    },
+    {
+      "id": "O05",
+      "name": "CCTV 모니터",
+      "group": "관리실",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "target_cm": [
+        28,
+        27,
+        30
+      ],
+      "actual": {
+        "dimensions_cm": [
+          32.0,
+          30.0,
+          30.0
+        ],
+        "min_cm": [
+          -16.0,
+          -15.0,
+          0.0
+        ],
+        "max_cm": [
+          16.0,
+          15.0,
+          30.0
+        ],
+        "triangles": 14000,
+        "mesh_objects": 1,
+        "file": "Art/CoreProps/v1/Unreal/SM_CP_CRT.fbx",
+        "name": "SM_CP_CRT",
+        "sha256": "e6dfceb5d57552c6894345fdf14e4cdb51e74fbbfc5cb08c542e261ea3221f72",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "현재 모니터 32×30×30cm, 도면 28×27×30cm와 다름. 5대 스택은 기존 자동 검사 통과 기록이 있으나 도면과 값 통일 필요."
+    },
+    {
+      "id": "O06",
+      "name": "CCTV 녹화기",
+      "group": "관리실",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "O07",
+      "name": "열쇠 보관함",
+      "group": "관리실",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "O08",
+      "name": "야간수칙 게시판",
+      "group": "관리실",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "문서·텍스처 제작",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음. 문서 내용과 글꼴은 별도 제작하며 3D 모델 주문에서 제외."
+    },
+    {
+      "id": "O09",
+      "name": "서류 보관함",
+      "group": "관리실",
+      "image": "Art/AssetConcepts/v1/01-office.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "I01",
+      "name": "일반/UV 손전등",
+      "group": "조사 도구와 단서",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "target_cm": null,
+      "actual": {
+        "dimensions_cm": [
+          25.0,
+          7.5,
+          7.5
+        ],
+        "min_cm": [
+          -12.546,
+          -3.75,
+          0.0
+        ],
+        "max_cm": [
+          12.454,
+          3.75,
+          7.5
+        ],
+        "triangles": 14000,
+        "mesh_objects": 1,
+        "file": "Art/CoreProps/v1/Unreal/SM_CP_Flashlight.fbx",
+        "name": "SM_CP_Flashlight",
+        "sha256": "11fd98e3ca29e3c3481d3e5a85eb5ad459ff32207bd3c078ec1d4a442323a111",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "긴 축 X=길이25cm, 직경7.5cm. 일반적인 가구 폭·깊이·높이와 구분."
+    },
+    {
+      "id": "I02",
+      "name": "교체형 UV 카트리지",
+      "group": "조사 도구와 단서",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "target_cm": null,
+      "actual": {
+        "dimensions_cm": [
+          7.5,
+          4.0,
+          4.0
+        ],
+        "min_cm": [
+          -3.713,
+          -2.0,
+          0.0
+        ],
+        "max_cm": [
+          3.787,
+          2.0,
+          4.0
+        ],
+        "triangles": 6000,
+        "mesh_objects": 1,
+        "file": "Art/CoreProps/v1/Unreal/SM_CP_Cartridge.fbx",
+        "name": "SM_CP_Cartridge",
+        "sha256": "43301da451692b09fd5cf1a5d61a72e70609c78bb0aeda5160c08ed92fe05edc",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "긴 축7.5cm. 손전등 장착 슬롯과 맞는 기존 카트리지 재사용."
+    },
+    {
+      "id": "I03",
+      "name": "방 열쇠",
+      "group": "조사 도구와 단서",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "target_cm": null,
+      "actual": {
+        "dimensions_cm": [
+          15.8,
+          4.5,
+          1.4
+        ],
+        "min_cm": [
+          -6.0,
+          -2.25,
+          -0.6
+        ],
+        "max_cm": [
+          9.8,
+          2.25,
+          0.8
+        ],
+        "triangles": 196,
+        "mesh_objects": 1,
+        "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_KeyTag.fbx",
+        "name": "SM_GS_KeyTag",
+        "sha256": "2626c7c4ef78bfeb2f8fa149368fbee6b5f10bba595f975ed1da5a0e0973ecfc"
+      },
+      "status": "기존 파일 검토",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "I04",
+      "name": "입주자 명부",
+      "group": "조사 도구와 단서",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "문서·텍스처 제작",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음. 문서 내용과 글꼴은 별도 제작하며 3D 모델 주문에서 제외."
+    },
+    {
+      "id": "I05",
+      "name": "근무일지·메모",
+      "group": "조사 도구와 단서",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "target_cm": null,
+      "actual": {
+        "dimensions_cm": [
+          31.0,
+          22.5,
+          1.4
+        ],
+        "min_cm": [
+          -15.5,
+          -11.25,
+          0.0
+        ],
+        "max_cm": [
+          15.5,
+          11.25,
+          1.4
+        ],
+        "triangles": 552,
+        "mesh_objects": 1,
+        "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_Logbook.fbx",
+        "name": "SM_GS_Logbook",
+        "sha256": "799b1cf2146b343e05dc33403838b0458a9a5ce3763a66fd37fc2d2779089892"
+      },
+      "status": "문서·텍스처 제작",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음. 문서 내용과 글꼴은 별도 제작하며 3D 모델 주문에서 제외."
+    },
+    {
+      "id": "I06",
+      "name": "사진·봉투",
+      "group": "조사 도구와 단서",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "문서·텍스처 제작",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음. 문서 내용과 글꼴은 별도 제작하며 3D 모델 주문에서 제외."
+    },
+    {
+      "id": "I07",
+      "name": "음성 녹음기",
+      "group": "조사 도구와 단서",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "I08",
+      "name": "소형 보관함",
+      "group": "조사 도구와 단서",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "I09",
+      "name": "자물쇠",
+      "group": "조사 도구와 단서",
+      "image": "Art/AssetConcepts/v1/02-investigation.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "K01",
+      "name": "냉장고",
+      "group": "공용주방",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "target_cm": [
+        70,
+        65,
+        165
+      ],
+      "actual": {
+        "dimensions_cm": [
+          62.0,
+          59.5,
+          169.927
+        ],
+        "min_cm": [
+          -31.0,
+          -27.0,
+          0.0
+        ],
+        "max_cm": [
+          31.0,
+          32.5,
+          169.927
+        ],
+        "triangles": 3491,
+        "mesh_objects": 1,
+        "file": "Art/CoreProps/v1/Unreal/SM_CP_FridgeBody.fbx",
+        "name": "SM_CP_FridgeBody",
+        "sha256": "68b6afbaad6d3df71a27fda4fddd5e1ccc5461f886ae149b770bfc9180787015",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "실측은 본체만 포함. 문짝·손잡이 합성 외형과 개방 궤적은 별도."
+    },
+    {
+      "id": "K02",
+      "name": "전자레인지",
+      "group": "공용주방",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "target_cm": null,
+      "actual": {
+        "dimensions_cm": [
+          52.0,
+          40.0,
+          32.0
+        ],
+        "min_cm": [
+          -26.0,
+          -20.0,
+          0.0
+        ],
+        "max_cm": [
+          26.0,
+          20.0,
+          32.0
+        ],
+        "triangles": 8120,
+        "mesh_objects": 1,
+        "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Microwave.fbx",
+        "name": "SM_PH_Microwave",
+        "sha256": "d811d30debfe9698bddf3c2bf30943c2abd2261f8e5751b4abed44d4a76393e8"
+      },
+      "status": "기존 파일 검토",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "K03",
+      "name": "전기밥솥",
+      "group": "공용주방",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "target_cm": [
+        38,
+        32,
+        32
+      ],
+      "actual": {
+        "dimensions_cm": [
+          30.167,
+          32.0,
+          23.035
+        ],
+        "min_cm": [
+          -15.084,
+          -16.0,
+          0.0
+        ],
+        "max_cm": [
+          15.084,
+          16.0,
+          23.035
+        ],
+        "triangles": 11998,
+        "mesh_objects": 1,
+        "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_RiceCooker.fbx",
+        "name": "SM_RA_RiceCooker",
+        "sha256": "fc7036d91e59e316641b0c4612c6ff95903440e2b8cc39cf9a3857ed42778e08",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "도면 목표 치수는 확인. 실제 조립·개폐·지지면 치수는 반입 전 검수."
+    },
+    {
+      "id": "K04",
+      "name": "싱크대·하부장",
+      "group": "공용주방",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "target_cm": [
+        120,
+        60,
+        85
+      ],
+      "actual": {
+        "dimensions_cm": [
+          119.985,
+          57.711,
+          99.959
+        ],
+        "min_cm": [
+          -59.996,
+          -27.643,
+          0.0
+        ],
+        "max_cm": [
+          59.989,
+          30.068,
+          99.959
+        ],
+        "triangles": 9654,
+        "mesh_objects": 1,
+        "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_SinkBody.fbx",
+        "name": "SM_GP_SinkBody",
+        "sha256": "46759b0c44e4ffafb74018d32d57a1ef5e4dd999932197b734ba003e98610afb",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "119.99×57.71×99.96cm는 수전 포함 전체. 상판85cm 충족 여부와 문 피벗을 따로 확인해야 함."
+    },
+    {
+      "id": "K05",
+      "name": "조리대·전기레인지",
+      "group": "공용주방",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "target_cm": [
+        240,
+        65,
+        88
+      ],
+      "actual": {
+        "dimensions_cm": [
+          240.0,
+          67.75,
+          89.0
+        ],
+        "min_cm": [
+          -120.0,
+          -35.25,
+          0.0
+        ],
+        "max_cm": [
+          120.0,
+          32.5,
+          89.0
+        ],
+        "triangles": 1080,
+        "mesh_objects": 1,
+        "file": "Art/Generated/SM_KitchenCounter.fbx",
+        "name": "SM_KitchenCounter",
+        "sha256": "763dc38e8215139e78053088ea932d84dce3c1568f4dbeece4321fe1b1d25f85"
+      },
+      "status": "기존 파일 검토",
+      "note": "실측240×67.75×89cm(손잡이 포함), 도면240×65×88cm. 상판 배치에는 실제 높이 사용."
+    },
+    {
+      "id": "K06",
+      "name": "원형 식탁",
+      "group": "공용주방",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "target_cm": [
+        200,
+        200,
+        75
+      ],
+      "actual": {
+        "dimensions_cm": [
+          150.0,
+          150.0,
+          75.0
+        ],
+        "min_cm": [
+          -75.0,
+          -75.0,
+          0.0
+        ],
+        "max_cm": [
+          75.0,
+          75.0,
+          75.0
+        ],
+        "triangles": 14000,
+        "mesh_objects": 1,
+        "file": "Art/CoreProps/v1/Unreal/SM_CP_RoundTable.fbx",
+        "name": "SM_CP_RoundTable",
+        "sha256": "21c514b0a4d624da5797eff10288a7324ea8ee88ba67e8c2ac8f698c3128dad6",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "원본은 Ø150×75cm. 게임에서 XY 4/3 배율로 Ø200×75cm. 결과 치수는 목표 일치하나 다리 굵기도 가로로 확대됨. 향후 보정은 정확한 치수 모델 사용."
+    },
+    {
+      "id": "K07",
+      "name": "식탁 의자",
+      "group": "공용주방",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "target_cm": [
+        42,
+        44,
+        80
+      ],
+      "actual": {
+        "dimensions_cm": [
+          48.0,
+          52.0,
+          88.0
+        ],
+        "min_cm": [
+          -24.0,
+          -26.0,
+          0.0
+        ],
+        "max_cm": [
+          24.0,
+          26.0,
+          88.0
+        ],
+        "triangles": 3356,
+        "mesh_objects": 1,
+        "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Chair.fbx",
+        "name": "SM_PH_Chair",
+        "sha256": "537e113b5864648fd0172fe0b5d9328538e07dce1bfafc001069f8f8972f0061"
+      },
+      "status": "기존 파일 검토",
+      "note": "도면 목표 치수는 확인. 실제 조립·개폐·지지면 치수는 반입 전 검수."
+    },
+    {
+      "id": "K08",
+      "name": "주방 상부장",
+      "group": "공용주방",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "target_cm": [
+        120,
+        30,
+        70
+      ],
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "도면 목표 치수는 확인. 실제 조립·개폐·지지면 치수는 반입 전 검수."
+    },
+    {
+      "id": "K09",
+      "name": "식기·주방용품",
+      "group": "공용주방",
+      "image": "Art/AssetConcepts/v1/03-kitchen.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "R01",
+      "name": "빈 침대 프레임",
+      "group": "개인실과 공실",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "target_cm": [
+        90,
+        200,
+        45
+      ],
+      "actual": {
+        "dimensions_cm": [
+          80.0,
+          195.0,
+          70.0
+        ],
+        "min_cm": [
+          -40.0,
+          -97.5,
+          0.0
+        ],
+        "max_cm": [
+          40.0,
+          97.5,
+          70.0
+        ],
+        "triangles": 18000,
+        "mesh_objects": 1,
+        "file": "Art/CoreProps/v1/Unreal/SM_CP_BedFrame.fbx",
+        "name": "SM_CP_BedFrame",
+        "sha256": "d7bbc1a09613bfcd7cfa9f16b9d4efb81cd795b509b7d4d4e914d5349e626dac",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "빈 프레임80×195×70cm는 머리판 포함. 목표90×200×45cm의 프레임/침상 높이와 같은 기준이 아님."
+    },
+    {
+      "id": "R02",
+      "name": "매트리스·침구",
+      "group": "개인실과 공실",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "target_cm": [
+        88,
+        195,
+        18
+      ],
+      "actual": {
+        "dimensions_cm": [
+          88.062,
+          194.988,
+          26.947
+        ],
+        "min_cm": [
+          -44.093,
+          -97.466,
+          0.032
+        ],
+        "max_cm": [
+          43.968,
+          97.522,
+          26.979
+        ],
+        "triangles": 14998,
+        "mesh_objects": 1,
+        "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_Bedding.fbx",
+        "name": "SM_GP_Bedding",
+        "sha256": "aa97d2ef4091f5718aaee0b5239d6c3df242d8f781765383dfaa7792c5dd0886",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "실측88.06×194.99×26.95cm는 베개·이불 포함. 매트리스 목표18cm와 직접 불합격 비교하지 않음."
+    },
+    {
+      "id": "R03",
+      "name": "개인실 책상",
+      "group": "개인실과 공실",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "target_cm": [
+        106,
+        55,
+        75
+      ],
+      "actual": {
+        "dimensions_cm": [
+          100.0,
+          51.75,
+          160.0
+        ],
+        "min_cm": [
+          -50.0,
+          -25.0,
+          0.0
+        ],
+        "max_cm": [
+          50.0,
+          26.75,
+          160.0
+        ],
+        "triangles": 1836,
+        "mesh_objects": 1,
+        "file": "Art/ThirdParty/PolyHaven/Prepared/SM_GS_Desk.fbx",
+        "name": "SM_GS_Desk",
+        "sha256": "9a7d57b735fc22425c039e7f014754505ded6514ffbf26950164d54fc281edfa"
+      },
+      "status": "기존 파일 검토",
+      "note": "실측100×51.75×160cm는 상부 선반 포함. 목표106×55×75cm는 책상 상판 기준, 별도 검수."
+    },
+    {
+      "id": "R04",
+      "name": "좁은 옷장",
+      "group": "개인실과 공실",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "target_cm": [
+        45,
+        45,
+        175
+      ],
+      "actual": {
+        "dimensions_cm": [
+          45.0,
+          39.5,
+          174.977
+        ],
+        "min_cm": [
+          -22.5,
+          -17.0,
+          0.02
+        ],
+        "max_cm": [
+          22.5,
+          22.5,
+          174.997
+        ],
+        "triangles": 1258,
+        "mesh_objects": 1,
+        "file": "Art/CoreProps/v1/Unreal/SM_CP_WardrobeBody.fbx",
+        "name": "SM_CP_WardrobeBody",
+        "sha256": "e3791f03d8bfbdf070632640ab95f43b89d220ca48085ebbfa1affd14738ab97",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "목표45×45×175cm 두 개 발치 배치. 게임은 서측 벽에 단문형. 검토 .blend의 21.5cm 양문은 아직 런타임 미반영."
+    },
+    {
+      "id": "R05",
+      "name": "작은 책장",
+      "group": "개인실과 공실",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "R06",
+      "name": "선풍기",
+      "group": "개인실과 공실",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "R07",
+      "name": "옷·가방·슬리퍼",
+      "group": "개인실과 공실",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "슬리퍼 기존 생성물과 옷·가방은 서로 다른 에셋. 묶음 전체를 한 메시로 생성하지 않음."
+    },
+    {
+      "id": "R08",
+      "name": "휴지통",
+      "group": "개인실과 공실",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "target_cm": [
+        20,
+        20,
+        28
+      ],
+      "actual": {
+        "dimensions_cm": [
+          26.998,
+          27.283,
+          40.0
+        ],
+        "min_cm": [
+          -13.499,
+          -13.641,
+          0.0
+        ],
+        "max_cm": [
+          13.499,
+          13.641,
+          40.0
+        ],
+        "triangles": 6000,
+        "mesh_objects": 1,
+        "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Trashcan.fbx",
+        "name": "SM_RA_Trashcan",
+        "sha256": "e3f68409511ae57511dc3f07ba41f2b419a278dc331fdf35ea10e9ee44f548b7",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "실측27.00×27.28×40cm로 도면20×20×28cm보다 큼. 현재는 화장실용 배치, 객실 반복 적용 보류."
+    },
+    {
+      "id": "R09",
+      "name": "스탠드·멀티탭·시계",
+      "group": "개인실과 공실",
+      "image": "Art/AssetConcepts/v1/04-rooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "W01",
+      "name": "변기",
+      "group": "화장실과 별도 샤워실",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "target_cm": [
+        42,
+        70,
+        75
+      ],
+      "actual": {
+        "dimensions_cm": [
+          37.095,
+          70.0,
+          70.288
+        ],
+        "min_cm": [
+          -18.547,
+          -35.0,
+          0.0
+        ],
+        "max_cm": [
+          18.547,
+          35.0,
+          70.288
+        ],
+        "triangles": 18000,
+        "mesh_objects": 1,
+        "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Toilet.fbx",
+        "name": "SM_RA_Toilet",
+        "sha256": "fd185f8cc08a08934376fc52245e5fb0d6ad2e67e9539347b8902e51edcdec08",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "도면 목표 치수는 확인. 실제 조립·개폐·지지면 치수는 반입 전 검수."
+    },
+    {
+      "id": "W02",
+      "name": "화장실 칸막이·문",
+      "group": "화장실과 별도 샤워실",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "W03",
+      "name": "세면대",
+      "group": "화장실과 별도 샤워실",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "target_cm": [
+        55,
+        60,
+        85
+      ],
+      "actual": {
+        "dimensions_cm": [
+          49.684,
+          47.583,
+          85.0
+        ],
+        "min_cm": [
+          -24.842,
+          -23.791,
+          0.0
+        ],
+        "max_cm": [
+          24.842,
+          23.791,
+          85.0
+        ],
+        "triangles": 18000,
+        "mesh_objects": 1,
+        "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Washbasin.fbx",
+        "name": "SM_RA_Washbasin",
+        "sha256": "ec82ae0d9dd8b5418df94a6e364953107328f4d4e219100c04e387c1557fbe7a",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "도면 목표 치수는 확인. 실제 조립·개폐·지지면 치수는 반입 전 검수."
+    },
+    {
+      "id": "W04",
+      "name": "거울 수납장",
+      "group": "화장실과 별도 샤워실",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "W05",
+      "name": "샤워 수전",
+      "group": "화장실과 별도 샤워실",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "target_cm": [
+        25,
+        15,
+        110
+      ],
+      "actual": {
+        "dimensions_cm": [
+          32.208,
+          19.063,
+          109.973
+        ],
+        "min_cm": [
+          -16.102,
+          -9.54,
+          0.009
+        ],
+        "max_cm": [
+          16.106,
+          9.523,
+          109.982
+        ],
+        "triangles": 16000,
+        "mesh_objects": 1,
+        "file": "Art/GeneratedProps/six-v1/Unreal/SM_GP_Shower.fbx",
+        "name": "SM_GP_Shower",
+        "sha256": "70c5d2b3626b1a987abcc2b201fd4acdad8b717fa733dd87018f1e8aab5a5cbe",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "생성 샤워 세트32.21×19.06×109.97cm. 목표25×15×110cm보다 폭/깊이 큼."
+    },
+    {
+      "id": "W06",
+      "name": "샤워실 칸막이·문",
+      "group": "화장실과 별도 샤워실",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "W07",
+      "name": "탈의 수납함",
+      "group": "화장실과 별도 샤워실",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "target_cm": null,
+      "actual": {
+        "dimensions_cm": [
+          45.0,
+          50.0,
+          180.0
+        ],
+        "min_cm": [
+          -22.5,
+          -27.5,
+          0.0
+        ],
+        "max_cm": [
+          22.5,
+          22.5,
+          180.0
+        ],
+        "triangles": 756,
+        "mesh_objects": 1,
+        "file": "Art/Generated/SM_Locker.fbx",
+        "name": "SM_Locker",
+        "sha256": "17274476be67fce652a9040c2c87db9b9d049f6c32e0b09e6de0793ba0895880"
+      },
+      "status": "기존 파일 검토",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "W08",
+      "name": "배수구·매트·환풍기",
+      "group": "화장실과 별도 샤워실",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "W09",
+      "name": "목욕용품",
+      "group": "화장실과 별도 샤워실",
+      "image": "Art/AssetConcepts/v1/05-washrooms.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "B01",
+      "name": "방문·문틀",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "target_cm": null,
+      "actual": {
+        "dimensions_cm": [
+          78.0,
+          7.5,
+          200.0
+        ],
+        "min_cm": [
+          0.104,
+          -3.75,
+          0.5
+        ],
+        "max_cm": [
+          78.104,
+          3.75,
+          200.5
+        ],
+        "triangles": 37346,
+        "mesh_objects": 1,
+        "file": "Art/CoreProps/v1/Unreal/SM_CP_Door.fbx",
+        "name": "SM_CP_Door",
+        "sha256": "f7cfbb5bb05b0b7d18c2afe4ed5e85cb0065a6807401ff6f1c10382306c7a861",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "문짝78×7.5×200cm와 개구부87×205.5cm는 다른 측정 대상. 경첩·손잡이 포함 개방 궤적 검수."
+    },
+    {
+      "id": "B02",
+      "name": "안전 걸쇠",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "B03",
+      "name": "방화문",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "B04",
+      "name": "외부 출입문",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        0
+      ],
+      "target_cm": null,
+      "actual": {
+        "dimensions_cm": [
+          130.0,
+          11.75,
+          220.0
+        ],
+        "min_cm": [
+          -65.0,
+          -9.0,
+          0.0
+        ],
+        "max_cm": [
+          65.0,
+          2.75,
+          220.0
+        ],
+        "triangles": 756,
+        "mesh_objects": 1,
+        "file": "Art/Generated/SM_EntranceDoor.fbx",
+        "name": "SM_EntranceDoor",
+        "sha256": "66c47ea8d305fdb86eff19898e92fcb9aa769af87d8e1665cb6d68972fcc06e5"
+      },
+      "status": "기존 파일 검토",
+      "note": "도면 현관 개구부190×226cm의 양문. 기존 SM_EntranceDoor는130×11.75×220cm. 새 단일 문으로 치환하지 않음."
+    },
+    {
+      "id": "B05",
+      "name": "관리실 반유리 벽·옆문",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "정밀 구조 모듈",
+      "note": "관리실 반유리 프레임 외곽 폭324cm, 높이134cm. 실제 유리 패널308×3×118cm. 옆문·중앙 창고 벽과 분리 유지."
+    },
+    {
+      "id": "B06",
+      "name": "미닫이 창문",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "객실 창 개구부60×80cm, 바닥에서120~200cm. 두께/레일은 별도. 총36개 반복."
+    },
+    {
+      "id": "B07",
+      "name": "형광등",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "target_cm": null,
+      "actual": {
+        "dimensions_cm": [
+          95.0,
+          22.0,
+          8.25
+        ],
+        "min_cm": [
+          -47.5,
+          -11.0,
+          -8.25
+        ],
+        "max_cm": [
+          47.5,
+          11.0,
+          0.0
+        ],
+        "triangles": 540,
+        "mesh_objects": 1,
+        "file": "Art/Generated/SM_Fluorescent.fbx",
+        "name": "SM_Fluorescent",
+        "sha256": "d0ae62011aca2378038bf70edd711839aea3aed7c34b65f2547d3aa679ca907c"
+      },
+      "status": "기존 파일 검토",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "B08",
+      "name": "CCTV 카메라",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        1
+      ],
+      "target_cm": null,
+      "actual": {
+        "dimensions_cm": [
+          16.955,
+          55.367,
+          28.605
+        ],
+        "min_cm": [
+          -8.478,
+          -27.684,
+          0.0
+        ],
+        "max_cm": [
+          8.478,
+          27.684,
+          28.605
+        ],
+        "triangles": 13571,
+        "mesh_objects": 1,
+        "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_SecurityCamera.fbx",
+        "name": "SM_PH_SecurityCamera",
+        "sha256": "b22aabf23b354d4b34e436d6045ad8f9429d60c592a7fb07e7ba7dd6065dfcca"
+      },
+      "status": "기존 파일 검토",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "B09",
+      "name": "소화기·유도등",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "target_cm": null,
+      "actual": {
+        "dimensions_cm": [
+          27.996,
+          36.744,
+          65.925
+        ],
+        "min_cm": [
+          -13.998,
+          -18.372,
+          0.0
+        ],
+        "max_cm": [
+          13.998,
+          18.372,
+          65.925
+        ],
+        "triangles": 9913,
+        "mesh_objects": 1,
+        "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Extinguisher.fbx",
+        "name": "SM_PH_Extinguisher",
+        "sha256": "4e3820f9903a556b1fe1bc6a41def3e336150847e9a3332c82a7bdb9034b2c5a"
+      },
+      "status": "기존 파일 검토",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "B10",
+      "name": "계단·난간",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "정밀 구조 모듈",
+      "note": "층고320cm. 계단실·계단 구멍 치수에 맞춰 모듈 제작. AI 통짜 계단 생성 대상 아님."
+    },
+    {
+      "id": "B11",
+      "name": "벽·문틀 구멍·바닥 모듈",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "정밀 구조 모듈",
+      "note": "벽·바닥의 여러 크기를 하나의 고정 치수로 적지 않음. 해당 도면 구간별 코드 치수 사용."
+    },
+    {
+      "id": "B12",
+      "name": "분전함·스위치·콘센트",
+      "group": "복도와 건물 부품",
+      "image": "Art/AssetConcepts/v1/06-building.png",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        3,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "U01",
+      "name": "접이식 빨래건조대",
+      "group": "옥상·세탁·창고",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "target_cm": [
+        150,
+        60,
+        110
+      ],
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "도면 목표 치수는 확인. 실제 조립·개폐·지지면 치수는 반입 전 검수."
+    },
+    {
+      "id": "U02",
+      "name": "옥상 빨랫줄",
+      "group": "옥상·세탁·창고",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        0
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "U03",
+      "name": "널린 빨래·시트",
+      "group": "옥상·세탁·창고",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        0
+      ],
+      "target_cm": [
+        90,
+        8,
+        130
+      ],
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "도면 목표 치수는 확인. 실제 조립·개폐·지지면 치수는 반입 전 검수."
+    },
+    {
+      "id": "U04",
+      "name": "세탁기",
+      "group": "옥상·세탁·창고",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        1
+      ],
+      "target_cm": [
+        65,
+        70,
+        95
+      ],
+      "actual": {
+        "dimensions_cm": [
+          65.0,
+          65.589,
+          83.59
+        ],
+        "min_cm": [
+          -32.5,
+          -32.794,
+          0.0
+        ],
+        "max_cm": [
+          32.5,
+          32.794,
+          83.59
+        ],
+        "triangles": 16000,
+        "mesh_objects": 1,
+        "file": "Art/GeneratedProps/recent-assets-v1/Unreal/SM_RA_Washer.fbx",
+        "name": "SM_RA_Washer",
+        "sha256": "5d196365017b5aab34d81eb38d539291470eb94ef90dbe3c81d3670c10afb4d6",
+        "unit_basis": "FBX imported by Blender into metres; evaluated vertices *100; local assembly world axes, no UE actor scale"
+      },
+      "status": "기존 파일 검토",
+      "note": "도면 목표 치수는 확인. 실제 조립·개폐·지지면 치수는 반입 전 검수."
+    },
+    {
+      "id": "U05",
+      "name": "세탁용품",
+      "group": "옥상·세탁·창고",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        1
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "현재 설계에 독립 단품 치수가 없어 새 생성 보류. 기존 이미지의 외형을 확정 설계로 취급하지 않음."
+    },
+    {
+      "id": "U06",
+      "name": "창고 선반·상자",
+      "group": "옥상·세탁·창고",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        1
+      ],
+      "target_cm": [
+        80,
+        35,
+        155
+      ],
+      "actual": {
+        "dimensions_cm": [
+          80.0,
+          35.0,
+          155.0
+        ],
+        "min_cm": [
+          -40.0,
+          -17.5,
+          0.0
+        ],
+        "max_cm": [
+          40.0,
+          17.5,
+          155.0
+        ],
+        "triangles": 8396,
+        "mesh_objects": 1,
+        "file": "Art/ThirdParty/PolyHaven/Prepared/SM_PH_Shelves.fbx",
+        "name": "SM_PH_Shelves",
+        "sha256": "3b2abf581f67ec9624167d1d0db3cb88e40570b243da754f79e67684533005ab"
+      },
+      "status": "기존 파일 검토",
+      "note": "도면 목표 치수는 확인. 실제 조립·개폐·지지면 치수는 반입 전 검수."
+    },
+    {
+      "id": "U07",
+      "name": "옥상 벽·배수·환기·배관",
+      "group": "옥상·세탁·창고",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        0,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "정밀 구조 모듈",
+      "note": "옥상960cm 높이. 난간·배수구·배관은 다른 부품이며 접속점 치수 필요."
+    },
+    {
+      "id": "U08",
+      "name": "에어컨 실외기",
+      "group": "옥상·세탁·창고",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        1,
+        2
+      ],
+      "target_cm": [
+        80,
+        32,
+        55
+      ],
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "기존 에어컨 실내기와 혼동 금지. 추가 실외기 목표80×32×55cm."
+    },
+    {
+      "id": "U09",
+      "name": "청소도구·사다리",
+      "group": "옥상·세탁·창고",
+      "image": "Art/AssetConcepts/v1/07-roof-utility.png",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        2,
+        2
+      ],
+      "target_cm": null,
+      "actual": null,
+      "status": "치수·필요성 확정 전",
+      "note": "대걸레30×12×135cm, 양동이는 기존 생성물32×31.31×31.52cm. 사다리는 별도 필요성·치수 미확정."
+    }
+  ],
+  "dimension_comparisons": [
+    {
+      "name": "관리실 책상",
+      "mesh": "SM_RA_DeskBody",
+      "target_cm": [
+        264,
+        55,
+        75
+      ],
+      "actual_cm": [
+        264.0,
+        55.0,
+        75.0
+      ],
+      "delta_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "within_0_1cm": true
+    },
+    {
+      "name": "생성 의자",
+      "mesh": "SM_GP_Chair",
+      "target_cm": [
+        42,
+        44,
+        80
+      ],
+      "actual_cm": [
+        49.52,
+        54.351,
+        79.991
+      ],
+      "delta_cm": [
+        7.52,
+        10.351,
+        -0.009
+      ],
+      "within_0_1cm": false
+    },
+    {
+      "name": "현재 게임 의자",
+      "mesh": "SM_PH_Chair",
+      "target_cm": [
+        42,
+        44,
+        80
+      ],
+      "actual_cm": [
+        48.0,
+        52.0,
+        88.0
+      ],
+      "delta_cm": [
+        6.0,
+        8.0,
+        8.0
+      ],
+      "within_0_1cm": false
+    },
+    {
+      "name": "샤워 수전",
+      "mesh": "SM_GP_Shower",
+      "target_cm": [
+        25,
+        15,
+        110
+      ],
+      "actual_cm": [
+        32.208,
+        19.063,
+        109.973
+      ],
+      "delta_cm": [
+        7.208,
+        4.063,
+        -0.027
+      ],
+      "within_0_1cm": false
+    },
+    {
+      "name": "작은 휴지통",
+      "mesh": "SM_RA_Trashcan",
+      "target_cm": [
+        20,
+        20,
+        28
+      ],
+      "actual_cm": [
+        26.998,
+        27.283,
+        40.0
+      ],
+      "delta_cm": [
+        6.998,
+        7.283,
+        12.0
+      ],
+      "within_0_1cm": false
+    },
+    {
+      "name": "빨래 바구니",
+      "mesh": "SM_RA_LaundryBasket",
+      "target_cm": [
+        40,
+        30,
+        50
+      ],
+      "actual_cm": [
+        36.967,
+        28.872,
+        55.0
+      ],
+      "delta_cm": [
+        -3.033,
+        -1.128,
+        5.0
+      ],
+      "within_0_1cm": false
+    },
+    {
+      "name": "세탁기",
+      "mesh": "SM_RA_Washer",
+      "target_cm": [
+        65,
+        70,
+        95
+      ],
+      "actual_cm": [
+        65.0,
+        65.589,
+        83.59
+      ],
+      "delta_cm": [
+        0.0,
+        -4.411,
+        -11.41
+      ],
+      "within_0_1cm": false
+    },
+    {
+      "name": "세제 수납장",
+      "mesh": "SM_RA_Cabinet",
+      "target_cm": [
+        80,
+        40,
+        120
+      ],
+      "actual_cm": [
+        80.0,
+        37.213,
+        105.102
+      ],
+      "delta_cm": [
+        0.0,
+        -2.787,
+        -14.898
+      ],
+      "within_0_1cm": false
+    },
+    {
+      "name": "밥솥",
+      "mesh": "SM_RA_RiceCooker",
+      "target_cm": [
+        38,
+        32,
+        32
+      ],
+      "actual_cm": [
+        30.167,
+        32.0,
+        23.035
+      ],
+      "delta_cm": [
+        -7.833,
+        0.0,
+        -8.965
+      ],
+      "within_0_1cm": false
+    },
+    {
+      "name": "세면대",
+      "mesh": "SM_RA_Washbasin",
+      "target_cm": [
+        55,
+        60,
+        85
+      ],
+      "actual_cm": [
+        49.684,
+        47.583,
+        85.0
+      ],
+      "delta_cm": [
+        -5.316,
+        -12.417,
+        0.0
+      ],
+      "within_0_1cm": false
+    },
+    {
+      "name": "변기",
+      "mesh": "SM_RA_Toilet",
+      "target_cm": [
+        42,
+        70,
+        75
+      ],
+      "actual_cm": [
+        37.095,
+        70.0,
+        70.288
+      ],
+      "delta_cm": [
+        -4.905,
+        0.0,
+        -4.712
+      ],
+      "within_0_1cm": false
+    },
+    {
+      "name": "전화기",
+      "mesh": "SM_CP_Phone",
+      "target_cm": [
+        30,
+        21,
+        12
+      ],
+      "actual_cm": [
+        32.0,
+        26.0,
+        14.0
+      ],
+      "delta_cm": [
+        2.0,
+        5.0,
+        2.0
+      ],
+      "within_0_1cm": false
+    },
+    {
+      "name": "CCTV 모니터",
+      "mesh": "SM_CP_CRT",
+      "target_cm": [
+        28,
+        27,
+        30
+      ],
+      "actual_cm": [
+        32.0,
+        30.0,
+        30.0
+      ],
+      "delta_cm": [
+        4.0,
+        3.0,
+        0.0
+      ],
+      "within_0_1cm": false
+    }
+  ],
+  "method": {
+    "measurement": "evaluated FBX vertices in Blender metres converted to cm. No source files saved. FBX source may differ from a UE reimport; not a new runtime verification.",
+    "placement": "rotated AABB from proposed dimensions; route broadphase expands by radius28cm and half-height85cm, examines consecutive move segments; doors use conservative radius130.5cm from opening centres; not exact door/triangle collision.",
+    "images": "Existing single-asset references and CSS crops of original 66-item sheets; not newly generated concept images. Perspective images do not prove dimensions.",
+    "scope": "66 planning entries overlap 15 detailed pending candidates. Bundled items are not final mesh counts. Unknown targets remain pending, not silently invented."
+  },
+  "wardrobe_sweep_recheck": {
+    "samples": [
+      {
+        "frame": 1,
+        "clearance_cm": 39.5
+      },
+      {
+        "frame": 2,
+        "clearance_cm": 39.4877
+      },
+      {
+        "frame": 3,
+        "clearance_cm": 39.4512
+      },
+      {
+        "frame": 4,
+        "clearance_cm": 39.391
+      },
+      {
+        "frame": 5,
+        "clearance_cm": 39.3076
+      },
+      {
+        "frame": 6,
+        "clearance_cm": 39.2018
+      },
+      {
+        "frame": 7,
+        "clearance_cm": 39.0739
+      },
+      {
+        "frame": 8,
+        "clearance_cm": 38.9247
+      },
+      {
+        "frame": 9,
+        "clearance_cm": 38.7547
+      },
+      {
+        "frame": 10,
+        "clearance_cm": 38.5644
+      },
+      {
+        "frame": 11,
+        "clearance_cm": 38.3546
+      },
+      {
+        "frame": 12,
+        "clearance_cm": 38.1258
+      },
+      {
+        "frame": 13,
+        "clearance_cm": 37.8787
+      },
+      {
+        "frame": 14,
+        "clearance_cm": 37.6139
+      },
+      {
+        "frame": 15,
+        "clearance_cm": 37.3321
+      },
+      {
+        "frame": 16,
+        "clearance_cm": 37.034
+      },
+      {
+        "frame": 17,
+        "clearance_cm": 36.7203
+      },
+      {
+        "frame": 18,
+        "clearance_cm": 36.3918
+      },
+      {
+        "frame": 19,
+        "clearance_cm": 36.0491
+      },
+      {
+        "frame": 20,
+        "clearance_cm": 35.6932
+      },
+      {
+        "frame": 21,
+        "clearance_cm": 35.3248
+      },
+      {
+        "frame": 22,
+        "clearance_cm": 34.9447
+      },
+      {
+        "frame": 23,
+        "clearance_cm": 34.5537
+      },
+      {
+        "frame": 24,
+        "clearance_cm": 34.1529
+      },
+      {
+        "frame": 25,
+        "clearance_cm": 33.7429
+      },
+      {
+        "frame": 26,
+        "clearance_cm": 33.3248
+      },
+      {
+        "frame": 27,
+        "clearance_cm": 32.8995
+      },
+      {
+        "frame": 28,
+        "clearance_cm": 32.468
+      },
+      {
+        "frame": 29,
+        "clearance_cm": 32.0311
+      },
+      {
+        "frame": 30,
+        "clearance_cm": 31.5899
+      },
+      {
+        "frame": 31,
+        "clearance_cm": 31.1431
+      },
+      {
+        "frame": 32,
+        "clearance_cm": 30.6925
+      },
+      {
+        "frame": 33,
+        "clearance_cm": 30.2406
+      },
+      {
+        "frame": 34,
+        "clearance_cm": 29.7882
+      },
+      {
+        "frame": 35,
+        "clearance_cm": 29.3364
+      },
+      {
+        "frame": 36,
+        "clearance_cm": 28.8861
+      },
+      {
+        "frame": 37,
+        "clearance_cm": 28.4384
+      },
+      {
+        "frame": 38,
+        "clearance_cm": 27.9941
+      },
+      {
+        "frame": 39,
+        "clearance_cm": 27.5543
+      },
+      {
+        "frame": 40,
+        "clearance_cm": 27.1198
+      },
+      {
+        "frame": 41,
+        "clearance_cm": 26.6916
+      },
+      {
+        "frame": 42,
+        "clearance_cm": 26.2704
+      },
+      {
+        "frame": 43,
+        "clearance_cm": 25.8572
+      },
+      {
+        "frame": 44,
+        "clearance_cm": 25.4527
+      },
+      {
+        "frame": 45,
+        "clearance_cm": 25.0578
+      },
+      {
+        "frame": 46,
+        "clearance_cm": 24.6729
+      },
+      {
+        "frame": 47,
+        "clearance_cm": 24.299
+      },
+      {
+        "frame": 48,
+        "clearance_cm": 23.9365
+      },
+      {
+        "frame": 49,
+        "clearance_cm": 23.5859
+      },
+      {
+        "frame": 50,
+        "clearance_cm": 23.248
+      },
+      {
+        "frame": 51,
+        "clearance_cm": 22.9229
+      },
+      {
+        "frame": 52,
+        "clearance_cm": 22.6112
+      },
+      {
+        "frame": 53,
+        "clearance_cm": 22.3132
+      },
+      {
+        "frame": 54,
+        "clearance_cm": 22.029
+      },
+      {
+        "frame": 55,
+        "clearance_cm": 21.7591
+      },
+      {
+        "frame": 56,
+        "clearance_cm": 21.5033
+      },
+      {
+        "frame": 57,
+        "clearance_cm": 21.262
+      },
+      {
+        "frame": 58,
+        "clearance_cm": 21.0349
+      },
+      {
+        "frame": 59,
+        "clearance_cm": 20.8222
+      },
+      {
+        "frame": 60,
+        "clearance_cm": 20.6237
+      },
+      {
+        "frame": 61,
+        "clearance_cm": 20.4393
+      },
+      {
+        "frame": 62,
+        "clearance_cm": 20.2673
+      },
+      {
+        "frame": 63,
+        "clearance_cm": 20.1067
+      },
+      {
+        "frame": 64,
+        "clearance_cm": 19.9594
+      },
+      {
+        "frame": 65,
+        "clearance_cm": 19.8251
+      },
+      {
+        "frame": 66,
+        "clearance_cm": 19.7032
+      },
+      {
+        "frame": 67,
+        "clearance_cm": 19.5933
+      },
+      {
+        "frame": 68,
+        "clearance_cm": 19.495
+      },
+      {
+        "frame": 69,
+        "clearance_cm": 19.4076
+      },
+      {
+        "frame": 70,
+        "clearance_cm": 19.3306
+      },
+      {
+        "frame": 71,
+        "clearance_cm": 19.2635
+      },
+      {
+        "frame": 72,
+        "clearance_cm": 19.2056
+      },
+      {
+        "frame": 73,
+        "clearance_cm": 19.1561
+      },
+      {
+        "frame": 74,
+        "clearance_cm": 19.1146
+      },
+      {
+        "frame": 75,
+        "clearance_cm": 19.0803
+      },
+      {
+        "frame": 76,
+        "clearance_cm": 19.0525
+      },
+      {
+        "frame": 77,
+        "clearance_cm": 19.0306
+      },
+      {
+        "frame": 78,
+        "clearance_cm": 19.0138
+      },
+      {
+        "frame": 79,
+        "clearance_cm": 19.0016
+      },
+      {
+        "frame": 80,
+        "clearance_cm": 18.9932
+      },
+      {
+        "frame": 81,
+        "clearance_cm": 18.9881
+      },
+      {
+        "frame": 82,
+        "clearance_cm": 18.9856
+      },
+      {
+        "frame": 83,
+        "clearance_cm": 18.9852
+      },
+      {
+        "frame": 84,
+        "clearance_cm": 18.9862
+      },
+      {
+        "frame": 85,
+        "clearance_cm": 18.9883
+      },
+      {
+        "frame": 86,
+        "clearance_cm": 18.9909
+      },
+      {
+        "frame": 87,
+        "clearance_cm": 18.9936
+      },
+      {
+        "frame": 88,
+        "clearance_cm": 18.9962
+      },
+      {
+        "frame": 89,
+        "clearance_cm": 18.9982
+      },
+      {
+        "frame": 90,
+        "clearance_cm": 18.9995
+      },
+      {
+        "frame": 91,
+        "clearance_cm": 19.0
+      }
+    ],
+    "minimum_clearance_cm": 18.9852,
+    "wardrobe_instances": 30,
+    "door_leaves": 2,
+    "scope": "Blender review model only; current UE uses different position and single door. No runtime clearance claim."
+  }
+}

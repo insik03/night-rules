@@ -1,0 +1,25 @@
+{
+  "materials": [
+    {
+      "material": "/Game/PrototypeAssets/FloorFinishes/M_NR_PVC_Aged_20261209",
+      "finish": "aged printed wood PVC",
+      "module_cm": [
+        90,
+        15
+      ],
+      "world_space": true
+    },
+    {
+      "material": "/Game/PrototypeAssets/FloorFinishes/M_NR_PVC_Clean_20261209",
+      "finish": "renovated grey PVC",
+      "module_cm": [
+        45,
+        45
+      ],
+      "world_space": true
+    }
+  ],
+  "concept": "floor-material-review-v3",
+  "grain_source": "existing Poly Haven oak_veneer_01 CC0",
+  "new_generation_credits": 0
+}

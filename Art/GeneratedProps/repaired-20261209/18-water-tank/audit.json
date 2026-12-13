@@ -1,0 +1,35 @@
+{
+  "id": "18-water-tank",
+  "name": "옥상 물탱크",
+  "target_cm": [
+    120,
+    120,
+    140
+  ],
+  "source_raw_cm": [
+    82.278,
+    92.541,
+    100.0
+  ],
+  "after_cm": [
+    106.692,
+    120.0,
+    129.672
+  ],
+  "method": "uniform_fit",
+  "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+  "within_target_envelope": true,
+  "exact_target_dimensions": false,
+  "parts": [
+    "SM_18_water_tank"
+  ],
+  "triangles": 10495,
+  "detail": {},
+  "source_sha256": "1c52dcff8e3726caef30eb566832ea7729fa237cd048b77d6832235eedf91fc3",
+  "runtime_applied": false,
+  "credits_spent": 0,
+  "runtime_imported": true,
+  "runtime_review_verified": true,
+  "runtime_report": "runtime/verification.json",
+  "runtime_status": "review_only_pending_placement"
+}

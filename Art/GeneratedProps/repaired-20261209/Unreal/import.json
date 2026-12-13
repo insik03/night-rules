@@ -1,0 +1,748 @@
+[
+  {
+    "id": "05-dish-rack",
+    "mesh": "SM_RP_05_dish_rack_0",
+    "materials": [
+      {
+        "name": "M_RP_05_dish_rack_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_05_dish_rack_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 12817,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      42.095,
+      30.0,
+      16.945
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "07-detergent",
+    "mesh": "SM_RP_07_detergent_0",
+    "materials": [
+      {
+        "name": "M_RP_07_detergent_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_07_detergent_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 8182,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      14.0,
+      7.28,
+      25.52
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "08-storage-box",
+    "mesh": "SM_RP_08_storage_box_0",
+    "materials": [
+      {
+        "name": "M_RP_08_storage_box_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_08_storage_box_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.44999998807907104,
+            0.28999999165534973,
+            0.1599999964237213
+          ],
+          "rough": 0.8799999952316284,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 540,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      60.0,
+      40.0,
+      49.5
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "08-storage-box",
+    "mesh": "SM_RP_08_storage_box_1",
+    "materials": [
+      {
+        "name": "M_RP_08_storage_box_1_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_08_storage_box_1_base.png"
+        },
+        "constants": {
+          "base": [
+            0.44999998807907104,
+            0.28999999165534973,
+            0.1599999964237213
+          ],
+          "rough": 0.8799999952316284,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 108,
+    "pivot_m": [
+      0.0,
+      -0.19750000536441803,
+      0.4975000023841858
+    ],
+    "dimensions_cm": [
+      59.0,
+      19.8,
+      0.5
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "08-storage-box",
+    "mesh": "SM_RP_08_storage_box_2",
+    "materials": [
+      {
+        "name": "M_RP_08_storage_box_2_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_08_storage_box_2_base.png"
+        },
+        "constants": {
+          "base": [
+            0.44999998807907104,
+            0.28999999165534973,
+            0.1599999964237213
+          ],
+          "rough": 0.8799999952316284,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 108,
+    "pivot_m": [
+      0.0,
+      0.19750000536441803,
+      0.4975000023841858
+    ],
+    "dimensions_cm": [
+      59.0,
+      19.8,
+      0.5
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "08-storage-box",
+    "mesh": "SM_RP_08_storage_box_3",
+    "materials": [
+      {
+        "name": "M_RP_08_storage_box_3_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_08_storage_box_3_base.png"
+        },
+        "constants": {
+          "base": [
+            0.44999998807907104,
+            0.28999999165534973,
+            0.1599999964237213
+          ],
+          "rough": 0.8799999952316284,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 108,
+    "pivot_m": [
+      -0.29750001430511475,
+      0.0,
+      0.4925000071525574
+    ],
+    "dimensions_cm": [
+      14.5,
+      39.0,
+      0.5
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "08-storage-box",
+    "mesh": "SM_RP_08_storage_box_4",
+    "materials": [
+      {
+        "name": "M_RP_08_storage_box_4_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_08_storage_box_4_base.png"
+        },
+        "constants": {
+          "base": [
+            0.44999998807907104,
+            0.28999999165534973,
+            0.1599999964237213
+          ],
+          "rough": 0.8799999952316284,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 108,
+    "pivot_m": [
+      0.29750001430511475,
+      0.0,
+      0.4925000071525574
+    ],
+    "dimensions_cm": [
+      14.5,
+      39.0,
+      0.5
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "09-mop",
+    "mesh": "SM_RP_09_mop_0",
+    "materials": [
+      {
+        "name": "M_RP_09_mop_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_09_mop_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 8668,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      28.671,
+      12.0,
+      131.148
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "11-sneakers",
+    "mesh": "SM_RP_11_sneakers_0",
+    "materials": [
+      {
+        "name": "M_RP_11_sneakers_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_11_sneakers_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 3943,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      11.282,
+      30.0,
+      10.908
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "11-sneakers",
+    "mesh": "SM_RP_11_sneakers_1",
+    "materials": [
+      {
+        "name": "M_RP_11_sneakers_1_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_11_sneakers_1_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 3943,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      11.308,
+      30.0,
+      10.878
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "12-crate",
+    "mesh": "SM_RP_12_crate_0",
+    "materials": [
+      {
+        "name": "M_RP_12_crate_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_12_crate_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.07000000029802322,
+            0.1599999964237213,
+            0.11999999731779099
+          ],
+          "rough": 0.6499999761581421,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 11772,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      55.0,
+      35.0,
+      30.0
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "13-ac-unit",
+    "mesh": "SM_RP_13_ac_unit_0",
+    "materials": [
+      {
+        "name": "M_RP_13_ac_unit_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_13_ac_unit_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 8107,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      80.0,
+      32.0,
+      55.0
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "14-meter-box",
+    "mesh": "SM_RP_14_meter_box_0",
+    "materials": [
+      {
+        "name": "M_RP_14_meter_box_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_14_meter_box_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.5699999928474426,
+            0.5299999713897705,
+            0.4300000071525574
+          ],
+          "rough": 0.7799999713897705,
+          "metal": 0.0
+        }
+      },
+      {
+        "name": "M_RP_14_meter_box_0_1",
+        "slot": 1,
+        "textures": {
+          "base": "T_CP_SM_RP_14_meter_box_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.11999999731779099,
+            0.14000000059604645,
+            0.14000000059604645
+          ],
+          "rough": 0.800000011920929,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 1188,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      45.0,
+      21.6,
+      65.0
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "14-meter-box",
+    "mesh": "SM_RP_14_meter_box_1",
+    "materials": [
+      {
+        "name": "M_RP_14_meter_box_1_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_14_meter_box_1_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 3756,
+    "pivot_m": [
+      0.2035723775625229,
+      -0.1120000034570694,
+      0.32499998807907104
+    ],
+    "dimensions_cm": [
+      39.914,
+      8.001,
+      51.722
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "15-vent-cap",
+    "mesh": "SM_RP_15_vent_cap_0",
+    "materials": [
+      {
+        "name": "M_RP_15_vent_cap_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_15_vent_cap_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 10218,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      45.0,
+      44.431,
+      60.0
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "16-trash-bag",
+    "mesh": "SM_RP_16_trash_bag_0",
+    "materials": [
+      {
+        "name": "M_RP_16_trash_bag_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_16_trash_bag_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 11133,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      50.59,
+      45.0,
+      32.472
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "17-ashtray",
+    "mesh": "SM_RP_17_ashtray_0",
+    "materials": [
+      {
+        "name": "M_RP_17_ashtray_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_17_ashtray_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 9953,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      25.0,
+      24.85,
+      51.85
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "18-water-tank",
+    "mesh": "SM_RP_18_water_tank_0",
+    "materials": [
+      {
+        "name": "M_RP_18_water_tank_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_18_water_tank_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 10495,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      106.692,
+      120.0,
+      129.672
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "19-neighbor-house",
+    "mesh": "SM_RP_19_neighbor_house_0",
+    "materials": [
+      {
+        "name": "M_RP_19_neighbor_house_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_19_neighbor_house_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 13739,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      611.058,
+      513.599,
+      340.003
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "20-retaining-wall",
+    "mesh": "SM_RP_20_retaining_wall_0",
+    "materials": [
+      {
+        "name": "M_RP_20_retaining_wall_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_20_retaining_wall_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      },
+      {
+        "name": "M_RP_20_retaining_wall_0_1",
+        "slot": 1,
+        "textures": {
+          "base": "T_CP_SM_RP_20_retaining_wall_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.3400000035762787,
+            0.33000001311302185,
+            0.30000001192092896
+          ],
+          "rough": 0.8999999761581421,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 5187,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      200.0,
+      30.0,
+      200.0
+    ],
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "A04",
+    "mesh": "SM_RP_A04_0",
+    "materials": [
+      {
+        "name": "M_RP_A04_0_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_SM_RP_A04_0_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.7200000286102295,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 15298,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      141.749,
+      55.983,
+      109.999
+    ],
+    "preserve_authored_pivot": true
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "wide_axis": 0,
+  "thin_axis": 1,
+  "pen_side": 1,
+  "up": -1,
+  "book_longest": 1.9044454097747803,
+  "pen_longest": 0.8500695824623108,
+  "pen_over_book": 0.44636069802748507,
+  "book_tris": 7446,
+  "pen_tris": 669
+}

@@ -1,4 +1,6 @@
 #include "NRGame.h"
+#include "NRHandover.h"
+#include "NRVisit.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
@@ -69,6 +71,7 @@ void ANRProp::Tick(float D)
 {
     // Hinged doors swing toward TargetYaw instead of snapping.
     Super::Tick(D);
+    if(RepairedPanels.Num()>0){TickRepairedPanels(D);return;}
     if(CorePanels.Num()>0)
     {
         CorePanelAngle=FMath::FInterpConstantTo(CorePanelAngle,Open?-100.f:0.f,D,150.f);
@@ -104,8 +107,8 @@ void ANRProp::Configure(const FString& Key,const FString& Name,FVector Size)
     else if(Key.StartsWith(TEXT("cart_"))) Asset=TEXT("SM_CP_Cartridge");
     else if(Key==TEXT("chair") || Key==TEXT("officechair") || Key==TEXT("commonchair")) Asset=TEXT("SM_PH_Chair");
     else if(Key==TEXT("entrance")) Asset=TEXT("SM_EntranceDoor");
-    else if(Key==TEXT("desk")) Asset=TEXT("SM_CP_DeskBody");
-    else if(Key.StartsWith(TEXT("drawer_"))) Asset=TEXT("SM_CP_Drawer")+FString::FromInt(7-FCString::Atoi(*Key.Right(1)));
+    else if(Key==TEXT("desk")) Asset=TEXT("SM_RA_DeskBody");
+    else if(Key.StartsWith(TEXT("drawer_"))) Asset=TEXT("SM_RA_Drawer")+FString::FromInt(7-FCString::Atoi(*Key.Right(1)));
     else if(Key.StartsWith(TEXT("fridge_"))) Asset=TEXT("SM_CP_FridgeBody");
     else if(Key.StartsWith(TEXT("wardrobe_"))) Asset=TEXT("SM_CP_WardrobeBody");
     else if(Key==TEXT("microwave")) Asset=TEXT("SM_PH_Microwave");
@@ -130,15 +133,15 @@ void ANRProp::Configure(const FString& Key,const FString& Name,FVector Size)
     else if(Key==TEXT("spare_fuse")) Asset=TEXT("SM_GS_Fuse");
     else if(Key==TEXT("lost_tag")) Asset=TEXT("SM_GS_KeyTag");
     else if(Key==TEXT("complaint_log")) Asset=TEXT("SM_GS_Logbook");
-    else if(Key==TEXT("toilet")) Asset=TEXT("SM_Toilet");
-    else if(Key==TEXT("sink")) Asset=TEXT("SM_Sink");
+    else if(Key==TEXT("toilet")) Asset=TEXT("SM_RA_Toilet");
+    else if(Key==TEXT("sink")) Asset=TEXT("SM_RA_Washbasin");
     else if(Key==TEXT("locker")) Asset=TEXT("SM_Locker");
     else if(Key==TEXT("roster")) Asset=TEXT("SM_PH_CRT");
     else if(Key==TEXT("cctv") || Key.StartsWith(TEXT("cctv_display_"))) Asset=TEXT("SM_CP_CRT");
     else if(Key.StartsWith(TEXT("fixture"))) Asset=TEXT("SM_Fluorescent");
     if(!Asset.IsEmpty())
     {
-        const FString Path=(Asset.StartsWith(TEXT("SM_AP_")) ? TEXT("/Game/PrototypeAssets/ApprovedV2/") : Asset.StartsWith(TEXT("SM_CP_")) ? TEXT("/Game/PrototypeAssets/CoreProps/") : Asset.StartsWith(TEXT("SM_PH_")) || Asset.StartsWith(TEXT("SM_GS_")) ? TEXT("/Game/ThirdParty/PolyHaven/") : TEXT("/Game/PrototypeAssets/"))+Asset+TEXT(".")+Asset;
+        const FString Path=(Asset.StartsWith(TEXT("SM_RA_")) ? TEXT("/Game/PrototypeAssets/RecentAssetsV1/") : Asset.StartsWith(TEXT("SM_AP_")) ? TEXT("/Game/PrototypeAssets/ApprovedV2/") : Asset.StartsWith(TEXT("SM_CP_")) ? TEXT("/Game/PrototypeAssets/CoreProps/") : Asset.StartsWith(TEXT("SM_PH_")) || Asset.StartsWith(TEXT("SM_GS_")) ? TEXT("/Game/ThirdParty/PolyHaven/") : TEXT("/Game/PrototypeAssets/"))+Asset+TEXT(".")+Asset;
         if(auto* Model=LoadObject<UStaticMesh>(nullptr,*Path))
         { Mesh->SetStaticMesh(Model); Mesh->SetWorldScale3D(FVector(1)); Mesh->EmptyOverrideMaterials(); }
     }
@@ -151,6 +154,7 @@ void ANRProp::Configure(const FString& Key,const FString& Name,FVector Size)
 void ANRProp::SetDoor(bool Value)
 {
     Open=Value;
+    if(RepairedPanels.Num()>0){SetActorTickEnabled(true);return;}
     if(CorePanels.Num()>0) { SetActorTickEnabled(true); return; }
     if(Sliding) { Caption=Open?TEXT("책상 서랍 닫기"):TEXT("책상 서랍 열기"); SetActorTickEnabled(true); return; }
     if(Id==TEXT("entrance"))
@@ -183,7 +187,8 @@ ANRPlayer::ANRPlayer()
     GetCharacterMovement()->BrakingDecelerationWalking=1000;
     bUseControllerRotationYaw=true;
 }
-bool ANRPlayer::CanMove() const { const auto* G=GM(this); return G && !G->Dead && !G->Finished && G->Finale.Outcome.IsEmpty() && !G->Paused && G->Page.IsEmpty() && !(G->DreamActive && G->DreamTime>=18); }
+bool ANRPlayer::CanMove() const { return CanLook() && !GM(this)->ConversationLocked(); }
+bool ANRPlayer::CanLook() const { const auto* G=GM(this); return G && !G->Dead && !G->Finished && G->Finale.Outcome.IsEmpty() && !G->Paused && G->Page.IsEmpty() && !(G->DreamActive && G->DreamTime>=18); }
 void ANRPlayer::SetupPlayerInputComponent(UInputComponent* I)
 {
     Super::SetupPlayerInputComponent(I);
@@ -207,12 +212,12 @@ void ANRPlayer::SetupPlayerInputComponent(UInputComponent* I)
 void ANRPlayer::SprintStart() { if(CanMove()) SprintHeld=true; }
 void ANRPlayer::SprintStop() { SprintHeld=false; }
 void ANRPlayer::CrouchStart() { if(CanMove()) { SprintHeld=false; Crouch(); } }
-void ANRPlayer::CrouchStop() { UnCrouch(); }
+void ANRPlayer::CrouchStop() { if(GM(this) && GM(this)->ConversationLocked())ReleaseCrouchAfterTalk=true;else UnCrouch(); }
 void ANRPlayer::Forward(float V) { if(CanMove()) AddMovementInput(GetActorForwardVector(),V); }
 void ANRPlayer::Right(float V) { if(CanMove()) AddMovementInput(GetActorRightVector(),V); }
-void ANRPlayer::Turn(float V) { if(CanMove()) AddControllerYawInput(V*GM(this)->MouseSensitivity); }
-void ANRPlayer::Look(float V) { if(CanMove()) AddControllerPitchInput(V*GM(this)->MouseSensitivity); }
-void ANRPlayer::Interact() { if(CanMove()) { if(GM(this)->ReadUVClue()) return; if(Focus) GM(this)->Use(Focus); } }
+void ANRPlayer::Turn(float V) { if(CanLook()) AddControllerYawInput(V*GM(this)->MouseSensitivity); }
+void ANRPlayer::Look(float V) { if(CanLook()) AddControllerPitchInput(V*GM(this)->MouseSensitivity); }
+void ANRPlayer::Interact() { if(CanMove()) { if(GM(this)->ReadUVClue()) return; if(NRVisit::LookingAtMinseo(*GM(this))){NRVisit::Talk(*GM(this));return;} if(Focus) GM(this)->Use(Focus); } }
 void ANRPlayer::ToggleLight() { if(CanMove()) LightOn=!LightOn; }
 void ANRPlayer::ToggleUV()
 {
@@ -241,6 +246,7 @@ void ANRPlayer::Tick(float D)
 {
     Super::Tick(D); auto* G=GM(this); if(!G) return;
     if(!CanMove()) SprintHeld=false;
+    if(ReleaseCrouchAfterTalk && !G->ConversationLocked()){ReleaseCrouchAfterTalk=false;UnCrouch();}
     GetCharacterMovement()->MaxWalkSpeed=SprintHeld && !bIsCrouched?350.f:220.f;
     FVector CameraAt=Camera->GetRelativeLocation();
     CameraAt.Z=FMath::FInterpTo(CameraAt.Z,bIsCrouched?35.f:62.f,D,12.f);
@@ -260,7 +266,7 @@ void ANRPlayer::Tick(float D)
         if(GetWorld()->LineTraceSingleByChannel(Hit,Start,Start+Camera->GetForwardVector()*260,ECC_Visibility,Params)) Focus=Cast<ANRProp>(Hit.GetActor());
     }
     // Close inspection must preserve scratches/prints instead of bleaching them.
-    Lamp->SetIntensity(UV?1260.f:1120.f);
+    Lamp->SetIntensity((UV?1260.f:1120.f)*(1.f-.97f*G->DoorShadow.Blend));
     Lamp->SetVisibility(LightOn); Lamp->SetLightColor(UV ? FLinearColor(.38f,.08f,1.f) : FLinearColor(1,.88f,.72f));
 }
 
@@ -278,7 +284,7 @@ void ANRGameMode::LoadData()
 }
 void ANRGameMode::BeginPlay()
 {
-    Super::BeginPlay(); LoadPreferences(); LoadData(); BuildWorld(); BuildResidentVisuals();
+    Super::BeginPlay(); LoadPreferences(); LoadData(); BuildWorld(); BuildResidentVisuals(); BuildRecentAssets(); BuildRepairedAssets();
     Player=Cast<ANRPlayer>(UGameplayStatics::GetPlayerCharacter(this,0));
     if(Player) { Player->SetActorLocation(NRLayout::OfficePoint(FVector(85,-395,100))); Player->GetController()->SetControlRotation(FRotator(0,110,0)); Player->GetCharacterMovement()->SetMovementMode(MOVE_Walking); Player->GetCharacterMovement()->Activate(true); }
     SetupCCTV();
@@ -297,8 +303,10 @@ void ANRGameMode::BeginPlay()
     SetupScore();
     SetupComplaintLog();
     RelocateOffice();
+    BuildUIProps();
     SetupStoryProps();
     SetupFinale();
+    if(FParse::Param(FCommandLine::Get(),TEXT("NRCampaignTest")))GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::CampaignTest);
     if(FParse::Param(FCommandLine::Get(),TEXT("NRComplaintLogTest"))) GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::ComplaintLogTest);
     if(FParse::Param(FCommandLine::Get(),TEXT("NRInvestigationPlanTest"))) GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::InvestigationPlanTest);
     BuildScreen(); Page.Empty(); Message(TEXT("WASD 이동 / 마우스 시점 / E 조사 / F 손전등 / J 기록"),12);
@@ -339,9 +347,30 @@ void ANRGameMode::BeginPlay()
         GetWorld()->GetTimerManager().SetTimer(Shot,[this]{Player->GetController<APlayerController>()->ConsoleCommand(TEXT("Shot SHOWUI"));},2.5f,false);
         GetWorld()->GetTimerManager().SetTimer(Exit,[]{FPlatformMisc::RequestExit(false);},8.f,false);
     }
-    SetupInvestigation();
+    SetupInvestigation();SetupRescueLatch();
+    if(FParse::Param(FCommandLine::Get(),TEXT("NREventTest")))GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::EventTest);
+    if(FParse::Param(FCommandLine::Get(),TEXT("NRMinseoWalkTest")))GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::MinseoWalkTest);
+    if(FParse::Param(FCommandLine::Get(),TEXT("NRRescueTest")))GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::RescueLatchTest);
     if(FParse::Param(FCommandLine::Get(),TEXT("NROfficeCCTVTest"))) GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::OfficeCCTVTest);
     if(FParse::Param(FCommandLine::Get(),TEXT("NRProtagonistTest"))) GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::ProtagonistTest);
+    if(FParse::Param(FCommandLine::Get(),TEXT("NRUVComparePreview"))) {
+        FirstCall=99999;IntroComplete=true;IntroCallPending=false;Page.Empty();StopVoice();SubtitleLines.Reset();Notice.Empty();
+        Player->SetActorLocation(FVector(725,-153,410));
+        Player->GetController()->SetControlRotation((UVMarker->GetActorLocation()-Player->Camera->GetComponentLocation()).Rotation());
+        Player->UVRemaining=45;Player->UV=false;Player->LightOn=true;
+        Player->DisableInput(Player->GetController<APlayerController>());
+        Player->GetController()->SetIgnoreLookInput(true);Player->GetController()->SetIgnoreMoveInput(true);
+        auto After=[this](float T,TFunction<void()> Fn){FTimerHandle H;GetWorld()->GetTimerManager().SetTimer(H,FTimerDelegate::CreateLambda(MoveTemp(Fn)),T,false);};
+        After(2.f,[this]{Player->UV=true;});
+        After(5.f,[this]{Player->LightOn=false;});
+        After(6.5f,[this]{Player->LightOn=true;Player->UVRemaining=0;});
+        After(8.f,[this]{Player->UVRemaining=45;Player->UV=true;});
+        for(float T:{1.f,3.5f,5.5f,7.f,9.f}) After(T,[this]{
+            UE_LOG(LogTemp,Display,TEXT("NR_UV_COMPARE uv=%d light=%d charge=%.2f visible=%d material=%s"),Player->UV,Player->LightOn,Player->UVRemaining,UVMarker->Mesh->IsVisible(),*UVMarker->Mesh->GetMaterial(0)->GetName());
+            Player->GetController<APlayerController>()->ConsoleCommand(TEXT("Shot SHOWUI"));
+        });
+        After(11.f,[]{FPlatformMisc::RequestExit(false);});
+    }
     if(FParse::Param(FCommandLine::Get(),TEXT("NRInvestigationTest"))) GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::InvestigationTest);
     if(FParse::Param(FCommandLine::Get(),TEXT("NRExperienceTest"))) GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::ExperienceTest);
     const bool RulesReplyPreview=FParse::Param(FCommandLine::Get(),TEXT("NRRulesReplyPreview"));
@@ -386,7 +415,7 @@ void ANRGameMode::BeginPlay()
     if(FParse::Param(FCommandLine::Get(),TEXT("NRDrawerPreview")))
     {
         IntroComplete=true; Notice.Empty(); SubtitleLines.Reset();
-        Player->SetActorLocation(FVector(-85,-367,90)); Player->GetController()->SetControlRotation(FRotator(-46,107,0));
+        Player->SetActorLocation(NRLayout::OfficePoint(FVector(-90,-360,90))); Player->GetController()->SetControlRotation(FRotator(-46,103,0));
         for(auto* P:Props) if(P->Id==TEXT("drawer_4")) Use(P);
         FTimerHandle Shot,Exit;
         GetWorld()->GetTimerManager().SetTimer(Shot,[this]{Player->GetController<APlayerController>()->ConsoleCommand(TEXT("Shot SHOWUI"));},5.f,false);
@@ -501,10 +530,19 @@ void ANRGameMode::BeginPlay()
     }
     if(FParse::Param(FCommandLine::Get(),TEXT("NRMapTest"))) GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::MapTest);
     if(FParse::Param(FCommandLine::Get(),TEXT("NRSmokeTest"))) GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::SmokeTest);
+    if(FParse::Param(FCommandLine::Get(),TEXT("NRRepairedAssetsTest"))) GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::RepairedAssetsTest);
+    if(FParse::Param(FCommandLine::Get(),TEXT("NRRepairedReview"))) GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::RepairedAssetsPreview);
+    if(FParse::Param(FCommandLine::Get(),TEXT("NRRecentAssetsTest"))) GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::RecentAssetsTest);
     FString View; TArray<FString> ViewParts;
     // -NRView=x,y,z,pitch,yaw : screenshot from any spot (layout review).
     if(FParse::Value(FCommandLine::Get(),TEXT("NRView="),View,false) && View.ParseIntoArray(ViewParts,TEXT(","))==5)
     {
+        int32 PreviewDay=0;
+        if(FParse::Value(FCommandLine::Get(),TEXT("NRShiftPreview="),PreviewDay) && PreviewDay>=2 && PreviewDay<=4){
+            Shift.Day=PreviewDay-1;NextNight();Shift.Clues.Add(FString::FromInt(PreviewDay));
+            if(PreviewDay==2)Shift.Clues.Append(TSet<FString>{TEXT("wet"),TEXT("pipe"),TEXT("voice")});
+            if(PreviewDay==4)Shift.Clues.Add(TEXT("hood"));
+        }
         Player->SetActorLocation(FVector(FCString::Atof(*ViewParts[0]),FCString::Atof(*ViewParts[1]),FCString::Atof(*ViewParts[2])));
         Player->GetController()->SetControlRotation(FRotator(FCString::Atof(*ViewParts[3]),FCString::Atof(*ViewParts[4]),0));
         for(auto* P:Props) if(P->Id.StartsWith(TEXT("door_")) && FParse::Param(FCommandLine::Get(),TEXT("NROpenDoors"))) P->SetDoor(true);
@@ -526,6 +564,41 @@ void ANRGameMode::BeginPlay()
             Player->UVRemaining=45; Player->UV=true;
         }
         if(!View.IsEmpty() && FParse::Param(FCommandLine::Get(),TEXT("NRViewUV"))) {Player->UVRemaining=45;Player->UV=true;}
+        float WalkSeconds=0;
+        if(Shift.Day==4 && FParse::Value(FCommandLine::Get(),TEXT("NRWalkPreview="),WalkSeconds)){
+            for(auto* P:Props)if(P->Id==TEXT("door_arch_shower_2")){
+                Shift.Clues.Add(TEXT("saved"));P->SetDoor(true);P->Tick(1);
+                StartMinseoWalk(P,false);
+                for(int32 N=0;N<FMath::Clamp(WalkSeconds,0.f,110.f)*60;++N)TickResidentVisuals(1.f/60);
+                break;
+            }
+        }
+        float CinderTime=0;
+        if(!View.IsEmpty() && FParse::Value(FCommandLine::Get(),TEXT("NRCinderPose="),CinderTime) && GhostVisual){
+            Ghost->SetActorLocation(FVector(1170,-135,410));Ghost->SetActorRotation(FRotator(0,180,0));
+            Ghost->SetActorHiddenInGame(false);GhostVisual->SetPlayRate(0);GhostVisual->SetPosition(CinderTime,false);
+            UE_LOG(LogTemp,Display,TEXT("CINDER_POSE mesh=%s t=%.2f"),*GetNameSafe(GhostVisual->GetSkeletalMeshAsset()),CinderTime);
+        }
+        if(Shift.Day==2 && FParse::Param(FCommandLine::Get(),TEXT("NRCallerShot"))){
+            FTimerHandle Caller;
+            GetWorld()->GetTimerManager().SetTimer(Caller,FTimerDelegate::CreateWeakLambda(this,[this]{
+                for(auto* P:Props)if(P->Id==TEXT("door_208")){Use(P);break;}
+            }),FParse::Param(FCommandLine::Get(),TEXT("NRShadowAfter"))?2.7f:FParse::Param(FCommandLine::Get(),TEXT("NRShadowBefore"))?5.8f:4.56f,false);
+        }
+        if(Shift.Day==4 && FParse::Param(FCommandLine::Get(),TEXT("NRReleaseShot"))){
+            FTimerHandle Release;
+            GetWorld()->GetTimerManager().SetTimer(Release,FTimerDelegate::CreateWeakLambda(this,[this]{
+                UE_LOG(LogTemp,Display,TEXT("NR_LATCH_SHOT focus=%s"),Player->Focus?*Player->Focus->Id:TEXT("none"));
+                Player->Interact();
+            }),4.6f,false);
+        }
+        if(FParse::Param(FCommandLine::Get(),TEXT("NRVisitShot")) && Shift.Mid()){
+            const int32 Day=Shift.Day;
+            FTimerHandle Visit;
+            GetWorld()->GetTimerManager().SetTimer(Visit,FTimerDelegate::CreateWeakLambda(this,[this,Day]{
+                for(auto* P:Props)if(P->Id==(Day==2?TEXT("door_203"):TEXT("door_307"))){Use(P);break;}
+            }),Day==2?4.f:.35f,false);
+        }
         // Capture fixtures must not steal desktop typing/mouse movement into the
         // player camera while the user continues working in another window.
         Player->DisableInput(Player->GetController<APlayerController>());
@@ -536,6 +609,16 @@ void ANRGameMode::BeginPlay()
             Player->GetController<APlayerController>()->ConsoleCommand(TEXT("Shot SHOWUI"));
         },6.f,false);
         GetWorld()->GetTimerManager().SetTimer(ExitHandle,[]{FPlatformMisc::RequestExit(false);},10.f,false);
+    }
+    if(FParse::Param(FCommandLine::Get(),TEXT("NRVisitTest")))GetWorld()->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this,[this]{NRVisit::Test(*this);}));
+    NRHandover::Offer(*this);
+    // Five-second local playtest samples. Keep automation and the resume menu out of the estimate.
+    if(!FParse::Param(FCommandLine::Get(),TEXT("RenderOffscreen")) && !FParse::Param(FCommandLine::Get(),TEXT("NREventTest"))){
+        FTimerHandle Sample;
+        GetWorld()->GetTimerManager().SetTimer(Sample,FTimerDelegate::CreateWeakLambda(this,[this]{
+            if(!Player || Paused || Finished || Dead || FinaleConfirm==4)return;
+            Record(TEXT("play_5s"),CCTVView?TEXT("cctv"):!Page.IsEmpty()?TEXT("read"):Threat?TEXT("pursuit"):TEXT("world"));
+        }),5.f,true);
     }
 }
 void ANRGameMode::EndPlay(const EEndPlayReason::Type Reason)
@@ -710,7 +793,7 @@ void ANRGameMode::BuildWorld()
     UVMarker->Label->SetText(FText::FromString(TEXT("LOCKS INSIDE"))); UVMarker->Label->SetTextRenderColor(FColor(170,90,255)); UVMarker->Label->SetWorldSize(14); UVMarker->Label->SetVisibility(false);
     Ghost=Prop(TEXT("ghost"),TEXT(""),FVector(2000,0,410),FVector(35,35,180));
     Ghost->Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision); Ghost->SetActorHiddenInGame(true);
-    if(auto* Model=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/PrototypeAssets/GhostMeshy/SK_SmilingCaretaker.SK_SmilingCaretaker")))
+    if(auto* Model=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/PrototypeAssets/Cinder/SK_CinderLocks.SK_CinderLocks")))
     {
         Ghost->Mesh->SetVisibility(false); Ghost->SetActorScale3D(FVector(1));
         GhostVisual=NewObject<USkeletalMeshComponent>(Ghost,TEXT("GhostVisual"));
@@ -719,7 +802,7 @@ void ANRGameMode::BuildWorld()
         // projection materials do not match this mesh or its material slots.
         GhostVisual->SetRelativeLocation(FVector(0,0,-90)); GhostVisual->SetRelativeRotation(FRotator(0,-90,0));
         GhostVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision); GhostVisual->RegisterComponent();
-        GhostVisual->PlayAnimation(LoadObject<UAnimSequence>(nullptr,TEXT("/Game/PrototypeAssets/GhostMeshy/A_CaretakerWalk.A_CaretakerWalk")),true);
+        GhostVisual->PlayAnimation(LoadObject<UAnimSequence>(nullptr,TEXT("/Game/PrototypeAssets/Cinder/A_CinderWalk.A_CinderWalk")),true);
         GhostVisual->SetPlayRate(.8f);
         GhostVisual->VisibilityBasedAnimTickOption=EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
     }
@@ -776,7 +859,7 @@ void ANRGameMode::BuildScreen()
        +SVerticalBox::Slot().AutoHeight().Padding(0,0,0,8)
        [SNew(STextBlock).Text(FText::FromString(TEXT("야간 근무"))).Font(FCoreStyle::GetDefaultFontStyle("Regular",14)).ColorAndOpacity(FLinearColor(.65f,.72f,.65f))]
        +SVerticalBox::Slot().AutoHeight()
-       [SNew(STextBlock).Text_Lambda([this]{return FText::FromString(ObjectiveText());}).WrapTextAt(310).Font(FCoreStyle::GetDefaultFontStyle("Regular",20)).ColorAndOpacity(FLinearColor(.94f,.92f,.84f))]]]]
+       [SNew(STextBlock).Text_Lambda([this]{return FText::FromString(ObjectiveText()+EventHint(false));}).WrapTextAt(310).Font(FCoreStyle::GetDefaultFontStyle("Regular",20)).ColorAndOpacity(FLinearColor(.94f,.92f,.84f))]]]]
     +SOverlay::Slot()
     [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush"))
      .BorderBackgroundColor(FLinearColor(0,0,0,.78f)).HAlign(HAlign_Center).VAlign(VAlign_Center)
@@ -793,7 +876,7 @@ void ANRGameMode::BuildScreen()
         +SVerticalBox::Slot().AutoHeight().Padding(0,0,0,10)
         [SNew(SButton).ContentPadding(16).OnClicked_Lambda([this]{RestoreCheckpoint(); return FReply::Handled();})[SNew(STextBlock).Text(FText::FromString(TEXT("체크포인트로 돌아가기"))).Font(FCoreStyle::GetDefaultFontStyle("Regular",20))]]
         +SVerticalBox::Slot().AutoHeight().Padding(0,0,0,10)
-        [SNew(SButton).ContentPadding(16).Visibility_Lambda([this]{return !Finale.Active?EVisibility::Visible:EVisibility::Collapsed;}).OnClicked_Lambda([this]{StartFinale();return FReply::Handled();})[SNew(STextBlock).Text(FText::FromString(TEXT("최종밤 엔딩 테스트 · 중간 날짜 생략"))).Font(FCoreStyle::GetDefaultFontStyle("Regular",18))]]
+        [SNew(SButton).ContentPadding(16).Visibility_Lambda([this]{return !Finale.Active && FParse::Param(FCommandLine::Get(),TEXT("NRDebug"))?EVisibility::Visible:EVisibility::Collapsed;}).OnClicked_Lambda([this]{StartFinale();return FReply::Handled();})[SNew(STextBlock).Text(FText::FromString(TEXT("최종밤 엔딩 테스트 · 중간 날짜 생략"))).Font(FCoreStyle::GetDefaultFontStyle("Regular",18))]]
         +SVerticalBox::Slot().AutoHeight().Padding(0,0,0,10)
         [SNew(SButton).ContentPadding(14).OnClicked_Lambda([this]{SettingsOpen=!SettingsOpen; SavePreferences(); return FReply::Handled();})
          [SNew(STextBlock).Text(FText::FromString(TEXT("설정 · 마우스 / 사운드"))).Font(FCoreStyle::GetDefaultFontStyle("Regular",20))]]
@@ -840,7 +923,7 @@ void ANRGameMode::BuildScreen()
       ]]]
     +SOverlay::Slot().Padding(24)
     [SNew(SScaleBox).Stretch(EStretch::ScaleToFit)
-     .Visibility_Lambda([this]{return Page.IsEmpty() || Paused?EVisibility::Collapsed:EVisibility::SelfHitTestInvisible;})
+     .Visibility_Lambda([this]{return Page.IsEmpty() || Paused || CCTVView || ComplaintView?EVisibility::Collapsed:EVisibility::SelfHitTestInvisible;})
      [SNew(SBox).WidthOverride(1040).HeightOverride_Lambda([this]{return CCTVView?820.f:630.f;})
       [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).Padding(30)
        .BorderBackgroundColor_Lambda([this]{return ComplaintView?FLinearColor(.82f,.78f,.64f,.99f):FLinearColor(.012f,.019f,.021f,.98f);})
@@ -870,8 +953,9 @@ void ANRGameMode::BuildScreen()
        +SVerticalBox::Slot().AutoHeight().Padding(0,18,0,0)
        [SNew(STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Regular",18))
         .ColorAndOpacity_Lambda([this]{return ComplaintView?FSlateColor(FLinearColor(.2f,.17f,.11f)):FSlateColor(FLinearColor(.55f,.65f,.65f));})
-        .Text_Lambda([this]{return FText::FromString(ComplaintView?TEXT("[1~3] 선택    ·    [4] 조사 방침 수정    ·    [Esc] 닫기    ·    마우스 휠로 스크롤"):Dead?TEXT("[R] 사건 직전으로 돌아가기"):Finished?TEXT("[Enter] 최종밤 테스트 시작·재시작    ·    [R] DAY 1부터 다시 시작"):FinaleConfirm?TEXT("[Enter] 확인    ·    [Esc] 취소하고 조사 계속"):Paused?TEXT("[Esc] 계속    ·    [R] 처음부터 다시 시작"):CCTVView?TEXT("[Esc] 닫기    ·    CCTV 확인 중에도 근무와 사건이 계속됩니다"):TEXT("[Esc] 닫기    ·    마우스 휠로 스크롤    ·    확인 중 근무 시간 정지"));})]
-      ]]]];
+        .Text_Lambda([this]{return FText::FromString(ComplaintView?TEXT("[1~3] 선택    ·    [4] 조사 방침 수정    ·    [Esc] 닫기    ·    마우스 휠로 스크롤"):Dead?TEXT("[R] 사건 직전으로 돌아가기"):Finished?(Finale.Active?TEXT("[Enter] 마지막 밤 다시 시작    ·    [R] 첫날부터"):TEXT("[Enter] 다음 근무    ·    [R] 첫날부터")):FinaleConfirm==4?TEXT("[Enter] 이어하기    ·    [Esc] 첫날부터 시작"):FinaleConfirm?TEXT("[Enter] 확인    ·    [Esc] 취소하고 조사 계속"):Paused?TEXT("[Esc] 계속    ·    [R] 처음부터 다시 시작"):CCTVView?TEXT("[Esc] 닫기    ·    CCTV 확인 중에도 근무와 사건이 계속됩니다"):TEXT("[Esc] 닫기    ·    마우스 휠로 스크롤    ·    확인 중 근무 시간 정지"));})]
+      ]]]]
+    +SOverlay::Slot()[BuildDeskOverlay()];
     // SScrollBox defaults to non-focusable, even when supplied to SetWidgetToFocus.
     DocumentScroll->SetIsFocusable(true);
     GetWorld()->GetGameViewport()->AddViewportWidgetContent(Screen.ToSharedRef());
@@ -888,6 +972,7 @@ FString ANRGameMode::PromptText() const
     const FString Clue=UVClue();
     if(!Clue.IsEmpty()) return Evidence.Contains(Clue)?TEXT("UV 흔적  ·  [J] 기록"):TEXT("[E] 드러난 흔적 기록");
     if(Player->UV && Player->Focus && (Player->Focus->Id==TEXT("rules") || Player->Focus->Id==TEXT("note"))) return TEXT("UV는 글씨의 진위를 판별하지 않는다. 지목된 물건을 비추자.");
+    if(NRVisit::LookingAtMinseo(*this))return TEXT("[E] 민서와 대화");
     if(!Player->Focus) return TEXT("");
     if(Player->Focus->Id==TEXT("door_202") && (Evidence.Contains(TEXT("uv")) || Evidence.Contains(TEXT("physical")))) return Player->Focus->Open?TEXT("[E] 202호 문 닫기"):TEXT("[E] 202호 문 열기");
     if(Player->Focus->Caption.IsEmpty()) return TEXT("");
@@ -994,6 +1079,7 @@ void ANRGameMode::Record(const FString& Kind,const FString& Detail)
     const FVector At=Player?Player->GetActorLocation():FVector::ZeroVector;
     auto Item=MakeShared<FJsonObject>(); Item->SetNumberField(TEXT("seconds"),Elapsed);
     Item->SetNumberField(TEXT("real_seconds"),GetWorld()?GetWorld()->GetRealTimeSeconds():0);
+    Item->SetNumberField(TEXT("day"),Shift.Day);
     Item->SetStringField(TEXT("event"),Kind); Item->SetStringField(TEXT("detail"),Detail);
     Item->SetNumberField(TEXT("x"),At.X); Item->SetNumberField(TEXT("y"),At.Y); Item->SetNumberField(TEXT("z"),At.Z);
     FString Line; const auto Writer=TJsonWriterFactory<TCHAR,TCondensedJsonPrintPolicy<TCHAR>>::Create(&Line);
@@ -1011,10 +1097,14 @@ void ANRGameMode::Use(ANRProp* P)
 {
     if(DreamActive) return;
     if(!P) return;
+    if(P==Travel.Exit.Get() || UseRescueLatch(P))return;
+    if(InvestigateEvent(P))return;
+    if(Shift.Mid() && UseShift(P))return;
     if(Finale.Active && UseFinale(P))return;
     if(!IntroCallPending && ReadUVClue()) return;
     if(P->Id==TEXT("wake_trace")) { ShowDocument(TEXT("wake_trace")); return; }
     if(IntroCallPending) return;
+    if(P->RepairedPanels.Num()>0) {P->SetDoor(!P->Open);Record(TEXT("container"),P->Id+(P->Open?TEXT("_open"):TEXT("_closed")));return;}
     if(P->CorePanels.Num()>0)
     {
         P->SetDoor(!P->Open); DemoSound(TEXT("chair_drag"),P->GetActorLocation(),.12f);
@@ -1032,12 +1122,12 @@ void ANRGameMode::Use(ANRProp* P)
         if(!Accessible) return;
     }
     Record(TEXT("interact"),P->Id);
-    if(!Finale.Active && UseDemo(P)) return;
+    if(Shift.Day==1 && !Finale.Active && UseDemo(P)) return;
     if(P->Id==TEXT("entrance") && !ExitUnlocked)
     { Message(TEXT("야간 근무 중에는 현관이 잠겨 있다. 아직 나갈 수 없다.")); return; }
     if(P->Id.StartsWith(TEXT("door_")) && !IntroComplete)
     { Message(TEXT("관리실 문이 잠겨 있다. 먼저 걸려오는 전화를 받아야 한다.")); return; }
-    if(!Finale.Active && P->Id.StartsWith(TEXT("door_")) && FirstComplaintRequired())
+    if(Shift.Day==1 && !Finale.Active && P->Id.StartsWith(TEXT("door_")) && FirstComplaintRequired())
     { Message(TEXT("민원 장부에 호수와 시간을 적자.")); return; }
     if(P->Id==TEXT("entrance")) { const bool Open=!P->Open; for(auto* Leaf:Props)if(Leaf->Id==TEXT("entrance"))Leaf->SetDoor(Open); Record(TEXT("entrance"),Open?TEXT("opened"):TEXT("closed")); return; }
     if(P->Id==TEXT("door_office") || P->Id.StartsWith(TEXT("door_arch_"))) { P->SetDoor(!P->Open); return; }
@@ -1100,6 +1190,9 @@ void ANRGameMode::OpenJournal()
     CloseComplaintLog();
     CCTVView=false; RulesView=false; PaperView=false;
     Page=ComplaintLogText()+TEXT("\n────────────────────────\n\n발견한 자료\n\n");
+    FinaleConfirm=0;
+    if(!Shift.Notes.IsEmpty())Page=Shift.Notes+TEXT("\n")+Page;
+    Page=EventHint(true)+Page;
     if(Finale.Active)Page=FinaleReport()+TEXT("\n────────────────────────\n\n")+Page;
     TArray<FString> Keys=Evidence.Array(); Keys.Sort();
     for(const auto& Key:Keys) if(const auto* Text=Documents.Find(Key)) {
@@ -1128,6 +1221,7 @@ void ANRGameMode::SaveCheckpoint()
 {
     if(!Player) return;
     if(Finale.Active && (Threat || Finale.PursuitTime>0 || !Finale.Outcome.IsEmpty()))return;
+    SavedShift=Shift;
     FinaleCheckpoint=Finale;
     ComplaintCheckpoint=ComplaintLog;
     Checkpoint.Time=Elapsed; Checkpoint.UV=Player->UVRemaining; Checkpoint.Carts=Player->Cartridges;
@@ -1144,7 +1238,11 @@ void ANRGameMode::SaveCheckpoint()
 }
 void ANRGameMode::RestoreCheckpoint()
 {
+    EndResidentConversation();ResetEvent();
+    Travel.Path.Reset();Travel.Exit.Reset();
     if(!HasCheckpoint || !Player) return;
+    Rescue.Pending=false;Rescue.Travel=0;
+    Shift=SavedShift;
     Finale=FinaleCheckpoint;FinaleConfirm=0;Finished=false;
     Player->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
     CloseComplaintLog(); ComplaintLog=ComplaintCheckpoint;
@@ -1189,17 +1287,18 @@ void ANRGameMode::RestoreCheckpoint()
     CCTVView=false; RulesView=false; PaperView=false;
     Ghost->SetActorHiddenInGame(true); RingTimer=0; KnockTimer=0;
     WitnessUntil=0; FinalRings=0; Notice.Empty(); Record(TEXT("checkpoint"),TEXT("restored"));
-    ApplyFinaleWorld();
+    ApplyFinaleWorld();TickRescueLatch(0);
 }
 void ANRGameMode::EndDemo()
 {
     EndingPending=false; Finished=true; CCTVView=false; RulesView=false; PaperView=false;
     const bool Ignored=Evidence.Contains(TEXT("final_call_ignored"));
-    Page=FString(TEXT("DAY 1 프로토타입 끝\n\n"))
+    Page=FString(TEXT("첫째 밤  /  인계 기록\n\n"))
         +(Evidence.Contains(TEXT("202_avoided"))?TEXT("202호에 들어가지 않고 근무를 마쳤다.\n잠금 사고와 그에 이어지는 추격을 피했다.\n"):TEXT("202호에 진입했다. 잠긴 방과 관리실에서 깨어난 기억이 남았다.\n"))
         +(Ignored?TEXT("307호 전화는 끝내 받지 않았다. 다섯 번째 벨이 끝나자 고시원이 조용해졌다.\n"):TEXT("307호 전화를 받았다. 관리실 문밖의 노크는 아직 멎지 않았다.\n"))
-        +TEXT("\n민원 장부의 조사 방침: ")+InvestigationPlanName()+TEXT("\n\n[Enter] 최종밤 엔딩 테스트로 이어가기\n현재 DAY 2~4는 미구현 상태로 생략됩니다. 두 시간 본편 완성본이 아닙니다.");
+        +TEXT("\n민원 장부의 조사 방침: ")+InvestigationPlanName()+TEXT("\n\n[Enter] 둘째 밤 근무 시작");
     if(DocumentScroll) DocumentScroll->ScrollToStart();
+    NRHandover::Store(*this);
     Record(TEXT("demo_end"),FString(Evidence.Contains(TEXT("202_avoided"))?TEXT("avoided_202"):RoomEntered?TEXT("investigated"):TEXT("unresolved"))+(Ignored?TEXT("_307_ignored"):TEXT("_307_answered")));
 }
 void ANRGameMode::Die()
@@ -1265,7 +1364,7 @@ FVector ANRGameMode::NextGhostWaypoint() const
 }
 void ANRGameMode::StartThreat()
 {
-    if(GhostVisual) { GhostVisual->PlayAnimation(ChairRunClip?ChairRunClip:LoadObject<UAnimSequence>(nullptr,TEXT("/Game/PrototypeAssets/GhostMeshy/A_CaretakerRun.A_CaretakerRun")),true); GhostVisual->SetPlayRate(0.f); }
+    if(GhostVisual) { GhostVisual->PlayAnimation(ChairRunClip?ChairRunClip:LoadObject<UAnimSequence>(nullptr,TEXT("/Game/PrototypeAssets/Cinder/A_CinderRun.A_CinderRun")),true); GhostVisual->SetPlayRate(0.f); }
     Threat=true; ThreatTime=0; GhostRouteTime=0; GhostStepTime=.2f; GhostSpeed=0; RoomEntered=true;
     const FVector Door202=NRLayout::DoorAnchor(1,1);
     // The rear corridor is gone. Keep the only route to the east staircase ahead
@@ -1335,8 +1434,11 @@ void ANRGameMode::UpdatePointerInput(bool Force)
 void ANRGameMode::Tick(float D)
 {
     Super::Tick(D); if(!Player) return;
+    TickDeskView();
+    TickRescueLatch(D);
     TickResidentVisuals(D);
     TickScore(D);
+    TickEvent(D);
     if(ExecutionActive) {TickExecution(D);return;}
     TickPursuitChair(D);
     UpdatePointerInput();
@@ -1350,6 +1452,7 @@ void ANRGameMode::Tick(float D)
     }
     if(GhostVisual) GhostVisual->bPauseAnims=Paused || (!Page.IsEmpty() && !CCTVView);
     if(Paused) return;
+    if(FinaleConfirm==4)return;
     TickComplaintLog(D);
     if(EndingPending && Page.IsEmpty())
     {
@@ -1381,6 +1484,7 @@ void ANRGameMode::Tick(float D)
                 FinishComplaintDialogue();
                 StopVoice();
                 SubtitleLines.Reset(); SubtitleIndex=0; Notice.Empty(); SubtitleSource.Empty(); MessageTime=0;
+                EndResidentConversation();
                 if(IntroCallPending)
                 {
                     IntroCallPending=false; IntroComplete=true;
@@ -1399,6 +1503,7 @@ void ANRGameMode::Tick(float D)
     if((Page.IsEmpty() || CCTVView) && (Finale.Active || PhoneStage==0 || IntroComplete)) Elapsed+=D;
     TickDisplays(Page.IsEmpty() || CCTVView?D:0.f);
     TickUV();
+    if(Shift.Mid()){TickShift(D);return;}
     if(Finale.Active) {TickFinale(D);return;}
     // Reading freezes investigation timers in this first build to avoid text-speed punishment.
     if(!Page.IsEmpty() && !CCTVView) return;
@@ -1448,15 +1553,15 @@ void ANRGameMode::Tick(float D)
             const FVector Delta=GhostDestination-Ghost->GetActorLocation();
             if(!Delta.IsNearlyZero()) Ghost->SetActorRotation(FMath::RInterpTo(Ghost->GetActorRotation(),FRotator(0,Delta.Rotation().Yaw,0),D,12.f));
             GhostSpeed=FMath::FInterpConstantTo(GhostSpeed,GhostChaseSpeed*GhostLurch(),D,900.f);
-            const float Travel=FMath::Min(Delta.Size(),GhostSpeed*D);
-            const FVector Next=Ghost->GetActorLocation()+Delta.GetSafeNormal()*Travel;
+            const float GhostDistance=FMath::Min(Delta.Size(),GhostSpeed*D);
+            const FVector Next=Ghost->GetActorLocation()+Delta.GetSafeNormal()*GhostDistance;
             FHitResult Block; FCollisionQueryParams Query; Query.AddIgnoredActor(Ghost); Query.AddIgnoredActor(Player);
             if(!GetWorld()->SweepSingleByChannel(Block,Ghost->GetActorLocation(),Next,FQuat::Identity,ECC_Visibility,FCollisionShape::MakeSphere(20),Query))
             {
                 const bool Moving=FVector::DistSquared(Ghost->GetActorLocation(),Next)>.001f;
                 Ghost->SetActorLocation(Next);
                 // Measured stance-foot speed of the edited clip: 367.4 cm/s at 1x.
-                const float RunRate=D>SMALL_NUMBER?Travel/(D*367.4f):0.f;
+                const float RunRate=D>SMALL_NUMBER?GhostDistance/(D*367.4f):0.f;
                 if(GhostVisual) GhostVisual->SetPlayRate(Moving?RunRate:0.f);
                 if(Moving)
                 {
@@ -1643,12 +1748,12 @@ void ANRGameMode::SmokeTest()
         Check(!Dead && !Door->Open && Player->Cartridges==0 && Player->UVRemaining==UVCapacity,TEXT("death restores equipment and doors"));
         Page.Empty(); Player->SetActorLocation(NRLayout::OfficePoint(FVector(85,-395,100))); Elapsed=FirstCall+1; Tick(0);
         Check(PhoneStage==1,TEXT("first complaint time transition"));
-        Use(Phone); Check(AnsweredStage==1 && Evidence.Contains(TEXT("first_call")) && Page.IsEmpty() && Player->CanMove(),TEXT("phone records evidence and uses movable subtitles"));
+        Use(Phone); Check(AnsweredStage==1 && Evidence.Contains(TEXT("first_call")) && Page.IsEmpty() && !Player->CanMove() && Player->CanLook(),TEXT("resident call keeps look but stops movement"));
         if(Office) { Use(Office); Check(!Office->Open && IntroCallPending,TEXT("office stays closed throughout opening dialogue")); }
         float IntroRemaining=MessageTime;
         for(int32 I=SubtitleIndex+1;I<SubtitleLines.Num();++I) IntroRemaining+=SubtitleLines[I].Duration;
         Tick(IntroRemaining+.01f);
-        Check(IntroComplete && !IntroCallPending && Office && !Office->Open && FirstComplaintRequired(),TEXT("first call completion requires the player's ledger entry"));
+        Check(IntroComplete && !IntroCallPending && Player->CanMove() && Office && !Office->Open && FirstComplaintRequired(),TEXT("first call completion requires the player's ledger entry"));
         OpenComplaintLog(); SelectComplaintKey(EKeys::One); SelectComplaintKey(EKeys::One); TickComplaintLog(10); Escape();
         Check(FirstComplaintWritten() && Office && Office->Open,TEXT("first handwritten line unlocks internal exploration"));
         if(Entrance) { Use(Entrance); Check(!Entrance->Open,TEXT("exterior stays closed after opening call")); }

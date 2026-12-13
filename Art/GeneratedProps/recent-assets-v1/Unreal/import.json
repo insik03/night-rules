@@ -1,0 +1,558 @@
+[
+  {
+    "id": "toilet",
+    "mesh": "SM_RA_Toilet",
+    "materials": [
+      {
+        "name": "M_RA_Toilet_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_toilet_base.png",
+          "normal": "T_CP_toilet_normal.png",
+          "orm": "T_CP_toilet_orm.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.5,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 18000,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      37.095,
+      70.0,
+      70.288
+    ],
+    "slug": "toilet"
+  },
+  {
+    "id": "washbasin",
+    "mesh": "SM_RA_Washbasin",
+    "materials": [
+      {
+        "name": "M_RA_Washbasin_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_washbasin_base.png",
+          "normal": "T_CP_washbasin_normal.png",
+          "orm": "T_CP_washbasin_orm.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.5,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 18000,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      49.684,
+      47.583,
+      85.0
+    ],
+    "slug": "washbasin"
+  },
+  {
+    "id": "rice_cooker",
+    "mesh": "SM_RA_RiceCooker",
+    "materials": [
+      {
+        "name": "M_RA_RiceCooker_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_rice_cooker_base.png",
+          "normal": "T_CP_rice_cooker_normal.png",
+          "orm": "T_CP_rice_cooker_orm.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.5,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 11998,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      30.167,
+      32.0,
+      23.035
+    ],
+    "slug": "rice-cooker"
+  },
+  {
+    "id": "washer",
+    "mesh": "SM_RA_Washer",
+    "materials": [
+      {
+        "name": "M_RA_Washer_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_washer_base.png",
+          "normal": "T_CP_washer_normal.png",
+          "orm": "T_CP_washer_orm.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.5,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 16000,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      65.0,
+      65.589,
+      83.59
+    ],
+    "slug": "washer"
+  },
+  {
+    "id": "cabinet",
+    "mesh": "SM_RA_Cabinet",
+    "materials": [
+      {
+        "name": "M_RA_Cabinet_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_cabinet_base.png",
+          "normal": "T_CP_cabinet_normal.png",
+          "orm": "T_CP_cabinet_orm.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.5,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 14000,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      80.0,
+      37.213,
+      105.102
+    ],
+    "slug": "cabinet"
+  },
+  {
+    "id": "trashcan",
+    "mesh": "SM_RA_Trashcan",
+    "materials": [
+      {
+        "name": "M_RA_Trashcan_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_trashcan_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 1.0,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 6000,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      26.998,
+      27.283,
+      40.0
+    ],
+    "slug": "trashcan"
+  },
+  {
+    "id": "laundry_basket",
+    "mesh": "SM_RA_LaundryBasket",
+    "materials": [
+      {
+        "name": "M_RA_LaundryBasket_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_laundry_basket_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 1.0,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 10000,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      36.967,
+      28.872,
+      55.0
+    ],
+    "slug": "laundry-basket"
+  },
+  {
+    "id": "bucket",
+    "mesh": "SM_RA_Bucket",
+    "materials": [
+      {
+        "name": "M_RA_Bucket_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_bucket_base.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 1.0,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 5999,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      32.0,
+      31.308,
+      31.522
+    ],
+    "slug": "bucket"
+  },
+  {
+    "id": "exterior_skin",
+    "mesh": "SM_RA_ExteriorSkin",
+    "materials": [
+      {
+        "name": "M_RA_Exterior_M_AP_Exterior_0",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_exterior_skin_base.png",
+          "normal": "T_CP_exterior_skin_normal.png",
+          "orm": "T_CP_exterior_skin_orm.png"
+        },
+        "constants": {
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "rough": 0.5,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 25518,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      4418.0,
+      1148.0,
+      960.0
+    ],
+    "slug": "exterior-skin"
+  },
+  {
+    "id": "desk",
+    "mesh": "SM_RA_DeskBody",
+    "materials": [
+      {
+        "name": "M_RA_DeskWood",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_desk_base.png"
+        },
+        "constants": {
+          "base": [
+            0.23999999463558197,
+            0.14000000059604645,
+            0.07000000029802322
+          ],
+          "rough": 0.6499999761581421,
+          "metal": 0.0
+        }
+      },
+      {
+        "name": "M_RA_DrawerInside",
+        "slot": 1,
+        "textures": {},
+        "constants": {
+          "base": [
+            0.18000000715255737,
+            0.10499999672174454,
+            0.054999999701976776
+          ],
+          "rough": 0.800000011920929,
+          "metal": 0.0
+        }
+      }
+    ],
+    "triangles": 972,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      264.0,
+      55.0,
+      75.0
+    ],
+    "slug": "SM_RA_DeskBody",
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "desk",
+    "mesh": "SM_RA_Drawer1",
+    "materials": [
+      {
+        "name": "M_RA_DeskWood",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_desk_base.png"
+        },
+        "constants": {
+          "base": [
+            0.23999999463558197,
+            0.14000000059604645,
+            0.07000000029802322
+          ],
+          "rough": 0.6499999761581421,
+          "metal": 0.0
+        }
+      },
+      {
+        "name": "M_RA_DrawerInside",
+        "slot": 1,
+        "textures": {},
+        "constants": {
+          "base": [
+            0.18000000715255737,
+            0.10499999672174454,
+            0.054999999701976776
+          ],
+          "rough": 0.800000011920929,
+          "metal": 0.0
+        }
+      },
+      {
+        "name": "M_RA_DeskHandle",
+        "slot": 2,
+        "textures": {},
+        "constants": {
+          "base": [
+            0.20000000298023224,
+            0.20999999344348907,
+            0.1899999976158142
+          ],
+          "rough": 0.36000001430511475,
+          "metal": 0.6499999761581421
+        }
+      }
+    ],
+    "triangles": 864,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      34.3,
+      50.4,
+      31.2
+    ],
+    "slug": "SM_RA_Drawer1",
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "desk",
+    "mesh": "SM_RA_Drawer2",
+    "materials": [
+      {
+        "name": "M_RA_DeskWood",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_desk_base.png"
+        },
+        "constants": {
+          "base": [
+            0.23999999463558197,
+            0.14000000059604645,
+            0.07000000029802322
+          ],
+          "rough": 0.6499999761581421,
+          "metal": 0.0
+        }
+      },
+      {
+        "name": "M_RA_DrawerInside",
+        "slot": 1,
+        "textures": {},
+        "constants": {
+          "base": [
+            0.18000000715255737,
+            0.10499999672174454,
+            0.054999999701976776
+          ],
+          "rough": 0.800000011920929,
+          "metal": 0.0
+        }
+      },
+      {
+        "name": "M_RA_DeskHandle",
+        "slot": 2,
+        "textures": {},
+        "constants": {
+          "base": [
+            0.20000000298023224,
+            0.20999999344348907,
+            0.1899999976158142
+          ],
+          "rough": 0.36000001430511475,
+          "metal": 0.6499999761581421
+        }
+      }
+    ],
+    "triangles": 864,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      34.3,
+      50.4,
+      15.9
+    ],
+    "slug": "SM_RA_Drawer2",
+    "preserve_authored_pivot": true
+  },
+  {
+    "id": "desk",
+    "mesh": "SM_RA_Drawer3",
+    "materials": [
+      {
+        "name": "M_RA_DeskWood",
+        "slot": 0,
+        "textures": {
+          "base": "T_CP_desk_base.png"
+        },
+        "constants": {
+          "base": [
+            0.23999999463558197,
+            0.14000000059604645,
+            0.07000000029802322
+          ],
+          "rough": 0.6499999761581421,
+          "metal": 0.0
+        }
+      },
+      {
+        "name": "M_RA_DrawerInside",
+        "slot": 1,
+        "textures": {},
+        "constants": {
+          "base": [
+            0.18000000715255737,
+            0.10499999672174454,
+            0.054999999701976776
+          ],
+          "rough": 0.800000011920929,
+          "metal": 0.0
+        }
+      },
+      {
+        "name": "M_RA_DeskHandle",
+        "slot": 2,
+        "textures": {},
+        "constants": {
+          "base": [
+            0.20000000298023224,
+            0.20999999344348907,
+            0.1899999976158142
+          ],
+          "rough": 0.36000001430511475,
+          "metal": 0.6499999761581421
+        }
+      }
+    ],
+    "triangles": 864,
+    "pivot_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions_cm": [
+      34.3,
+      50.4,
+      16.3
+    ],
+    "slug": "SM_RA_Drawer3",
+    "preserve_authored_pivot": true
+  }
+]

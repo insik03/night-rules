@@ -12,6 +12,7 @@
 
 FString ANRGameMode::ObjectiveText() const
 {
+    if(Shift.Mid())return ShiftObjective();
     if(Finale.Active)return FinaleObjective();
     if(IntroComplete && FirstComplaintRequired()) return TEXT("민원 장부에 호수와 시간을 적자");
     if(!IntroComplete) return IntroCallPending?TEXT("첫 통화를 끝까지 듣자."):TEXT("관리실 전화를 받자.");

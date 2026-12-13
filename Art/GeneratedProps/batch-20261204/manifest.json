@@ -1,0 +1,725 @@
+{
+  "date": "2026-12-04",
+  "provider": "Meshy",
+  "geometry": "meshy-t2",
+  "texture": "meshy-n1",
+  "credits_spent": 225,
+  "balance_after": 1230,
+  "assets": [
+    {
+      "id": "05-dish-rack",
+      "name": "식기 건조대",
+      "dimensions_cm": [
+        45,
+        30,
+        18
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\05-dish-rack.png",
+      "request_id": "7fba60a1-3590-449f-8223-b0d2a4997a29",
+      "bytes": 2138671,
+      "task_id": "01a23c97-7bbc-7486-876f-bd812a4a7d7e",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312891242,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          1,
+          0.4025439918041229,
+          0.7126780152320862
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c97-7bbc-7486-876f-bd812a4a7d7e",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/05-dish-rack/model.glb",
+      "model_bytes": 3357492,
+      "sha256": "f2714b2389d6667cabc5ebab97144e3f7847068aecada54e4d2f8feff1d4b4d7",
+      "preview_file": "Art/GeneratedProps/batch-20261204/05-dish-rack/preview.png",
+      "preview_bytes": 210381
+    },
+    {
+      "id": "07-detergent",
+      "name": "세제 용기",
+      "dimensions_cm": [
+        14,
+        9,
+        26
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\07-detergent.png",
+      "request_id": "2cda57e3-2b99-4122-9dd9-caffd26d67b0",
+      "bytes": 1798207,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c97-c0f5-77a1-ba1a-2182b6eb1c62",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c97-c0f5-77a1-ba1a-2182b6eb1c62",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312908906,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          0.5485920011997223,
+          1,
+          0.28526200354099274
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c97-c0f5-77a1-ba1a-2182b6eb1c62",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/07-detergent/model.glb",
+      "model_bytes": 2522780,
+      "sha256": "c243935010f1b0efa46fb78418bcbe7405b30a9ea672b12678beb5bea03dd610",
+      "preview_file": "Art/GeneratedProps/batch-20261204/07-detergent/preview.png",
+      "preview_bytes": 140834
+    },
+    {
+      "id": "08-storage-box",
+      "name": "종이 보관 상자",
+      "dimensions_cm": [
+        60,
+        40,
+        50
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\08-storage-box.png",
+      "request_id": "85f9cbf2-3df3-4920-b9f1-03895953f566",
+      "bytes": 2307353,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c97-d73d-7620-9f08-b6a459867ac7",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c97-d73d-7620-9f08-b6a459867ac7",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312915487,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          1,
+          0.8259959816932678,
+          0.7854900062084198
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c97-d73d-7620-9f08-b6a459867ac7",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/08-storage-box/model.glb",
+      "model_bytes": 3211920,
+      "sha256": "b83d9d77f4deb8c5ddffcf8f08862e5c1ba4fc2944d133f88c8539eda760dc21",
+      "preview_file": "Art/GeneratedProps/batch-20261204/08-storage-box/preview.png",
+      "preview_bytes": 172669
+    },
+    {
+      "id": "09-mop",
+      "name": "대걸레",
+      "dimensions_cm": [
+        30,
+        12,
+        135
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\09-mop.png",
+      "request_id": "15367664-e94a-4dee-8ca7-4bb8164cbdf7",
+      "bytes": 1690241,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c97-f41a-753f-b70d-f2cc0d9a3d31",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c97-f41a-753f-b70d-f2cc0d9a3d31",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312922864,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          0.2186179980635643,
+          1,
+          0.09150199964642525
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c97-f41a-753f-b70d-f2cc0d9a3d31",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/09-mop/model.glb",
+      "model_bytes": 3653984,
+      "sha256": "a4f7d5679364b4119801c1019206d1637cd5008b972a1321f575059976025aff",
+      "preview_file": "Art/GeneratedProps/batch-20261204/09-mop/preview.png",
+      "preview_bytes": 74430
+    },
+    {
+      "id": "11-sneakers",
+      "name": "운동화 한 켤레",
+      "dimensions_cm": [
+        25,
+        30,
+        12
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\11-sneakers.png",
+      "request_id": "9925b314-0000-448c-bc6c-8fff04a2ce78",
+      "bytes": 2656842,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c98-0ae1-74d3-a6bf-01460dd21462",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c98-0ae1-74d3-a6bf-01460dd21462",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312928104,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          0.9501560032367706,
+          0.3637229949235916,
+          1
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c98-0ae1-74d3-a6bf-01460dd21462",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/11-sneakers/model.glb",
+      "model_bytes": 3584120,
+      "sha256": "fddaaf42d9ff95d7c27b5893d74c63ad8d521850516f151ef7293e919384bff0",
+      "preview_file": "Art/GeneratedProps/batch-20261204/11-sneakers/preview.png",
+      "preview_bytes": 168710
+    },
+    {
+      "id": "12-crate",
+      "name": "플라스틱 운반 상자",
+      "dimensions_cm": [
+        55,
+        35,
+        30
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\12-crate.png",
+      "request_id": "d88a392d-fbe5-4565-a817-4c2f8d993eb7",
+      "bytes": 2344221,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c98-6238-75d3-85ff-039c13c87757",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c98-6238-75d3-85ff-039c13c87757",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312950461,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          1,
+          0.5246350169181824,
+          0.7347530126571655
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c98-6238-75d3-85ff-039c13c87757",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/12-crate/model.glb",
+      "model_bytes": 4105884,
+      "sha256": "13b115631d859cb3d1eb7407325c1494fc950c32412366c9371b763193d2965d",
+      "preview_file": "Art/GeneratedProps/batch-20261204/12-crate/preview.png",
+      "preview_bytes": 239956
+    },
+    {
+      "id": "13-ac-unit",
+      "name": "에어컨 실외기",
+      "dimensions_cm": [
+        80,
+        32,
+        55
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\13-ac-unit.png",
+      "request_id": "0350a38c-d54a-4e8d-84cd-cb4ca48b35f3",
+      "bytes": 2289518,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c98-7866-75b5-8aab-26472c6e241e",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c98-7866-75b5-8aab-26472c6e241e",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312956098,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          1,
+          0.7078590095043182,
+          0.7080469727516174
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c98-7866-75b5-8aab-26472c6e241e",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/13-ac-unit/model.glb",
+      "model_bytes": 4248288,
+      "sha256": "707c8134d4b84dda7a816aac67933c3ed6f5a4a6f2f041d06e3bc32a22ea6734",
+      "preview_file": "Art/GeneratedProps/batch-20261204/13-ac-unit/preview.png",
+      "preview_bytes": 309438
+    },
+    {
+      "id": "14-meter-box",
+      "name": "전기 계량기함",
+      "dimensions_cm": [
+        45,
+        22,
+        65
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\14-meter-box.png",
+      "request_id": "5b3b53a5-3980-4717-913e-62aa200c7b5a",
+      "bytes": 2002635,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c98-8b28-7215-9073-9cb56aa48914",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c98-8b28-7215-9073-9cb56aa48914",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312960723,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          0.6163639724254608,
+          1,
+          0.5103139877319336
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c98-8b28-7215-9073-9cb56aa48914",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/14-meter-box/model.glb",
+      "model_bytes": 3144092,
+      "sha256": "551785fe2b672eb52edfa7b9e8447c96571d08176b6c9baaf2313d1f72b77fd7",
+      "preview_file": "Art/GeneratedProps/batch-20261204/14-meter-box/preview.png",
+      "preview_bytes": 183955
+    },
+    {
+      "id": "15-vent-cap",
+      "name": "환기 덕트 캡",
+      "dimensions_cm": [
+        45,
+        45,
+        60
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\15-vent-cap.png",
+      "request_id": "6a792a3c-0b29-4ca4-9f87-3bd60465dded",
+      "bytes": 1870266,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c98-9d89-769c-b814-d4333e0a6e3b",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c98-9d89-769c-b814-d4333e0a6e3b",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312965265,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          0.9969509840011597,
+          1,
+          0.9843330085277557
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c98-9d89-769c-b814-d4333e0a6e3b",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/15-vent-cap/model.glb",
+      "model_bytes": 4157084,
+      "sha256": "074e129d08cd37b194656c5ce9b3ead787987dac75b821f8ef89664104ed3b2e",
+      "preview_file": "Art/GeneratedProps/batch-20261204/15-vent-cap/preview.png",
+      "preview_bytes": 232085
+    },
+    {
+      "id": "16-trash-bag",
+      "name": "묶인 쓰레기봉투",
+      "dimensions_cm": [
+        65,
+        45,
+        50
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\16-trash-bag.png",
+      "request_id": "33374838-c683-4232-b22d-b08c94de1f14",
+      "bytes": 1972994,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c98-b16f-7300-8e03-35862c869379",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c98-b16f-7300-8e03-35862c869379",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312970534,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          1,
+          0.6418559849262238,
+          0.8895040154457092
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c98-b16f-7300-8e03-35862c869379",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/16-trash-bag/model.glb",
+      "model_bytes": 3135200,
+      "sha256": "7afcfbb7afff57ab0c21d41104276fb6469f5463275984549aee8800f8553419",
+      "preview_file": "Art/GeneratedProps/batch-20261204/16-trash-bag/preview.png",
+      "preview_bytes": 164204
+    },
+    {
+      "id": "17-ashtray",
+      "name": "금속 재떨이",
+      "dimensions_cm": [
+        25,
+        25,
+        60
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\17-ashtray.png",
+      "request_id": "5dc74770-8dc6-4b8f-bbeb-2ad4834c7a75",
+      "bytes": 2074868,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c98-ef0c-766a-b760-025cae15c5dd",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c98-ef0c-766a-b760-025cae15c5dd",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312986324,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          0.4821619987487793,
+          1,
+          0.47927600145339966
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c98-ef0c-766a-b760-025cae15c5dd",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/17-ashtray/model.glb",
+      "model_bytes": 3490948,
+      "sha256": "b8ef2e9ce26fa16b53cccc7a6b50ab1f938ca68aab5a22692b0411403b73e352",
+      "preview_file": "Art/GeneratedProps/batch-20261204/17-ashtray/preview.png",
+      "preview_bytes": 147256
+    },
+    {
+      "id": "18-water-tank",
+      "name": "옥상 물탱크",
+      "dimensions_cm": [
+        120,
+        120,
+        140
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\18-water-tank.png",
+      "request_id": "0270a61d-b87c-473f-a152-08b9cb3f5bb5",
+      "bytes": 2118157,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c99-0310-77dc-b6d1-a9de7ce98de6",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c99-0310-77dc-b6d1-a9de7ce98de6",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312991438,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          0.8227799832820892,
+          1,
+          0.9254100024700165
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c99-0310-77dc-b6d1-a9de7ce98de6",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/18-water-tank/model.glb",
+      "model_bytes": 3607972,
+      "sha256": "1c52dcff8e3726caef30eb566832ea7729fa237cd048b77d6832235eedf91fc3",
+      "preview_file": "Art/GeneratedProps/batch-20261204/18-water-tank/preview.png",
+      "preview_bytes": 222300
+    },
+    {
+      "id": "19-neighbor-house",
+      "name": "낡은 저층 주택 외관",
+      "dimensions_cm": [
+        700,
+        550,
+        340
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\19-neighbor-house.png",
+      "request_id": "db35fb25-ade4-4cb3-8933-551b123de515",
+      "bytes": 2430587,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c99-1944-750b-91e5-f00e8b074e9f",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c99-1944-750b-91e5-f00e8b074e9f",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796312997286,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          1.0001220107078552,
+          0.5564849972724915,
+          0.84060999751091
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c99-1944-750b-91e5-f00e8b074e9f",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/19-neighbor-house/model.glb",
+      "model_bytes": 4297640,
+      "sha256": "a2e9ecf80ad325ea12d86f37bf01ecba9ac9b2357e197468c838e74e761d02f5",
+      "preview_file": "Art/GeneratedProps/batch-20261204/19-neighbor-house/preview.png",
+      "preview_bytes": 225977
+    },
+    {
+      "id": "20-retaining-wall",
+      "name": "옹벽 마감 모듈",
+      "dimensions_cm": [
+        200,
+        30,
+        200
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\remaining-20-v1\\20-retaining-wall.png",
+      "request_id": "83ce51f8-af79-4d3d-9ab9-4c4d01bcea7a",
+      "bytes": 2900246,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c99-2f33-70e2-b876-8d6c828cc96c",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c99-2f33-70e2-b876-8d6c828cc96c",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796313003546,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          0.9423100054264069,
+          1,
+          0.19352000206708908
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c99-2f33-70e2-b876-8d6c828cc96c",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/20-retaining-wall/model.glb",
+      "model_bytes": 4273032,
+      "sha256": "a23ddabfc40ddfeceb33b541f1371c5da49d23c66d1b055868cb959bae1dc588",
+      "preview_file": "Art/GeneratedProps/batch-20261204/20-retaining-wall/preview.png",
+      "preview_bytes": 309217
+    },
+    {
+      "id": "A04",
+      "name": "접이식 건조대",
+      "dimensions_cm": [
+        150,
+        60,
+        110
+      ],
+      "image": "C:\\Users\\dbdls\\Projects\\night-rules\\Art\\AssetConcepts\\tripo-studio-v1\\A04.png",
+      "request_id": "7894e9b9-59e0-4488-819a-feada97cbf32",
+      "bytes": 901435,
+      "submission": {
+        "status": "CREATED",
+        "task_id": "01a23c99-4663-73f0-b642-8f7a0c6d4def",
+        "task_type": "image-to-3d"
+      },
+      "task_id": "01a23c99-4663-73f0-b642-8f7a0c6d4def",
+      "task": {
+        "ai_model": "meshy-t2",
+        "created_at": 1796313009171,
+        "formats": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "stl"
+        ],
+        "model_type": "smart-topology",
+        "progress": 100,
+        "refinable": false,
+        "size": [
+          1,
+          0.7760150134563446,
+          0.3949449956417084
+        ],
+        "status": "SUCCEEDED",
+        "task_id": "01a23c99-4663-73f0-b642-8f7a0c6d4def",
+        "task_type": "image-to-3d",
+        "texturable": false,
+        "textured": true,
+        "ui_enabled": true
+      },
+      "model_file": "Art/GeneratedProps/batch-20261204/A04/model.glb",
+      "model_bytes": 1728440,
+      "sha256": "6dec846d5a1570fb00db0869f9cf011961f4fcc15bbda0aaa672e65a339a7e94",
+      "preview_file": "Art/GeneratedProps/batch-20261204/A04/preview.png",
+      "preview_bytes": 137208
+    }
+  ]
+}

@@ -248,9 +248,16 @@ void ANRGameMode::BuildArchitecture()
         Prop(TEXT("escape_guard"),TEXT(""),FVector(-800,-135,F*320+55),FVector(7,180,110));
     }
     for(auto* P:Props) if(P->Id==TEXT("structure")) {
-        const float Z=P->GetActorLocation().Z;
-        const TCHAR* Name=FMath::IsNearlyEqual(Z,630.f)?TEXT("M_AM_CleanFloor"):FMath::IsNearlyEqual(Z,950.f)?TEXT("M_AM_RoofFloor"):TEXT("M_AM_LinoleumV2a");
-        if(Name) if(auto* M=LoadObject<UMaterialInterface>(nullptr,*(FString(TEXT("/Game/PrototypeAssets/Architecture/"))+Name+TEXT(".")+Name))) P->Mesh->SetMaterial(0,M);
+        const FVector At=P->GetActorLocation();const float Z=At.Z;
+        // The two full slabs per storey share a finish. Wet-room tile meshes cover them.
+        // Keep roof, emergency landings and stair geometry on their existing finishes.
+        const bool MainFloor=((FMath::IsNearlyEqual(At.X,1500.f) && FMath::IsNearlyEqual(At.Y,-335.f)) || (FMath::IsNearlyEqual(At.X,3700.f) && FMath::IsNearlyEqual(At.Y,15.f))) &&
+            (FMath::IsNearlyEqual(Z,-10.f) || FMath::IsNearlyEqual(Z,310.f) || FMath::IsNearlyEqual(Z,630.f));
+        const TCHAR* Name=MainFloor?(Z>600?TEXT("M_NR_PVC_Clean_20261209"):TEXT("M_NR_PVC_Aged_20261209")):
+            FMath::IsNearlyEqual(Z,630.f)?TEXT("M_AM_CleanFloor"):FMath::IsNearlyEqual(Z,950.f)?TEXT("M_AM_RoofFloor"):TEXT("M_AM_LinoleumV2a");
+        const FString Folder=MainFloor?TEXT("/Game/PrototypeAssets/FloorFinishes/"):TEXT("/Game/PrototypeAssets/Architecture/");
+        if(auto* M=LoadObject<UMaterialInterface>(nullptr,*(Folder+Name+TEXT(".")+Name)))P->Mesh->SetMaterial(0,M);
+        else if(MainFloor)UE_LOG(LogTemp,Error,TEXT("FLOOR_FINISH_MISSING %s"),Name);
     }
 }
 
@@ -274,6 +281,17 @@ void ANRGameMode::ArchitectureTest()
     FTimerHandle Timer;GetWorld()->GetTimerManager().SetTimer(Timer,[this]{
         int32 Failures=0;
         auto Check=[&](bool OK,const FString& Text){UE_LOG(LogTemp,Display,TEXT("NR_ARCHITECTURE %s %s"),OK?TEXT("PASS"):TEXT("FAIL"),*Text);if(!OK)++Failures;};
+        int32 FloorFinishCount=0;
+        for(auto* P:Props)if(P->Id==TEXT("structure")) {
+            const FVector At=P->GetActorLocation();
+            if(((FMath::IsNearlyEqual(At.X,1500.f) && FMath::IsNearlyEqual(At.Y,-335.f)) || (FMath::IsNearlyEqual(At.X,3700.f) && FMath::IsNearlyEqual(At.Y,15.f))) &&
+               (FMath::IsNearlyEqual(At.Z,-10.f) || FMath::IsNearlyEqual(At.Z,310.f) || FMath::IsNearlyEqual(At.Z,630.f))) {
+                const FString Expected=At.Z>600?TEXT("M_NR_PVC_Clean_20261209"):TEXT("M_NR_PVC_Aged_20261209");
+                Check(GetNameSafe(P->Mesh->GetMaterial(0))==Expected,TEXT("floor finish ")+Expected);
+                ++FloorFinishCount;
+            }
+        }
+        Check(FloorFinishCount==6,TEXT("both slabs on all three floors use reviewed PVC finishes"));
         FCollisionQueryParams Q;Q.bTraceComplex=true;Q.AddIgnoredActor(Player);Q.AddIgnoredActor(Ghost);
         for(auto* P:Props) if(P->Id==TEXT("architecture_skin")) Check(P->Mesh->GetStaticMesh() && !P->IsHidden(),TEXT("Meshy architecture asset loaded"));
         auto Clear=[&](FVector A,FVector B,const FString& Name){

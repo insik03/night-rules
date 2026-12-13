@@ -69,6 +69,10 @@ public:
     UPROPERTY() UTextRenderComponent* Label;
     FString Id, Caption;
     FVector Home;
+    UPROPERTY() TArray<UStaticMeshComponent*> RepairedParts;
+    UPROPERTY() TArray<UStaticMeshComponent*> RepairedPanels;
+    TArray<FVector> RepairedAxes; TArray<float> RepairedAngles;
+    float RepairedFraction=0; void TickRepairedPanels(float Delta);
     bool Sliding=false; float Slide=0;
     UPROPERTY() ANRProp* StoredItem;
     UPROPERTY() TArray<UStaticMeshComponent*> CorePanels;
@@ -108,6 +112,8 @@ public:
     void BuildCCTVBody(); void TickCCTVBody(float Delta);
     int32 Cartridges = 0;
     bool CanMove() const;
+    bool CanLook() const;
+    bool ReleaseCrouchAfterTalk=false;
     void Forward(float Value); void Right(float Value);
     void Turn(float Value); void Look(float Value);
     void Interact(); void ToggleLight(); void ToggleUV(); void Reload();
@@ -130,6 +136,14 @@ public:
     UPROPERTY() ANRProp* UVMarker;
     UPROPERTY() ANRProp* UVWakeMarker;
     UPROPERTY() ANRProp* UVHandMarker;
+    struct FRescueLatch {
+        TWeakObjectPtr<ANRProp> Door, Bolt, Palm;
+        TArray<TWeakObjectPtr<ANRProp>> Fixed;
+        float Travel=0;
+        bool Pending=false;
+    } Rescue;
+    void SetupRescueLatch(); void TickRescueLatch(float D); bool UseRescueLatch(ANRProp* P);
+    void RescueLatchTest();
     void SetupInvestigation(); void TickUV();
     bool UVVisible(ANRProp* Marker, AActor* Surface=nullptr) const;
     FString UVClue() const; bool ReadUVClue();
@@ -232,6 +246,18 @@ public:
     // Blackout scare: the caretaker crawls away down the corridor, then looks back (Meshy action 340).
     UPROPERTY() UAnimSequence* CrawlClip;
     float CrawlTime=-1, LaughTimer=0; int32 CrawlLight=-1; bool CrawlChuckled=false, ScoreWasThreat=false;
+    struct FNightEvent {
+        int32 Kind=0;
+        float Time=0,Quiet=0;
+        FVector Origin=FVector::ZeroVector,Forward=FVector::ForwardVector;
+        bool Tilt=false,Hit=false;
+        TWeakObjectPtr<AActor> Figure;
+    } NightEvent;
+    void ResetEvent();
+    void TickEvent(float D);
+    bool InvestigateEvent(ANRProp* P);
+    FString EventHint(bool Full) const;
+    void EventTest();
     void SetupScore(); void TickScore(float Delta); void TickCrawlScare(float Delta); float GhostLurch() const; void ScoreTest(); void CrawlPreview();
     FVector NextGhostWaypoint() const;
     float ThreatTime=0, MessageTime=0, RingTimer=0, KnockTimer=0, WitnessUntil=0;
@@ -278,7 +304,44 @@ public:
     TWeakObjectPtr<ANRProp> ResidentConversationDoor;
     TArray<TWeakObjectPtr<UStaticMeshComponent>> ResidentDoorChain;
     float ResidentConversationRemaining=0;
+    bool SpeakingToResident=false;
+    bool ConversationLocked() const {return SpeakingToResident && !SubtitleLines.IsEmpty() && !Threat && !ThreatPending && !DreamActive && !Dead && !Finished;}
+    void LockConversation();
+    struct FDoorShadow {
+        TWeakObjectPtr<AActor> Body,Caster;
+        TWeakObjectPtr<USpotLightComponent> Light;
+        FString Key;
+        float Time=0,Blend=0;
+        bool Armed=false;
+    } DoorShadow;
+    void ClearDoorShadow();
+    void TickDoorShadow(ANRProp* Door,float Delta);
+    struct FResidentTravel {
+        TArray<FVector> Path;
+        TWeakObjectPtr<ANRProp> Exit;
+        int32 Index=0, ClearAt=0, Mode=0;
+        double Along=0, Phase=0;
+        float Wait=0;
+    } Travel;
+    UPROPERTY() UAnimSequence* MinseoWalk=nullptr;
+    UPROPERTY() UAnimSequence* MinseoDown=nullptr;
+    UPROPERTY() UAnimSequence* MinseoIdle=nullptr;
+    void StartMinseoWalk(ANRProp* Exit,bool Kitchen);
+    void TickMinseoWalk(float Delta,AActor* Actor,class USkeletalMeshComponent* Body);
+    void MinseoWalkTest();
     void BuildResidentVisuals(); void TickResidentVisuals(float Delta);
+    void BuildRecentAssets(); void RecentAssetsTest();
+    void BuildRepairedAssets(); void RepairedAssetsTest(); void RepairedAssetsPreview();
+    void BuildUIProps();
+    // Desk close-ups (NRDeskView.cpp): 1 = CCTV monitor stack, 2 = complaint ledger. Rects 0-4 screens, 5-6 pages.
+    UPROPERTY() class ACameraActor* DeskCamera=nullptr;
+    UPROPERTY() UPointLightComponent* DeskLight=nullptr;
+    int32 DeskView=0; float DeskViewSince=0; FBox DeskRects[7];
+    void TickDeskView(); TSharedRef<SWidget> BuildDeskOverlay();
+    UPROPERTY() TArray<UTextureRenderTarget2D*> LedgerPages;
+    TSharedPtr<class STextBlock> LedgerText[2]; TSharedPtr<SWidget> LedgerSheet[2]; FString LedgerShown[2];
+    void DrawLedgerPages();
+    int32 CCTVSelected=0; void SelectCCTV(int32 Channel); void CCTVKey(FKey Key);
     void BeginResidentConversation(const FString& Key); void EndResidentConversation();
     void BuildWorld(); void BuildArchitecture(); void BuildScreen(); void LoadData();
     void UpdatePointerInput(bool Force=false);
@@ -346,6 +409,16 @@ public:
     void SelectInvestigationPlan(int32 Plan); FString InvestigationPlanName() const;
     bool InvestigationPlanComplete() const; void InvestigationPlanTest();
     // Playable final-night slice. Intermediate nights are explicitly not simulated.
+    struct FShift {
+        int32 Day=1;
+        TSet<FString> Clues;
+        FString Notes;
+        float RescueSeconds=0;
+        bool Mid() const {return Day>=2 && Day<=4;}
+        bool Has(const TCHAR* Key) const {return Clues.Contains(Key);}
+    }; FShift Shift; FShift SavedShift;
+    void ResetNight(); void NextNight(); bool UseShift(ANRProp* P);
+    void TickShift(float D); FString ShiftObjective() const; void CampaignTest();
     struct FFinaleState {
         bool Active=false, Contacted=false, LineEnabled=true, KeyHeld=false, ReturnPortKnown=false;
         bool BoxUnlocked=false, LureConnected=false, Tools=false, ExitOpen=false, Sealed=true;

@@ -1,0 +1,35 @@
+{
+  "id": "A04",
+  "name": "접이식 건조대",
+  "target_cm": [
+    150,
+    60,
+    110
+  ],
+  "source_raw_cm": [
+    100.0,
+    39.494,
+    77.602
+  ],
+  "after_cm": [
+    141.749,
+    55.983,
+    109.999
+  ],
+  "method": "uniform_fit",
+  "note": "원래 형상과 텍스처 유지. 목표 점유 크기 안에 들어오도록 균등 배율 적용; 목표 치수와 완전 동일하다는 뜻은 아님.",
+  "within_target_envelope": true,
+  "exact_target_dimensions": false,
+  "parts": [
+    "SM_A04"
+  ],
+  "triangles": 15298,
+  "detail": {},
+  "source_sha256": "6dec846d5a1570fb00db0869f9cf011961f4fcc15bbda0aaa672e65a339a7e94",
+  "runtime_applied": false,
+  "credits_spent": 0,
+  "runtime_imported": true,
+  "runtime_review_verified": true,
+  "runtime_report": "runtime/verification.json",
+  "runtime_status": "review_only_pending_placement"
+}

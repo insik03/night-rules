@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-09",
+  "status": "packaged_game_verified",
+  "floor_slabs": 6,
+  "architecture_test": "failures=0",
+  "shader_errors": 0,
+  "lighting_changed": false,
+  "collision_geometry_changed": false,
+  "credits": 0,
+  "captures": [
+    "floor-1.png",
+    "floor-2.png",
+    "floor-3.png",
+    "storage-floor.png"
+  ],
+  "exe_sha256": "a55293f1216c966cb85cdbd829a1897542ebc4c24c8fbcda924713ec11d5b9bd"
+}

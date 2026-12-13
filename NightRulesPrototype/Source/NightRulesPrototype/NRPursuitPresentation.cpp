@@ -25,8 +25,8 @@ void ANRGameMode::SetupPursuitFoley()
                 (IsGhost?GhostFootsteps:PlayerFootsteps).Add(S);
         }
     }
-    ChairRunClip=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/PrototypeAssets/GhostMeshy/A_CaretakerChairRun.A_CaretakerChairRun"));
-    ChairKillClip=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/PrototypeAssets/GhostMeshy/A_CaretakerChairKill.A_CaretakerChairKill"));
+    ChairRunClip=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/PrototypeAssets/Cinder/A_CinderChairRun.A_CinderChairRun"));
+    ChairKillClip=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/PrototypeAssets/Cinder/A_CinderChairKill.A_CinderChairKill"));
     if(GhostVisual) for(auto* P:Props) if(P->Id==TEXT("chair") && P->Mesh->GetStaticMesh()) {
         PursuitChair=NewObject<UStaticMeshComponent>(Ghost,TEXT("PursuitChair"));
         PursuitChair->SetupAttachment(Ghost->GetRootComponent());PursuitChair->SetStaticMesh(P->Mesh->GetStaticMesh());

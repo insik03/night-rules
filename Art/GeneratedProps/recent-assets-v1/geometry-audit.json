@@ -1,0 +1,47 @@
+{
+  "units": "cm",
+  "desk": [
+    {
+      "mesh": "SM_RA_DeskBody",
+      "non_manifold_edges": 0,
+      "dimensions_cm": [
+        264.0,
+        55.0,
+        75.0
+      ]
+    },
+    {
+      "mesh": "SM_RA_Drawer1",
+      "non_manifold_edges": 0,
+      "dimensions_cm": [
+        34.3,
+        50.4,
+        31.2
+      ]
+    },
+    {
+      "mesh": "SM_RA_Drawer2",
+      "non_manifold_edges": 0,
+      "dimensions_cm": [
+        34.3,
+        50.4,
+        15.9
+      ]
+    },
+    {
+      "mesh": "SM_RA_Drawer3",
+      "non_manifold_edges": 0,
+      "dimensions_cm": [
+        34.3,
+        50.4,
+        16.3
+      ]
+    }
+  ],
+  "facade": {
+    "apertures": 39,
+    "clear_ray_samples": 117,
+    "triangles": 25518,
+    "scope": "new exterior skin only; existing architecture checked separately in Unreal"
+  }
+}

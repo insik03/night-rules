@@ -1,0 +1,35 @@
+{
+  "id": "12-crate",
+  "name": "플라스틱 운반 상자",
+  "target_cm": [
+    55,
+    35,
+    30
+  ],
+  "source_raw_cm": [
+    100.0,
+    73.475,
+    52.464
+  ],
+  "after_cm": [
+    55.0,
+    35.0,
+    30.0
+  ],
+  "method": "rebuild_open_grid",
+  "note": "55×35×30cm로 림·세로 리브·바닥 슬랫을 다시 제작. 내부와 격자 구멍을 실제로 비움. 새 플라스틱 재질 사용.",
+  "within_target_envelope": true,
+  "exact_target_dimensions": true,
+  "parts": [
+    "SM_CrateBody"
+  ],
+  "triangles": 11772,
+  "detail": {},
+  "source_sha256": "13b115631d859cb3d1eb7407325c1494fc950c32412366c9371b763193d2965d",
+  "runtime_applied": true,
+  "credits_spent": 0,
+  "runtime_imported": true,
+  "runtime_review_verified": true,
+  "runtime_report": "runtime/verification.json",
+  "runtime_status": "world_placed"
+}

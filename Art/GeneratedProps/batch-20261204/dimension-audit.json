@@ -1,0 +1,422 @@
+[
+  {
+    "id": "05-dish-rack",
+    "name": "식기 건조대",
+    "target_cm": [
+      45,
+      30,
+      18
+    ],
+    "raw_blender_xyz_cm": [
+      100.0,
+      71.268,
+      40.254
+    ],
+    "mesh_objects": 1,
+    "triangles": 12817,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 0.4391705279632486,
+    "comparison_only_cm": [
+      43.92,
+      31.3,
+      17.68
+    ],
+    "max_proportion_error_pct": 4.3,
+    "status": "외형 비율 오차 10% 이내 · 개폐/충돌 미검증",
+    "source_modified": false
+  },
+  {
+    "id": "07-detergent",
+    "name": "세제 용기",
+    "target_cm": [
+      14,
+      9,
+      26
+    ],
+    "raw_blender_xyz_cm": [
+      54.859,
+      28.526,
+      100.0
+    ],
+    "mesh_objects": 1,
+    "triangles": 8182,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 0.2756027190700644,
+    "comparison_only_cm": [
+      15.12,
+      7.86,
+      27.56
+    ],
+    "max_proportion_error_pct": 12.6,
+    "status": "비율 차이 검토 필요",
+    "source_modified": false
+  },
+  {
+    "id": "08-storage-box",
+    "name": "종이 보관 상자",
+    "target_cm": [
+      60,
+      40,
+      50
+    ],
+    "raw_blender_xyz_cm": [
+      100.0,
+      78.549,
+      82.6
+    ],
+    "mesh_objects": 1,
+    "triangles": 8775,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 0.5697542182221129,
+    "comparison_only_cm": [
+      56.98,
+      44.75,
+      47.06
+    ],
+    "max_proportion_error_pct": 11.9,
+    "status": "비율 차이 검토 필요",
+    "source_modified": false
+  },
+  {
+    "id": "09-mop",
+    "name": "대걸레",
+    "target_cm": [
+      30,
+      12,
+      135
+    ],
+    "raw_blender_xyz_cm": [
+      21.862,
+      9.15,
+      100.0
+    ],
+    "mesh_objects": 1,
+    "triangles": 8668,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 1.3443321666518582,
+    "comparison_only_cm": [
+      29.39,
+      12.3,
+      134.43
+    ],
+    "max_proportion_error_pct": 2.5,
+    "status": "외형 비율 오차 10% 이내 · 개폐/충돌 미검증",
+    "source_modified": false
+  },
+  {
+    "id": "11-sneakers",
+    "name": "운동화 한 켤레",
+    "target_cm": [
+      25,
+      30,
+      12
+    ],
+    "raw_blender_xyz_cm": [
+      95.016,
+      100.0,
+      36.372
+    ],
+    "mesh_objects": 1,
+    "triangles": 7886,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 0.2964096087504404,
+    "comparison_only_cm": [
+      28.16,
+      29.64,
+      10.78
+    ],
+    "max_proportion_error_pct": 12.7,
+    "status": "비율 차이 검토 필요",
+    "source_modified": false
+  },
+  {
+    "id": "12-crate",
+    "name": "플라스틱 운반 상자",
+    "target_cm": [
+      55,
+      35,
+      30
+    ],
+    "raw_blender_xyz_cm": [
+      100.0,
+      73.475,
+      52.464
+    ],
+    "mesh_objects": 1,
+    "triangles": 9615,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 0.5311099604407002,
+    "comparison_only_cm": [
+      53.11,
+      39.02,
+      27.86
+    ],
+    "max_proportion_error_pct": 11.5,
+    "status": "비율 차이 검토 필요",
+    "source_modified": false
+  },
+  {
+    "id": "13-ac-unit",
+    "name": "에어컨 실외기",
+    "target_cm": [
+      80,
+      32,
+      55
+    ],
+    "raw_blender_xyz_cm": [
+      100.0,
+      70.805,
+      70.786
+    ],
+    "mesh_objects": 1,
+    "triangles": 8107,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 0.6549346082422824,
+    "comparison_only_cm": [
+      65.49,
+      46.37,
+      46.36
+    ],
+    "max_proportion_error_pct": 44.9,
+    "status": "비율 차이 검토 필요",
+    "source_modified": false
+  },
+  {
+    "id": "14-meter-box",
+    "name": "전기 계량기함",
+    "target_cm": [
+      45,
+      22,
+      65
+    ],
+    "raw_blender_xyz_cm": [
+      61.636,
+      51.031,
+      100.0
+    ],
+    "mesh_objects": 1,
+    "triangles": 2694,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 0.589238720420746,
+    "comparison_only_cm": [
+      36.32,
+      30.07,
+      58.92
+    ],
+    "max_proportion_error_pct": 36.7,
+    "status": "비율 차이 검토 필요",
+    "source_modified": false
+  },
+  {
+    "id": "15-vent-cap",
+    "name": "환기 덕트 캡",
+    "target_cm": [
+      45,
+      45,
+      60
+    ],
+    "raw_blender_xyz_cm": [
+      99.695,
+      98.433,
+      100.0
+    ],
+    "mesh_objects": 1,
+    "triangles": 10218,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 0.49841006909829844,
+    "comparison_only_cm": [
+      49.69,
+      49.06,
+      49.84
+    ],
+    "max_proportion_error_pct": 16.9,
+    "status": "비율 차이 검토 필요",
+    "source_modified": false
+  },
+  {
+    "id": "16-trash-bag",
+    "name": "묶인 쓰레기봉투",
+    "target_cm": [
+      65,
+      45,
+      50
+    ],
+    "raw_blender_xyz_cm": [
+      100.0,
+      88.95,
+      64.186
+    ],
+    "mesh_objects": 1,
+    "triangles": 11133,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 0.6350922146244274,
+    "comparison_only_cm": [
+      63.51,
+      56.49,
+      40.76
+    ],
+    "max_proportion_error_pct": 25.5,
+    "status": "비율 차이 검토 필요",
+    "source_modified": false
+  },
+  {
+    "id": "17-ashtray",
+    "name": "금속 재떨이",
+    "target_cm": [
+      25,
+      25,
+      60
+    ],
+    "raw_blender_xyz_cm": [
+      48.216,
+      47.928,
+      100.0
+    ],
+    "mesh_objects": 1,
+    "triangles": 9953,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 0.5454448788450028,
+    "comparison_only_cm": [
+      26.3,
+      26.14,
+      54.54
+    ],
+    "max_proportion_error_pct": 9.1,
+    "status": "외형 비율 오차 10% 이내 · 개폐/충돌 미검증",
+    "source_modified": false
+  },
+  {
+    "id": "18-water-tank",
+    "name": "옥상 물탱크",
+    "target_cm": [
+      120,
+      120,
+      140
+    ],
+    "raw_blender_xyz_cm": [
+      82.278,
+      92.541,
+      100.0
+    ],
+    "mesh_objects": 1,
+    "triangles": 10495,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 1.3834311183087995,
+    "comparison_only_cm": [
+      113.83,
+      128.02,
+      138.34
+    ],
+    "max_proportion_error_pct": 6.7,
+    "status": "외형 비율 오차 10% 이내 · 개폐/충돌 미검증",
+    "source_modified": false
+  },
+  {
+    "id": "19-neighbor-house",
+    "name": "낡은 저층 주택 외관",
+    "target_cm": [
+      700,
+      550,
+      340
+    ],
+    "raw_blender_xyz_cm": [
+      100.012,
+      84.061,
+      55.648
+    ],
+    "mesh_objects": 1,
+    "triangles": 13739,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 6.54052911640789,
+    "comparison_only_cm": [
+      654.13,
+      549.8,
+      363.97
+    ],
+    "max_proportion_error_pct": 7.1,
+    "status": "외형 비율 오차 10% 이내 · 개폐/충돌 미검증",
+    "source_modified": false
+  },
+  {
+    "id": "20-retaining-wall",
+    "name": "옹벽 마감 모듈",
+    "target_cm": [
+      200,
+      30,
+      200
+    ],
+    "raw_blender_xyz_cm": [
+      94.231,
+      19.352,
+      100.0
+    ],
+    "mesh_objects": 1,
+    "triangles": 9474,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 1.8739321456122546,
+    "comparison_only_cm": [
+      176.58,
+      36.26,
+      187.39
+    ],
+    "max_proportion_error_pct": 20.9,
+    "status": "비율 차이 검토 필요",
+    "source_modified": false
+  },
+  {
+    "id": "A04",
+    "name": "접이식 건조대",
+    "target_cm": [
+      150,
+      60,
+      110
+    ],
+    "raw_blender_xyz_cm": [
+      100.0,
+      39.494,
+      77.602
+    ],
+    "mesh_objects": 1,
+    "triangles": 15298,
+    "has_uv": true,
+    "images": 1,
+    "xy_swap_for_comparison": false,
+    "comparison_uniform_scale": 1.4782327459942874,
+    "comparison_only_cm": [
+      147.82,
+      58.38,
+      114.71
+    ],
+    "max_proportion_error_pct": 4.3,
+    "status": "외형 비율 오차 10% 이내 · 개폐/충돌 미검증",
+    "source_modified": false
+  }
+]
