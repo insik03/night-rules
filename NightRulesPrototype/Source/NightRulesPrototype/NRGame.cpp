@@ -222,7 +222,7 @@ void ANRPlayer::Turn(float V) { if(CanLook()) AddControllerYawInput(V*GM(this)->
 void ANRPlayer::Look(float V) { if(CanLook()) AddControllerPitchInput(V*GM(this)->MouseSensitivity); }
 void ANRPlayer::Interact() {
     if(auto* G=GM(this); G && NRDoyunNote::Turn(*G))return;
-    if(CanMove()) { if(GM(this)->ReadUVClue()) return; if(NRVisit::LookingAtMinseo(*GM(this))){NRVisit::Talk(*GM(this));return;} if(Focus && !GM(this)->BeginReach(Focus)) GM(this)->Use(Focus); } }
+    if(CanMove()) { if(GM(this)->ReadUVClue() || GM(this)->AnswerVoice()) return; if(NRVisit::LookingAtMinseo(*GM(this))){NRVisit::Talk(*GM(this));return;} if(Focus && !GM(this)->BeginReach(Focus)) GM(this)->Use(Focus); } }
 void ANRPlayer::ToggleLight() { if(CanMove()) LightOn=!LightOn; }
 void ANRPlayer::ToggleUV()
 {
@@ -367,7 +367,22 @@ void ANRGameMode::BeginPlay()
         GetWorld()->GetTimerManager().SetTimer(Exit,[]{FPlatformMisc::RequestExit(false);},8.f,false);
     }
     SetupInvestigation();SetupRescueLatch();BuildDailyLife();
+    int32 RulePreview=0;if(FParse::Value(FCommandLine::Get(),TEXT("NRRulePreview="),RulePreview)){ // 1 confession, 2 checklist, 3 walking, 4 chase
+        GetWorld()->GetTimerManager().SetTimerForNextTick([this,RulePreview]{
+            RoundFiled=ReadRules=IntroComplete=true;Shift.Day=1;NextNight();Page.Empty();
+            for(auto* P:Props)if(P->Id==TEXT("phone")){Use(P);break;}
+            Page.Empty();OpenComplaintLog();SelectComplaint(1);SelectComplaint(0);TickComplaintLog(10);BreakRule(6);
+            if(RulePreview<3){OpenComplaintLog();if(RulePreview==2)for(int32 I=0;I<3;++I)if(ConfessOption(I)==6){SelectComplaint(I);break;}return;}
+            CloseComplaintLog();Page.Empty();Player->SetActorLocation(FVector(900,NRLayout::CorridorY,410));Player->GetController()->SetControlRotation(FRotator(0,180,0));
+            Haunt.Wait=0;TickHaunt(.01f);Player->GetController()->SetControlRotation(FRotator::ZeroRotator);
+            Ghost->SetActorLocation(FVector(RulePreview==3?2700:2000,NRLayout::CorridorY,410));
+        });
+        FTimerHandle Shot,Exit;
+        GetWorld()->GetTimerManager().SetTimer(Shot,[this]{Player->GetController<APlayerController>()->ConsoleCommand(TEXT("Shot SHOWUI"));},RulePreview==4?3.4f:3.f,false);
+        GetWorld()->GetTimerManager().SetTimer(Exit,[]{FPlatformMisc::RequestExit(false);},6.f,false);
+    }
     if(FParse::Param(FCommandLine::Get(),TEXT("NRNightlyInkTest")))GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::NightlyInkTest);
+    if(FParse::Param(FCommandLine::Get(),TEXT("NRRulesTest")))GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::RulesTest);
     if(FParse::Param(FCommandLine::Get(),TEXT("NREventTest")))GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::EventTest);
     if(FParse::Param(FCommandLine::Get(),TEXT("NRMinseoWalkTest")))GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::MinseoWalkTest);
     if(FParse::Param(FCommandLine::Get(),TEXT("NRRescueTest")))GetWorld()->GetTimerManager().SetTimerForNextTick(this,&ANRGameMode::RescueLatchTest);
@@ -1134,7 +1149,7 @@ FString ANRGameMode::PromptText() const
     if(!Clue.IsEmpty()) return Evidence.Contains(Clue)?TEXT("UV 흔적  ·  [J] 기록"):TEXT("[E] 드러난 흔적 기록");
     if(Player->UV && Player->Focus && (Player->Focus->Id==TEXT("rules") || Player->Focus->Id==TEXT("note"))) return TEXT("UV는 글씨의 진위를 판별하지 않는다. 지목된 물건을 비추자.");
     if(NRVisit::LookingAtMinseo(*this))return TEXT("[E] 민서와 대화");
-    if(!Player->Focus) return TEXT("");
+    if(!Player->Focus) return Haunt.Voice>0?TEXT("[E] 대답한다"):TEXT("");
     if(Player->Focus->Id==TEXT("escape_guard") && Finale.Active && Finale.ExitOpen &&
         Player->Focus->Home.Equals(FVector(-650,-45,695),1) && Player->GetActorLocation().X<-540 &&
         !(Finale.CheckedFloors&4) && !Finale.Evacuating && Finale.RailTime<0)
@@ -1284,7 +1299,7 @@ void ANRGameMode::Use(ANRProp* P)
         if(!IntroCallPending && !PowerOut)Switch->SetCircuit(*this,!Switch->IsOn,true);
         return;
     }
-    if(P==Travel.Exit.Get() || UseRescueLatch(P))return;
+    if(P==Travel.Exit.Get() || UseRescueLatch(P) || UseRuleTarget(P))return;
     if(InvestigateEvent(P))return;
     if(P->Id==TEXT("rules") && (Shift.Mid() || Finale.Active)) {
         ReadRules=true;
@@ -1362,7 +1377,7 @@ void ANRGameMode::Use(ANRProp* P)
     {
         if(Evidence.Contains(TEXT("202_safe_report"))) { Message(TEXT("미입실 보고를 마친 방이다. 문은 닫아 두자.")); return; }
         if(!Evidence.Contains(TEXT("physical"))) { ShowDocument(TEXT("physical")); return; }
-        if(!P->Open) { Evidence.Remove(TEXT("202_avoided")); SaveCheckpoint(); P->SetDoor(true); Record(TEXT("door"),TEXT("202_open")); }
+        if(!P->Open) { BreakRule(2); Evidence.Remove(TEXT("202_avoided")); SaveCheckpoint(); P->SetDoor(true); Record(TEXT("door"),TEXT("202_open")); }
         else P->SetDoor(false);
         return;
     }
@@ -1417,7 +1432,7 @@ void ANRGameMode::Escape()
 }
 void ANRGameMode::SaveCheckpoint()
 {
-    if(!Player) return;
+    if(!Player || Haunt.Live) return;
     if(Finale.Active && (Threat || Finale.PursuitTime>0 || !Finale.Outcome.IsEmpty()))return;
     SavedShift=Shift;
     FinaleCheckpoint=Finale;
@@ -1437,7 +1452,7 @@ void ANRGameMode::SaveCheckpoint()
 }
 void ANRGameMode::RestoreCheckpoint()
 {
-    EndResidentConversation();ResetEvent();ResetEcho();West.Echo=0;
+    EndResidentConversation();ResetEvent();ResetEcho();West.Echo=0;Haunt=FHaunt();
     Travel.Path.Reset();Travel.Exit.Reset();
     if(!HasCheckpoint || !Player) return;
     Rescue.Pending=false;Rescue.Travel=0;
@@ -1531,20 +1546,21 @@ void ANRGameMode::Die()
 }
 FVector ANRGameMode::NextGhostWaypoint() const
 {
-    const FVector Start=Ghost->GetActorLocation(); const FVector Goal(Player->GetActorLocation().X,Player->GetActorLocation().Y,410);
+    const FVector Start=Ghost->GetActorLocation(); const float Z=Start.Z; // All three corridors share one plan.
+    const FVector Goal(Player->GetActorLocation().X,Player->GetActorLocation().Y,Z);
     FCollisionQueryParams Query; Query.AddIgnoredActor(Ghost); Query.AddIgnoredActor(Player);
     auto Clear=[&](const FVector& A,const FVector& B) { FHitResult Hit; return !GetWorld()->SweepSingleByChannel(Hit,A,B,FQuat::Identity,ECC_Visibility,FCollisionShape::MakeSphere(20),Query); };
     if(Clear(Start,Goal)) return Goal;
     TArray<FVector> Nodes={Start};
-    for(float X:{-350.f,290.f}) Nodes.Add(FVector(X,0,410));
-    for(float X:{290.f,600.f,865.f,1150.f,1700.f,2250.f,2800.f,3350.f,3700.f}) Nodes.Add(FVector(X,NRLayout::CorridorY,410));
+    for(float X:{-350.f,290.f}) Nodes.Add(FVector(X,0,Z));
+    for(float X:{290.f,600.f,865.f,1150.f,1700.f,2250.f,2800.f,3350.f,3700.f}) Nodes.Add(FVector(X,NRLayout::CorridorY,Z));
     for(float X:{1302.5f,2375.f,3037.5f}) {
-        Nodes.Add(FVector(X,NRLayout::CorridorY,410));
-        Nodes.Add(FVector(X,-310,410));
-        Nodes.Add(FVector(X,-550,410));
-        Nodes.Add(FVector(X,-750,410));
+        Nodes.Add(FVector(X,NRLayout::CorridorY,Z));
+        Nodes.Add(FVector(X,-310,Z));
+        Nodes.Add(FVector(X,-550,Z));
+        Nodes.Add(FVector(X,-750,Z));
     }
-    for(float X:{-350.f,290.f,865.f,2800.f}) Nodes.Add(FVector(X,-550,410));
+    for(float X:{-350.f,290.f,865.f,2800.f}) Nodes.Add(FVector(X,-550,Z));
     Nodes.Add(Goal); const int32 Last=Nodes.Num()-1;
     TArray<float> Cost; Cost.Init(MAX_flt,Nodes.Num()); Cost[0]=0;
     TArray<int32> Previous; Previous.Init(-1,Nodes.Num()); TArray<bool> Visited; Visited.Init(false,Nodes.Num());
@@ -1634,6 +1650,53 @@ void ANRGameMode::UpdatePointerInput(bool Force)
         }
     }
 }
+void ANRGameMode::TickThreat(float D)
+{
+    const FVector Pos=Player->GetActorLocation();
+    if(Threat)
+    {
+        ThreatTime+=D;
+        if(ThreatTime>2.5f)
+        {
+            GhostRouteTime-=D;
+            if(GhostRouteTime<=0) { GhostRouteTime=.45f; GhostDestination=NextGhostWaypoint(); }
+            const FVector Delta=GhostDestination-Ghost->GetActorLocation();
+            if(!Delta.IsNearlyZero()) Ghost->SetActorRotation(FMath::RInterpTo(Ghost->GetActorRotation(),FRotator(0,Delta.Rotation().Yaw,0),D,12.f));
+            GhostSpeed=FMath::FInterpConstantTo(GhostSpeed,GhostChaseSpeed*GhostLurch(),D,900.f);
+            const float GhostDistance=FMath::Min(Delta.Size(),GhostSpeed*D);
+            const FVector Next=Ghost->GetActorLocation()+Delta.GetSafeNormal()*GhostDistance;
+            FHitResult Block; FCollisionQueryParams Query; Query.AddIgnoredActor(Ghost); Query.AddIgnoredActor(Player);
+            if(!GetWorld()->SweepSingleByChannel(Block,Ghost->GetActorLocation(),Next,FQuat::Identity,ECC_Visibility,FCollisionShape::MakeSphere(20),Query))
+            {
+                const bool Moving=FVector::DistSquared(Ghost->GetActorLocation(),Next)>.001f;
+                Ghost->SetActorLocation(Next);
+                // Measured stance-foot speed of the edited clip: 367.4 cm/s at 1x.
+                const float RunRate=D>SMALL_NUMBER?GhostDistance/(D*367.4f):0.f;
+                if(GhostVisual) GhostVisual->SetPlayRate(Moving?RunRate:0.f);
+                if(Moving)
+                {
+                    GhostStepTime-=D*RunRate;
+                    if(GhostStepTime<=0)
+                    {
+                        GhostStepTime+=GhostRunCycle*.5f;
+                        PlayFootstep(true,Next-FVector(0,0,80));
+                    }
+                }
+            }
+            else { GhostSpeed=0; if(GhostVisual) GhostVisual->SetPlayRate(0.f); }
+            if(FMath::Abs(Pos.Z-Ghost->GetActorLocation().Z)<120 && FVector::Dist2D(Pos,Ghost->GetActorLocation())<65) Die();
+            else if(Haunt.Chase)
+            {
+                Haunt.Lost=HauntSees()?0:Haunt.Lost+D;
+                if(NRLayout::InOffice(Pos) || FMath::Abs(Pos.Z-Ghost->GetActorLocation().Z)>200 || Haunt.Lost>7)
+                { EndHaunt(); Record(TEXT("encounter"),TEXT("rule_chase_escaped")); }
+            }
+            else if(ThreatTime>8 && Pos.Z<250) { Threat=false; EncounterDone=true; Ghost->SetActorHiddenInGame(true); Record(TEXT("encounter"),TEXT("escaped_downstairs")); }
+
+        }
+    }
+    if(Shift.Mid())ApplyLightState(PowerOut);
+}
 void ANRGameMode::Tick(float D)
 {
     Super::Tick(D); if(!Player) return;
@@ -1714,7 +1777,12 @@ void ANRGameMode::Tick(float D)
     if((Page.IsEmpty() || CCTVView) && (Finale.Active || PhoneStage==0 || IntroComplete)) Elapsed+=D;
     TickDisplays(Page.IsEmpty() || CCTVView?D:0.f);
     TickUV();TickWest(D);
-    if(Shift.Mid()){TickShift(D);return;}
+    if(Shift.Mid()){
+        if(Page.IsEmpty() || CCTVView)TickThreat(D);
+        TickHaunt(D);
+        if(!Dead)TickShift(D);
+        return;
+    }
     if(Finale.Active) {TickFinale(D);return;}
     // Reading freezes investigation timers in this first build to avoid text-speed punishment.
     if(!Page.IsEmpty() && !CCTVView) return;
@@ -1754,42 +1822,8 @@ void ANRGameMode::Tick(float D)
     Tick202Choice();
     TickDream(D);
     TickPrelude(D);
-    if(Threat)
-    {
-        ThreatTime+=D;
-        if(ThreatTime>2.5f)
-        {
-            GhostRouteTime-=D;
-            if(GhostRouteTime<=0) { GhostRouteTime=.45f; GhostDestination=NextGhostWaypoint(); }
-            const FVector Delta=GhostDestination-Ghost->GetActorLocation();
-            if(!Delta.IsNearlyZero()) Ghost->SetActorRotation(FMath::RInterpTo(Ghost->GetActorRotation(),FRotator(0,Delta.Rotation().Yaw,0),D,12.f));
-            GhostSpeed=FMath::FInterpConstantTo(GhostSpeed,GhostChaseSpeed*GhostLurch(),D,900.f);
-            const float GhostDistance=FMath::Min(Delta.Size(),GhostSpeed*D);
-            const FVector Next=Ghost->GetActorLocation()+Delta.GetSafeNormal()*GhostDistance;
-            FHitResult Block; FCollisionQueryParams Query; Query.AddIgnoredActor(Ghost); Query.AddIgnoredActor(Player);
-            if(!GetWorld()->SweepSingleByChannel(Block,Ghost->GetActorLocation(),Next,FQuat::Identity,ECC_Visibility,FCollisionShape::MakeSphere(20),Query))
-            {
-                const bool Moving=FVector::DistSquared(Ghost->GetActorLocation(),Next)>.001f;
-                Ghost->SetActorLocation(Next);
-                // Measured stance-foot speed of the edited clip: 367.4 cm/s at 1x.
-                const float RunRate=D>SMALL_NUMBER?GhostDistance/(D*367.4f):0.f;
-                if(GhostVisual) GhostVisual->SetPlayRate(Moving?RunRate:0.f);
-                if(Moving)
-                {
-                    GhostStepTime-=D*RunRate;
-                    if(GhostStepTime<=0)
-                    {
-                        GhostStepTime+=GhostRunCycle*.5f;
-                        PlayFootstep(true,Next-FVector(0,0,80));
-                    }
-                }
-            }
-            else { GhostSpeed=0; if(GhostVisual) GhostVisual->SetPlayRate(0.f); }
-            if(FMath::Abs(Pos.Z-Ghost->GetActorLocation().Z)<120 && FVector::Dist2D(Pos,Ghost->GetActorLocation())<65) Die();
-            else if(ThreatTime>8 && Pos.Z<250) { Threat=false; EncounterDone=true; Ghost->SetActorHiddenInGame(true); Record(TEXT("encounter"),TEXT("escaped_downstairs")); }
-
-        }
-    }
+    TickThreat(D);
+    TickHaunt(D);
     if(!DreamActive && !Evidence.Contains(TEXT("dream_wake")) && !Evidence.Contains(TEXT("202_avoided")) && Elapsed>=FirstCall+WitnessWindow && PhoneStage>0 && Pos.Z>350 && Pos.Z<640 && FVector::Dist2D(Pos,Door202)<450)
     { KnockTimer-=D; if(KnockTimer<=0) { Sound(TEXT("knock"),Door202+FVector(0,10,100)); KnockTimer=18; } }
     TickDemo(D);

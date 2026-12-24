@@ -118,7 +118,7 @@ void ANRGameMode::ApplyFinaleWorld()
 
 void ANRGameMode::ResetNight()
 {
-    ResetEvent();ResetEcho();
+    ResetEvent();ResetEcho();Haunt=FHaunt();
     for(auto* P:Props)if(auto* Switch=Cast<ANRWallSwitch>(P))Switch->SetCircuit(*this,Switch->OnByDefault);
     Travel.Path.Reset();Travel.Exit.Reset();
     EndResidentConversation();Rescue.Pending=false;Rescue.Travel=0;
@@ -395,6 +395,7 @@ void ANRGameMode::ConfirmFinale()
         return;
     }
     if(Shift.Mid() && FinaleConfirm==3 && !Paused && !Page.IsEmpty()){
+        if(RoomLeftOpen())Shift.Clues.Add(FString::Printf(TEXT("left_open_%d"),Shift.Day));
         FinaleConfirm=0;Finished=true;Page+=TEXT("\n\n근무 기록을 넘겼다.");
         NRHandover::Store(*this);
         Record(TEXT("handover"),FString::FromInt(Shift.Day));return;

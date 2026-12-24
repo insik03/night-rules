@@ -12,7 +12,12 @@
 
 FString ANRGameMode::ObjectiveText() const
 {
-    if(Shift.Mid())return ShiftObjective();
+    if(const FString Danger=HauntObjective();!Danger.IsEmpty())return Danger;
+    if(Shift.Mid()){
+        FString Now=ShiftObjective();
+        for(const auto& Row:ComplaintLog.Rows)if(Row.Source==FString::Printf(TEXT("shift_%d"),Shift.Day) && !Row.Written)Now=TEXT("나가기 전에 민원 장부에 호수를 적자.");
+        return OpenBreaks().IsEmpty()?Now:Now+TEXT("\n어긴 수칙을 장부에 적기 전까지 그것이 돌아다닌다.");
+    }
     if(Finale.Active)return FinaleObjective();
     if(IntroComplete && FirstComplaintRequired()) return TEXT("민원 장부에 호수와 시간을 적자.");
     if(!IntroComplete) return IntroCallPending?TEXT("첫 통화를 끝까지 듣자."):TEXT("관리실 전화를 받자.");
@@ -21,6 +26,7 @@ FString ANRGameMode::ObjectiveText() const
     if(Evidence.Contains(TEXT("wake_trace")) && !PowerOut && !PowerRepaired) return TEXT("방금 본 흔적을 되짚어 보자.");
     if(Threat) return TEXT("계단으로 내려가 피하자.\nShift를 누르면 달릴 수 있다.");
     if(ThreatPending) return TEXT("문에서 물러나 복도 소리를 살피자.");
+    if(PowerRepaired && PhoneStage<3 && !OpenBreaks().IsEmpty()) return TEXT("어긴 수칙을 관리실 장부에 적자.\n적기 전까지 그것이 돌아다닌다.");
     if(PowerOut) return HasFuse?TEXT("1층 복도 끝 분전함에 퓨즈를 교체하자."):TEXT("공용주방 조리대에서 예비 퓨즈를 찾자.");
     if(Evidence.Contains(TEXT("202_avoided")) && !Evidence.Contains(TEXT("202_safe_report"))) return TEXT("관리실 PC에 조사 내용을 남기자.");
     if(!PowerRepaired)

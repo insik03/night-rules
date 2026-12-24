@@ -368,6 +368,7 @@ bool WatchReturnLine(ANRGameMode& G,float Delta)
         G.Page=TEXT("03:14:07   관리실   수신\n03:14:07   307호   발신\n03:14:07   관리실   수신");
         G.Shift.Notes+=TEXT("03:14  /  관리실 카메라 밑에 같은 점퍼가 멈췄다. 307호에서 돌아온 전화가 두 번 찍혔다. 등 뒤에서 수화기 내려놓는 소리가 났다.\n");
         G.Record(TEXT("sighting"),TEXT("cam01_return"));
+        G.BreakRule(3); // Watched the stopped screen instead of cutting it.
     }
     G.ResetEvent();G.NightEvent.Quiet=10;
     return true;

@@ -481,6 +481,19 @@ public:
         bool Mid() const {return Day>=2 && Day<=4;}
         bool Has(const TCHAR* Key) const {return Clues.Contains(Key);}
     }; FShift Shift; FShift SavedShift;
+    // Broken rules and the caretaker they bring (NRRules.cpp).
+    struct FHaunt {
+        float Wait=12,Notice=0,Lost=0,Goal=0,Drag=0,Step=0,Night=0,Voice=0,LureTime=0;
+        bool Live=false,Chase=false,Refused=false;
+        FVector VoiceAt=FVector::ZeroVector;
+        TWeakObjectPtr<ANRProp> Lure;
+    } Haunt;
+    static const TCHAR* RuleName(int32 Rule);
+    TArray<FString> OpenBreaks() const; void BreakRule(int32 Rule);
+    bool Confessing() const; int32 ConfessOption(int32 Choice) const; void Confess(int32 Choice);
+    void TickHaunt(float D); void TickLures(float D); void TickThreat(float D); void EndHaunt();
+    bool TrySpawnHaunt(); bool HauntSees() const; bool AnswerVoice(); bool UseRuleTarget(ANRProp* P);
+    bool RoomLeftOpen() const; FString HauntObjective() const; void RulesTest();
     void ResetNight(); void NextNight(); bool UseShift(ANRProp* P);
     void TickShift(float D); FString ShiftObjective() const; void CampaignTest();
     struct FFinaleState {

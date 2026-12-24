@@ -82,6 +82,9 @@ void ANRGameMode::NextNight()
             TEXT("서편 비상문 표기  /  옥상 계단실에 공구 보관. 수령 전.\n");
     }
     if(Restock){Page+=TEXT("\n\n보급 메모  /  관리실 책상 서랍에 UV 카트리지 한 개 넣어 뒀습니다.");Shift.Notes+=TEXT("관리실 책상 서랍  /  UV 한 개 보충.\n");}
+    if(Shift.Day==2 && Evidence.Contains(TEXT("final_call")))BreakRule(5);
+    if(Shift.Has(*FString::Printf(TEXT("left_open_%d"),Shift.Day-1)))BreakRule(7);
+    if(!OpenBreaks().IsEmpty())Page+=TEXT("\n\n책상 위 장부가 펼쳐져 있다. 어긴 수칙을 적을 칸이 비어 있다.");
     if(DocumentScroll)DocumentScroll->ScrollToStart();
     SaveCheckpoint();Record(TEXT("chapter"),FString::FromInt(Shift.Day));
 }
@@ -142,6 +145,7 @@ bool ANRGameMode::UseShift(ANRProp* P)
         BeginResidentConversation(DoorKey);
         return true;
     };
+    if(Id==TEXT("phone")){BeginComplaintDialogue(TEXT("shift_")+Call);FinishComplaintDialogue();}
     if(Id==TEXT("phone") && Day==4 && Shift.Has(TEXT("knock_pact"))){
         FString Line=TEXT("민서  /  휴대전화\n“총무님, 3층이에요. 문 앞에서 기다려요. 주방에서 약속한 거… 열쇠, 아직 있어요.”");
         if(Shift.Has(TEXT("case_03_verified")))Line+=TEXT("\n“지우가 녹음한 그 목소리도 여기 있어요.”");
@@ -157,7 +161,7 @@ bool ANRGameMode::UseShift(ANRProp* P)
     if(Id==TEXT("phone"))return Read(Call,Day==2?TEXT("민서  /  휴대전화\n“샤워실에서 물이 거꾸로 올라와요. 저 지금 주방이에요. 제 방에는 아무도 없어요.”"):
         Day==3?TEXT("발신 307  /  정숙의 목소리\n“총무님, 나 105호야. 307호 안에서 문 닫고 다시 걸어 줘요. 전에도 그렇게 했잖아.”"):
         TEXT("민서  /  휴대전화\n“3층에 왔는데 문이 안 열려요. 목소리 따라오지 마세요. 두 번씩 칠게요.”"));
-    if(Id==TEXT("complaint_log")){OpenJournal();return true;}
+    if(Id==TEXT("complaint_log")){OpenComplaintLog();return true;}
     if(Id==TEXT("roster")){
         const bool Ready=Shift.Clues.Contains(Call) && (Day==2?(Shift.Has(TEXT("wet")) && Shift.Has(TEXT("pipe")) && Shift.Has(TEXT("voice"))):
             Day==3?(Shift.Has(TEXT("105")) && Shift.Has(TEXT("port")) && (Shift.Has(TEXT("note")) || Shift.Has(TEXT("overlap")))):
@@ -179,7 +183,7 @@ bool ANRGameMode::UseShift(ANRProp* P)
         FinaleConfirm=3;
         Page=Pending+FString(TEXT("근무 인계  /  "))+(Day==2?(Shift.Has(TEXT("repair"))?TEXT("누수 수리 완료"):TEXT("누수 수리 보류")):
             Day==3?(Shift.Has(TEXT("box"))?TEXT("회선함 확인"):TEXT("회선함 미확인")):
-            (Shift.Has(TEXT("saved"))?TEXT("민서 구조"):TEXT("민서 미구조")))+TEXT("\n\n[Enter] 인계 확정    [Esc] 돌아가 더 조사한다.");
+            (Shift.Has(TEXT("saved"))?TEXT("민서 구조"):TEXT("민서 미구조")))+TEXT("\n\n야간수칙 7번  /  객실 문은 모두 닫았는가?\n\n[Enter] 인계 확정    [Esc] 돌아가 더 조사한다.");
         return true;
     }
     if(!Shift.Clues.Contains(Call)){
@@ -353,7 +357,7 @@ void ANRGameMode::TickShift(float D)
         }
         return;
     }
-    if(Rescue.Pending || Paused || Finished || Dead || !Page.IsEmpty() || Shift.Day!=4 || !Shift.Has(TEXT("4")) || Shift.Has(TEXT("late")) || Shift.Has(TEXT("saved")))return;
+    if(Rescue.Pending || Paused || Finished || Dead || !Page.IsEmpty() || Threat || Shift.Day!=4 || !Shift.Has(TEXT("4")) || Shift.Has(TEXT("late")) || Shift.Has(TEXT("saved")))return;
     if(ResidentConversationDoor.IsValid())return;
     // Waiting at a door is optional. E and the UV latch still work immediately.
     auto* Focus=Player->Focus;

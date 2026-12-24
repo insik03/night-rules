@@ -20,9 +20,10 @@ inline FString Heading(const FGame& G)
 {
     if(Review(G))return TEXT("접수 전에 수칙을 확인하자");
     if(Planning(G))return TEXT("어떤 근거로 보고할까?");
-    if(G.ComplaintWriting!=INDEX_NONE)return TEXT("기록하는 중…");
-    if(Editing(G))return G.ComplaintStep?TEXT("무슨 일이 있었나?"):TEXT("어느 호실로 적을까?");
-    return G.RoundFiled?TEXT("보고 완료"):G.ComplaintLog.Plan?TEXT("보고 전 확인"):TEXT("접수 완료");
+    if(G.ComplaintWriting!=INDEX_NONE)return TEXT("적는 중");
+    if(Editing(G))return G.ComplaintStep?TEXT("무슨 일이라고 적을까?"):TEXT("어느 호실로 적을까?");
+    if(G.Confessing())return TEXT("어떤 수칙을 어겼나?");
+    return TEXT("야간수칙 확인");
 }
 inline FString Option(const FGame& G,int I)
 {
@@ -41,13 +42,8 @@ inline FString Option(const FGame& G,int I)
         }
         return Choices[I];
     }
-    if(G.ComplaintWriting!=INDEX_NONE || !G.FirstComplaintWritten())return {};
-    if(G.ComplaintLog.Plan){
-        if(I==0)return G.InvestigationPlanName();
-        if(I==1)return G.CCTVReset?TEXT("CCTV 복구 완료"):TEXT("CCTV 복구 필요");
-        return G.RoundFiled?TEXT("PC에 보고함"):G.InvestigationPlanComplete() && G.CCTVReset?TEXT("PC 보고 가능"):TEXT("추가 확인 필요");
-    }
-    return I==0?TEXT("첫 순찰"):I==1?TEXT("야간수칙 2번"):TEXT("근무 기록");
+    if(G.Confessing())return G.RuleName(G.ConfessOption(I));
+    return {};
 }
 inline FString Targets(const FGame& G,int Plan)
 {
@@ -76,15 +72,8 @@ inline FString Detail(const FGame& G,int I)
         }
         return {};
     }
-    if(G.ComplaintWriting!=INDEX_NONE || !G.FirstComplaintWritten())return {};
-    if(G.ComplaintLog.Plan){
-        if(I==0)return Targets(G,G.ComplaintLog.Plan);
-        if(I==1)return G.CCTVReset?TEXT("복구 시각을 기록했다."):TEXT("야간수칙 3번 참조");
-        return G.RoundFiled?TEXT("제출한 방침은 바꿀 수 없다."):TEXT("제출 전까지 4번으로 방침 변경 가능");
-    }
-    if(I==0)return TEXT("관리실 문이 열렸다. 203호에 들러 보자.");
-    if(I==1)return TEXT("공실을 열기 전에 2번 옆의 글을 확인하자.");
-    return TEXT("기입한 내용이 PC 보고서에 그대로 남는다.");
+    if(G.Confessing())return FString::Printf(TEXT("야간수칙 %d번"),G.ConfessOption(I));
+    return {};
 }
 inline FString Tip(const FGame& G)
 {
@@ -93,136 +82,121 @@ inline FString Tip(const FGame& G)
     if(G.ComplaintWriting!=INDEX_NONE)return TEXT("마지막 글자까지 적으면 저장된다.");
     if(Editing(G)){
         const auto& R=G.ComplaintLog.Rows[G.ComplaintEditing];
+        if(R.Source.StartsWith(TEXT("shift_")) && !G.ComplaintStep)return TEXT("수칙 1번. 전화를 건 호실을 적는다.");
         if(G.ComplaintStep)return R.Room+TEXT("   /   선택한 내용이 보고서에 남는다.");
         if(R.Source==TEXT("first_call"))return TEXT("수칙 1번을 참고하자. 호수에 따라 확인 절차가 달라진다.");
         FString Title=G.Documents.FindRef(R.Source);int32 Last;
         if(Title.FindChar(TEXT('\n'),Last))Title=Title.Left(Last);
         return R.Time+TEXT("   /   ")+Title;
     }
-    if(G.RoundFiled)return TEXT("근무 기록에서 조사 결과를 다시 볼 수 있다.");
-    if(G.ComplaintLog.Plan)return TEXT("확인한 증거는 방침을 바꿔도 남는다.");
-    if(!G.FirstComplaintWritten())return TEXT("전화를 받으면 접수할 민원이 생긴다.");
-    return G.Evidence.Contains(TEXT("receipt_recheck"))?TEXT("후속 보고 때 203호의 진술이 추가로 필요하다."):TEXT("접수한 시각과 발신 호수를 기록했다.");
+    if(G.Confessing())return G.Haunt.Refused?TEXT("그 수칙이 아니다. 발소리가 가까워진다."):TEXT("맞게 적으면 그것이 물러난다.");
+    return TEXT("어긴 수칙은 여기에 적어야 끝난다.");
 }
 
+// The printed form is plain and sans-serif; blue is what the player wrote, and brush script in red is only ever someone else.
+inline bool Asking(const FGame& G){return Review(G) || Planning(G) || Editing(G) || G.Confessing();}
+inline FString Follow(const FGame& G)
+{
+    for(const auto& R:G.ComplaintLog.Rows)if(!R.Written)return TEXT("빈 칸에 민원 적기");
+    if(!G.OpenBreaks().IsEmpty())return FString::Printf(TEXT("적지 않은 위반 %d건"),G.OpenBreaks().Num());
+    if(G.Shift.Day==1 && G.ComplaintLog.Plan)return G.InvestigationPlanName()+TEXT("\n")+(G.RoundFiled?TEXT("보고를 마쳤다."):Targets(G,G.ComplaintLog.Plan)+(G.CCTVReset?TEXT(""):TEXT(" · CCTV 복구")));
+    if(G.ComplaintLog.Rows.IsEmpty())return TEXT("접수한 민원이 없다.");
+    return G.Evidence.Contains(TEXT("receipt_recheck")) && G.Shift.Day==1?TEXT("발신 호수를 203호에 다시 확인할 것."):TEXT("없음");
+}
 inline TSharedRef<SWidget> Build(FGame* G)
 {
-    constexpr int W=1120,H=650;
+    constexpr int W=1180,H=664,Rows=6;
     const auto White=FCoreStyle::Get().GetBrush("WhiteBrush");
-    const FLinearColor Ink=FLinearColor::FromSRGBColor(FColor(38,35,29));
-    const FLinearColor Pen=FLinearColor::FromSRGBColor(FColor(15,41,82));
-    const FLinearColor Red=FLinearColor::FromSRGBColor(FColor(143,45,33));
-    const FLinearColor Rule(.038f,.08f,.069f,.55f);
+    auto Color=[](uint8 R,uint8 Gr,uint8 B){return FLinearColor::FromSRGBColor(FColor(R,Gr,B));};
+    const FLinearColor Ink=Color(34,38,40),Faint=Color(88,97,96),Pen=Color(20,52,120),Red=Color(158,28,22),Rule=Color(151,163,156),Paper=Color(228,229,218);
     auto Sheet=SNew(SConstraintCanvas);
     auto Place=[Sheet](float X,float Y,float Width,float Height,TSharedRef<SWidget> Widget){
         Sheet->AddSlot().Anchors(FAnchors(0,0)).Alignment(FVector2D::ZeroVector).Offset(FMargin(X,Y,Width,Height))[Widget];
     };
-    // One shared paper surface. Keep the ink and rules at Slate resolution.
-    const FString Key=TEXT("ledger_backing");
-    auto* Paper=G->StoryTextures.FindRef(Key);
-    if(!Paper && FApp::CanEverRender()){
-        Paper=UTexture2D::CreateTransient(W,H,PF_B8G8R8A8);
-        auto& Data=Paper->GetPlatformData()->Mips[0].BulkData;
-        auto* Pixels=static_cast<FColor*>(Data.Lock(LOCK_READ_WRITE));
-        FRandomStream Grain(212);
-        for(int X=0;X<W;++X){
-            float D=FMath::Abs(X-559.5f),Edge=559.5f-D;
-            float Fold=FMath::Exp(-D/18.f), Rim=FMath::Exp(-Edge/11.f);
-            float Shade=1-0.49f*Fold-0.15f*Rim+.05f*FMath::Exp(-FMath::Square((D-40)/24));
-            float Top=19+13*Fold+5*Rim+2*FMath::Sin(X*.013f);
-            for(int Y=0;Y<H;++Y){
-                float V=FMath::Min(float(Y),float(H-1-Y));
-                int N=Grain.RandRange(-6,6);
-                FColor C(40+N,52+N,45+N);
-                if(Edge<4 || V<4)C=FColor::Transparent;
-                else if(Edge>=12 && V>Top-7){
-                    float A=Shade-.14f*FMath::Exp(-(V-Top)/17.f);
-                    if(Edge<19 || V<Top)A*=((X+Y)%3==0?.55f:.81f);
-                    if(D<1)A*=.58f;
-                    C=FColor(int(245*A)+N,int(232*A)+N,int(201*A)+N);
-                }
-                Pixels[Y*W+X]=C;
-            }
-        }
-        Data.Unlock();Paper->NeverStream=true;Paper->SRGB=true;Paper->UpdateResource();
-        G->StoryTextures.Add(Key,Paper);
-    }
-    auto Back=MakeShared<FSlateBrush>();
-    Back->SetResourceObject(Paper);Back->ImageSize=FVector2D(W,H);Back->DrawAs=ESlateBrushDrawType::Image;
-    Place(0,0,W,H,SNew(SImage).Image_Lambda([Back]{return &Back.Get();}));
-    auto Line=[=](int X,int Y,int Width,int Height,FLinearColor Color){
-        Place(X,Y,Width,Height,SNew(SBorder).Padding(0).BorderImage(White).BorderBackgroundColor(Color));
+    using FShow=TFunction<bool()>;
+    auto Fill=[=](float X,float Y,float Width,float Height,FLinearColor C,FShow Show=nullptr){
+        Place(X,Y,Width,Height,SNew(SBorder).Padding(0).BorderImage(White).BorderBackgroundColor(C)
+            .Visibility_Lambda([Show]{return !Show || Show()?EVisibility::HitTestInvisible:EVisibility::Hidden;}));
     };
-    auto Write=[=](int X,int Y,int Width,int Height,int Size,FLinearColor Color,TFunction<FString()> Value,bool Hand=false,bool Center=false){
-        FSlateFontInfo Font(FPaths::ProjectContentDir()/(Hand?TEXT("Fonts/NanumBrushScript-Regular.ttf"):TEXT("Fonts/NanumMyeongjo-Bold.ttf")),Size);
-        Place(X,Y,Width,Height,SNew(SScaleBox).HAlign(Center?HAlign_Center:HAlign_Left).VAlign(VAlign_Center)
-            .Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
-            [SNew(STextBlock).Font(Font).ColorAndOpacity(Color).Text_Lambda([Value]{return FText::FromString(Value());})]);
+    auto Print=[](const TCHAR* Weight,int Size){return FCoreStyle::GetDefaultFontStyle(Weight,Size);};
+    auto Write=[=](float X,float Y,float Width,float Height,FSlateFontInfo Font,TFunction<FSlateColor()> C,TFunction<FString()> Value,EHorizontalAlignment Side=HAlign_Left,EVerticalAlignment Up=VAlign_Center){
+        Place(X,Y,Width,Height,SNew(SBox).HAlign(Side).VAlign(Up)
+            [SNew(STextBlock).Font(Font).WrapTextAt(Width).ColorAndOpacity_Lambda([C]{return C();}).Text_Lambda([Value]{return FText::FromString(Value());})]);
     };
-    Write(52,49,180,36,16,Ink,[]{return TEXT("해담고시원");});
-    Write(52,89,456,58,28,Ink,[]{return TEXT("야 간 근 무 일 지");},false,true);
-    Line(449,49,63,2,Red);Line(449,83,63,2,Red);Line(449,50,2,34,Red);Line(510,50,2,34,Red);
-    Write(450,49,61,36,16,Red,[]{return TEXT("당직");},false,true);
-    for(int X:{50,151,520})Line(X,168,1,339,Rule);
-    Line(154,168,1,339,Red);
-    Line(50,168,471,2,Rule);Line(50,210,471,1,Rule);
-    Write(51,169,99,40,16,Ink,[]{return TEXT("시 각");},false,true);
-    Write(156,169,363,40,16,Ink,[]{return TEXT("호실 및 접수 내용");},false,true);
-    for(int I=0;I<4;++I){
-        auto Index=[G,I]{
+    auto In=[](FLinearColor C){return [C]{return FSlateColor(C);};};
+    // Cover edge, two flat sheets, and one thin gutter.
+    Fill(0,0,W,H,Color(38,44,42));Fill(8,8,W-16,H-16,Paper);
+    Fill(W/2-7,8,14,H-16,Color(205,207,196));Fill(W/2,8,1,H-16,Color(120,126,118));
+
+    constexpr int L=40,LW=516,R=624,RW=516;
+    Write(L,26,340,46,Print(TEXT("Bold"),24),In(Ink),[]{return TEXT("민원 접수부");});
+    Write(L+LW-300,30,300,42,Print(TEXT("Regular"),15),In(Faint),[G]{return FString::Printf(TEXT("해담고시원  ·  %d일째 밤"),G->Shift.Day);},HAlign_Right);
+    Fill(L,76,LW,3,Ink);
+    Write(L,82,80,32,Print(TEXT("Regular"),14),In(Faint),[]{return TEXT("시각");});
+    Write(L+88,82,120,32,Print(TEXT("Regular"),14),In(Faint),[]{return TEXT("호실");});
+    Write(L+212,82,300,32,Print(TEXT("Regular"),14),In(Faint),[]{return TEXT("내용");});
+    Fill(L,116,LW,1,Ink);
+    for(int I=0;I<Rows;++I){
+        const float Y=117+66*I;
+        auto Row=[G,I]()->const FGame::FComplaintRow*{
             int Last=G->ComplaintLog.Rows.Num()-1;
             if(G->ComplaintWriting!=INDEX_NONE)Last=G->ComplaintWriting;
             else if(Editing(*G) && !Planning(*G))Last=G->ComplaintEditing;
-            return FMath::Max(0,Last-3)+I;
+            const int J=FMath::Max(0,Last-Rows+1)+I;
+            return G->ComplaintLog.Rows.IsValidIndex(J)?&G->ComplaintLog.Rows[J]:nullptr;
         };
-        int Y=211+74*I;
-        Line(50,Y+73,471,1,Rule);
-        Write(55,Y,92,70,25,Pen,[=]()->FString{
-            int J=Index();return G->ComplaintLog.Rows.IsValidIndex(J)?G->ComplaintLog.Rows[J].Time:FString();
-        },true,true);
-        Write(166,Y,343,36,21,Pen,[=]()->FString{
-            int J=Index();if(!G->ComplaintLog.Rows.IsValidIndex(J))return {};
-            const auto& R=G->ComplaintLog.Rows[J];return R.Unauthored?FString():R.Room;
-        },true);
-        Write(166,Y+32,343,40,23,Pen,[=]()->FString{
-            int J=Index();if(!G->ComplaintLog.Rows.IsValidIndex(J))return {};
-            const auto& R=G->ComplaintLog.Rows[J];
-            if(R.Unauthored)return R.Content.RightChop(R.Time.Len()+3);
-            return R.Written?R.Content:R.Content.Left(FMath::Max(0,R.InkChars-R.Time.Len()-R.Room.Len()-6));
-        },true);
+        auto Broken=[Row]{const auto* Q=Row();return Q && Q->Source.StartsWith(TEXT("broke_"));};
+        // The line being written now.
+        Fill(L,Y,LW,65,Color(214,221,226),[=]{const auto* Q=Row();return Q && !Q->Written && !Planning(*G);});
+        Fill(L,Y+65,LW,1,Rule);
+        auto Tone=[=]{return FSlateColor(Broken()?Red:Pen);};
+        Write(L+4,Y,80,65,Print(TEXT("Bold"),18),Tone,[=]()->FString{const auto* Q=Row();return Q && !Q->Unauthored?Q->Time:FString();});
+        Write(L+88,Y,118,65,Print(TEXT("Bold"),18),Tone,[=]()->FString{
+            const auto* Q=Row();if(!Q || Q->Unauthored)return {};
+            FString Room=Q->Room;int32 Cut;if(Room.FindChar(TEXT('('),Cut))Room.LeftInline(Cut);
+            return Room;
+        });
+        Write(L+212,Y,300,65,Print(TEXT("Regular"),16),Tone,[=]()->FString{
+            const auto* Q=Row();if(!Q || Q->Unauthored)return {};
+            return Q->Written?Q->Content:Q->Content.Left(FMath::Max(0,Q->InkChars-Q->Time.Len()-Q->Room.Len()-6));
+        });
+        Write(L+4,Y,LW-8,65,FSlateFontInfo(FPaths::ProjectContentDir()/TEXT("Fonts/NanumBrushScript-Regular.ttf"),27),In(Red),[=]()->FString{const auto* Q=Row();return Q && Q->Unauthored?Q->Content:FString();});
     }
-    Write(51,532,116,48,16,Ink,[]{return TEXT("조사 방침");});
-    Write(180,531,336,50,24,Pen,[G]()->FString{return G->ComplaintLog.Plan?G->InvestigationPlanName():FString();},true);
-    Line(50,582,471,1,Rule);
-    Write(603,60,460,54,25,Ink,[G]()->FString{
-        if(Planning(*G))return TEXT("후속 조사");
-        if(Review(*G))return TEXT("전화 메모");
-        if(Editing(*G))return G->ComplaintStep?TEXT("민원 내용"):TEXT("접수 호실");
-        if(!G->FirstComplaintWritten())return TEXT("당직 메모");
-        return Heading(*G);
-    });
-    Line(601,127,466,2,Rule);Line(601,132,466,1,Rule);
-    Write(603,146,462,52,23,Pen,[G]()->FString{
-        if(Review(*G)||(Editing(*G)&&!Planning(*G)&&!G->ComplaintStep&&G->ComplaintLog.Rows[G->ComplaintEditing].Source==TEXT("first_call")))
-            return TEXT("“옆방에서 계속 의자를 끌어요.”");
-        if(Planning(*G))return TEXT("보고 전, CCTV는 꼭 복구할 것.");
+    Write(L,528,110,34,Print(TEXT("Regular"),14),In(Faint),[]{return TEXT("남은 일");},HAlign_Left,VAlign_Top);
+    Write(L+88,526,LW-88,92,Print(TEXT("Regular"),16),[=]{return FSlateColor(G->OpenBreaks().IsEmpty()?Ink:Red);},[G]{return Follow(*G);},HAlign_Left,VAlign_Top);
+
+    Write(R,26,RW,46,Print(TEXT("Bold"),24),In(Ink),[G]{return Heading(*G);});
+    Fill(R,76,RW,3,Ink);
+    Write(R,84,RW,64,Print(TEXT("Regular"),17),[=]{return FSlateColor(G->Haunt.Refused && G->Confessing()?Red:Faint);},[G]()->FString{
+        if(Review(*G) || (Editing(*G) && !Planning(*G) && !G->ComplaintStep && G->ComplaintLog.Rows[G->ComplaintEditing].Source==TEXT("first_call")))return TEXT("“옆방에서 계속 의자를 끌어요.”");
         return Tip(*G);
-    },true);
+    });
     for(int I=0;I<3;++I){
-        int Y=220+117*I;
-        Line(601,Y+99,466,1,Rule);
-        Write(606,Y,456,48,20,Ink,[=]()->FString{
-            if(Review(*G))return I==0?TEXT("203호　김민서"):I==1?TEXT("202호　옆방"):TEXT("야간수칙 제1항");
-            auto S=Option(*G,I);
-            if(!S.IsEmpty()&&(Planning(*G)||Editing(*G)))S=FString::Printf(TEXT("%d.   "),I+1)+S;
-            return S;
+        const float Y=156+126*I;
+        auto Show=[G,I]{return Asking(*G) && !Option(*G,I).IsEmpty();};
+        auto Key=[=]{return Show() && !Review(*G);};
+        Fill(R,Y,RW,114,Color(240,241,233),Show);Fill(R,Y+113,RW,1,Rule,Show);
+        Fill(R+16,Y+18,40,40,Ink,Key);
+        Write(R+16,Y+18,40,40,Print(TEXT("Bold"),19),In(Paper),[=]{return Key()?FString::FromInt(I+1):FString();},HAlign_Center);
+        Write(R+74,Y+12,RW-88,52,Print(TEXT("Bold"),20),In(Ink),[=]()->FString{
+            if(Review(*G))return I==0?TEXT("203호  김민서"):I==1?TEXT("202호  옆방"):TEXT("야간수칙 1번");
+            return Asking(*G)?Option(*G,I):FString();
         });
-        Write(609,Y+45,453,45,17,Pen,[=]()->FString{
-            if(Review(*G))return I==0?TEXT("전화가 걸려 온 방"):I==1?TEXT("소리가 났다는 방"):TEXT("어느 쪽을 적을지 수칙부터 확인하자.");
-            return Detail(*G,I);
+        Write(R+74,Y+62,RW-88,46,Print(TEXT("Regular"),15),In(Faint),[=]()->FString{
+            if(Review(*G))return I==0?TEXT("전화를 건 방"):I==1?TEXT("소리가 났다는 방"):TEXT("어느 쪽을 적을지 5번 키로 확인하자.");
+            return Asking(*G)?Detail(*G,I):FString();
         });
     }
-    return SNew(SBorder).BorderImage(White).BorderBackgroundColor(FLinearColor(0,0,0,.41f)).Padding(6)
+    for(int I=1;I<=7;++I){
+        const float Y=156+66*(I-1);
+        auto Show=[G]{return !Asking(*G) && G->ComplaintWriting==INDEX_NONE;};
+        auto Marked=[G,I]{return G->Shift.Clues.Contains(FString::Printf(TEXT("owned_%d_%d"),G->Shift.Day,I));};
+        Fill(R,Y+65,RW,1,Rule,Show);
+        Write(R+4,Y,40,65,Print(TEXT("Bold"),19),In(Faint),[=]{return Show()?FString::FromInt(I):FString();});
+        Write(R+48,Y,330,65,Print(TEXT("Regular"),18),In(Ink),[=]{return Show()?FString(G->RuleName(I)):FString();});
+        Write(R+RW-130,Y,126,65,Print(TEXT("Bold"),16),In(Red),[=]{return Show() && Marked()?TEXT("어김"):TEXT("");},HAlign_Right);
+    }
+    return SNew(SBorder).BorderImage(White).BorderBackgroundColor(FLinearColor(0,0,0,.55f)).Padding(6)
         .Visibility_Lambda([G]{return G->ComplaintView && !G->RulesView && !G->Page.IsEmpty() && !G->Paused?EVisibility::HitTestInvisible:EVisibility::Collapsed;})
         [SNew(SScaleBox).Stretch(EStretch::ScaleToFit)
          [SNew(SVerticalBox)
@@ -232,8 +206,8 @@ inline TSharedRef<SWidget> Build(FGame* G)
             .ShadowOffset(FVector2D(1,2)).ShadowColorAndOpacity(FLinearColor::Black).Text_Lambda([G]{
                 FString Keys;
                 if(G->ComplaintWriting!=INDEX_NONE)return FText::FromString(TEXT("Esc   기입 취소"));
-                if(!Review(*G)&&(Planning(*G)||Editing(*G)))Keys=TEXT("1 ~ 3   선택        ");
-                if(G->FirstComplaintWritten() && G->Evidence.Contains(TEXT("manager_call")) && !Planning(*G) && !G->RoundFiled)Keys+=TEXT("4   방침 변경        ");
+                if(!Review(*G) && Asking(*G))Keys=TEXT("1 ~ 3   선택        ");
+                if(G->FirstComplaintWritten() && G->Shift.Day==1 && G->Evidence.Contains(TEXT("manager_call")) && !Planning(*G) && !G->RoundFiled)Keys+=TEXT("4   방침 변경        ");
                 return FText::FromString(Keys+TEXT("5   야간수칙        Esc   닫기"));
             })]]];
 }

@@ -115,7 +115,8 @@ void ANRGameMode::OpenComplaintLog()
         }
     }
     ComplaintEditing=INDEX_NONE; ComplaintStep=0;
-    ComplaintPlanning=FirstComplaintWritten() && Evidence.Contains(TEXT("manager_call")) && ComplaintLog.Plan==0;
+    Haunt.Refused=false;
+    ComplaintPlanning=Shift.Day==1 && !RoundFiled && FirstComplaintWritten() && Evidence.Contains(TEXT("manager_call")) && ComplaintLog.Plan==0;
     // The opening call remains the required line even if another optional complaint arrived first.
     for(int32 I=0;I<ComplaintLog.Rows.Num();++I) if(!ComplaintLog.Rows[I].Written && ComplaintLog.Rows[I].Source==TEXT("first_call")) { ComplaintEditing=I; break; }
     if(ComplaintEditing==INDEX_NONE) for(int32 I=0;I<ComplaintLog.Rows.Num();++I) if(!ComplaintLog.Rows[I].Written) { ComplaintEditing=I; break; }
@@ -157,6 +158,7 @@ void ANRGameMode::SelectComplaint(int32 Choice)
     if(RulesView)return;
     if(ComplaintView && !ReadRules && !ComplaintPlanning && ComplaintLog.Rows.IsValidIndex(ComplaintEditing)
         && ComplaintLog.Rows[ComplaintEditing].Source==TEXT("first_call")){SelectComplaintKey(EKeys::Five);return;}
+    if(Confessing() && !Paused && !Dead && !Finished){Confess(Choice);return;}
     if(ComplaintView && ComplaintPlanning && !Paused && !Dead && !Finished) { SelectInvestigationPlan(Choice+1); return; }
     if(!ComplaintView || Page.IsEmpty() || Paused || Dead || Finished || ComplaintWriting!=INDEX_NONE || !ComplaintLog.Rows.IsValidIndex(ComplaintEditing)) return;
     auto& Row=ComplaintLog.Rows[ComplaintEditing];
@@ -184,7 +186,7 @@ void ANRGameMode::SelectComplaintKey(FKey Key)
         return;
     }
     if(Key==EKeys::Four) {
-        if(ComplaintView && !Paused && !Dead && !Finished && !RoundFiled && FirstComplaintWritten() && Evidence.Contains(TEXT("manager_call")) && ComplaintWriting==INDEX_NONE) {ComplaintPlanning=true;Page=ComplaintLogText(true);if(DocumentScroll)DocumentScroll->ScrollToEnd();}
+        if(ComplaintView && Shift.Day==1 && !Paused && !Dead && !Finished && !RoundFiled && FirstComplaintWritten() && Evidence.Contains(TEXT("manager_call")) && ComplaintWriting==INDEX_NONE) {ComplaintPlanning=true;Page=ComplaintLogText(true);if(DocumentScroll)DocumentScroll->ScrollToEnd();}
         return;
     }
     SelectComplaint(Key==EKeys::One?0:Key==EKeys::Two?1:2);
@@ -216,6 +218,8 @@ void ANRGameMode::TickComplaintLog(float Delta)
             for(auto* P:Props) if(P->Id==TEXT("door_office")) P->SetDoor(true);
             ComplaintPlanning=Evidence.Contains(TEXT("manager_call")) && ComplaintLog.Plan==0;
         }
+        // Rule 1 asks for the room the call came from.
+        if((Row.Source==TEXT("first_call") || Row.Source.StartsWith(TEXT("shift_"))) && !Row.Room.StartsWith(Row.Source==TEXT("shift_3")?TEXT("307"):TEXT("203")))BreakRule(1);
         ComplaintEditing=INDEX_NONE; ComplaintStep=0;
         for(int32 I=0;I<ComplaintLog.Rows.Num();++I) if(!ComplaintLog.Rows[I].Written) { ComplaintEditing=I; break; }
         // Save after the full physical act, before leaving the office.
@@ -243,7 +247,7 @@ bool ANRGameMode::IsComplaintReport(const FString& Key) const
 FString ANRGameMode::ComplaintReportText(const FString& Template) const
 {
     FString Rows;
-    for(const auto& Row:ComplaintLog.Rows) if(Row.Written && !Row.Unauthored)
+    for(const auto& Row:ComplaintLog.Rows) if(Row.Written && !Row.Unauthored && !Row.Source.StartsWith(TEXT("broke_")))
         Rows+=Row.Time+TEXT(" 접수. ")+Row.Room+TEXT(" — ")+Row.Content+(NRMechanics::NeedsEuro(Row.Content.IsEmpty()?0:Row.Content[Row.Content.Len()-1])?TEXT("으로"):TEXT("로"))+TEXT(" 장부에 기록했다.\n");
     if(Rows.IsEmpty()) Rows=TEXT("기입한 민원 없음.\n");
     FString Findings=TEXT("조사 방침: ")+InvestigationPlanName()+TEXT("\n");

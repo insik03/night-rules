@@ -121,6 +121,7 @@ void ANRGameMode::TickExecution(float D)
     }
     if(ExecutionTime>=2.8f) {
         ExecutionActive=false;Page=TEXT("붙잡혔다.\n\n의자 끄는 소리가 멎었다.");
+        if(Haunt.Chase)Page+=TEXT("\n\n어긴 수칙이 장부에 적혀 있지 않았다.");
         if(PursuitChair)PursuitChair->SetVisibility(false);
         UpdatePointerInput(true);
     }
