@@ -22,12 +22,14 @@ void ANRGameMode::LoadPreferences()
 {
     GConfig->GetFloat(TEXT("NightRules.Preferences"),TEXT("MouseSensitivity"),MouseSensitivity,GGameUserSettingsIni);
     GConfig->GetFloat(TEXT("NightRules.Preferences"),TEXT("MasterVolume"),MasterVolume,GGameUserSettingsIni);
+    GConfig->GetBool(TEXT("NightRules.Preferences"),TEXT("ReduceFlicker"),ReduceFlicker,GGameUserSettingsIni);
     MouseSensitivity=FMath::Clamp(MouseSensitivity,.2f,3.f); ApplyVolume(MasterVolume);
 }
 void ANRGameMode::SavePreferences()
 {
     GConfig->SetFloat(TEXT("NightRules.Preferences"),TEXT("MouseSensitivity"),MouseSensitivity,GGameUserSettingsIni);
     GConfig->SetFloat(TEXT("NightRules.Preferences"),TEXT("MasterVolume"),MasterVolume,GGameUserSettingsIni);
+    GConfig->SetBool(TEXT("NightRules.Preferences"),TEXT("ReduceFlicker"),ReduceFlicker,GGameUserSettingsIni);
     GConfig->Flush(false,GGameUserSettingsIni);
 }
 void ANRGameMode::ApplyVolume(float V)
@@ -106,12 +108,12 @@ void ANRGameMode::ExperienceTest()
     auto Check=[&](bool OK,const TCHAR* Name){UE_LOG(LogTemp,Display,TEXT("NR_EXPERIENCE %s %s"),OK?TEXT("PASS"):TEXT("FAIL"),Name); if(!OK) ++Failures;};
     Check(RulesMaterial && RulesMaterial->K2_GetTextureParameterValue(TEXT("Feed")),TEXT("world rules display has a readable texture before interaction"));
     const float OriginalSensitivity=MouseSensitivity,OriginalVolume=MasterVolume;
-    MouseSensitivity=1.75f; ApplyVolume(.37f); SavePreferences(); MouseSensitivity=1; MasterVolume=1; LoadPreferences();
-    Check(FMath::IsNearlyEqual(MouseSensitivity,1.75f) && FMath::IsNearlyEqual(MasterVolume,.37f),TEXT("settings survive save and reload"));
+    const bool OriginalFlicker=ReduceFlicker; MouseSensitivity=1.75f; ApplyVolume(.37f); ReduceFlicker=true; SavePreferences(); MouseSensitivity=1; MasterVolume=1; ReduceFlicker=false; LoadPreferences();
+    Check(FMath::IsNearlyEqual(MouseSensitivity,1.75f) && FMath::IsNearlyEqual(MasterVolume,.37f) && ReduceFlicker,TEXT("settings survive save and reload"));
     Page.Empty(); Paused=false; auto* PC=Player->GetController<APlayerController>(); PC->RotationInput=FRotator::ZeroRotator;
     MouseSensitivity=1; Player->Turn(1); const float Baseline=PC->RotationInput.Yaw; PC->RotationInput=FRotator::ZeroRotator;
     MouseSensitivity=2; Player->Turn(1); Check(Baseline!=0 && FMath::IsNearlyEqual(PC->RotationInput.Yaw,Baseline*2),TEXT("sensitivity scales actual mouse rotation input")); PC->RotationInput=FRotator::ZeroRotator;
-    MouseSensitivity=OriginalSensitivity; ApplyVolume(OriginalVolume); SavePreferences();
+    MouseSensitivity=OriginalSensitivity; ApplyVolume(OriginalVolume); ReduceFlicker=OriginalFlicker; SavePreferences();
     // Exercise a short recording, replay, and return to live. Ring bounds are checked without a long wait.
     for(int32 I=0;I<3;++I) TickDisplays(.51f);
     Check(HistoryCount>=3 && CCTVHistory.Num()==120*CCTVChannelCount,TEXT("eight camera history uses a bounded 120-frame ring"));

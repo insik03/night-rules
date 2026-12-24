@@ -114,12 +114,10 @@ void ANRGameMode::TickScore(float D)
     if(FearShake) { FearShake->ShakeScale=Fear; if(Fear<=.02f && Camera) { Camera->StopCameraShake(FearShake,false); FearShake=nullptr; } }
     if(Any || FearLook) { Player->Camera->SetFieldOfView(Any?85.f-3.f*Kick:85.f); FearLook=Any; }
 
-    // Lights stutter around the pursuer. Blackouts and the chase strobe keep ownership otherwise.
+    // Lights stay dim around the pursuer. A second stutter here would add to the chase cuts.
     if(!PowerOut && !LastChaseDark) {
-        const float T=GetWorld()->GetTimeSeconds();
         for(int32 I=0;I<InteriorLights.Num();++I) if(auto* L=InteriorLights[I]) {
-            const bool Near=Chasing && FVector::DistSquared(L->GetComponentLocation(),Ghost->GetActorLocation())<FMath::Square(420.f);
-            const bool Dim=Near && FMath::PerlinNoise1D(T*11.f+I*3.7f)<-.1f;
+            const bool Dim=Chasing && FVector::DistSquared(L->GetComponentLocation(),Ghost->GetActorLocation())<FMath::Square(420.f);
             // Only restore what this pass dimmed; other systems may own a light's level.
             if(Dim) { L->SetIntensity(LightIntensities[I]*.12f); DimmedLights.Add(I); }
             else if(DimmedLights.Remove(I)) L->SetIntensity(LightIntensities[I]);
@@ -161,8 +159,9 @@ void ANRGameMode::TickCrawlScare(float D)
     if(Paused || (!Page.IsEmpty() && !CCTVView)) return;
     CrawlTime+=D;
     if(InteriorLights.IsValidIndex(CrawlLight) && InteriorLights[CrawlLight]) {
-        const bool On=FMath::PerlinNoise1D(CrawlTime*7.f)>-.05f || FMath::Fmod(CrawlTime,1.3f)<.08f;
-        InteriorLights[CrawlLight]->SetIntensity(LightIntensities[CrawlLight]*(On?1.f:.12f));
+        // Two uneven pulses every 1.3 seconds.
+        const float Beat=FMath::Fmod(CrawlTime,1.3f); const bool On=Beat<.38f || (Beat>.62f && Beat<1.05f);
+        InteriorLights[CrawlLight]->SetIntensity(LightIntensities[CrawlLight]*(ReduceFlicker?.5f:On?1.f:.12f));
     }    // Around frame 55 of 166 its head turns back over the shoulder.
     if(!CrawlChuckled && CrawlTime>=2.3f) {
         CrawlChuckled=true;

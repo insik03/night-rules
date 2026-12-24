@@ -100,10 +100,8 @@ void ANRGameMode::SetPower(bool Out)
 }
 void ANRGameMode::ApplyLightState(bool Out)
 {
-    // Eight rapid cuts (70ms dark / 50ms lit), then a 240ms lit interval.
     // Time-based so the cadence is identical at different frame rates.
-    const float Burst=FMath::Fmod(ThreatTime,1.2f);
-    const bool ChaseDark=Threat && Burst<.96f && FMath::Fmod(Burst,.12f)<.07f;
+    const bool ChaseDark=Threat && !ReduceFlicker && LightCut(ThreatTime);
     if(LastAppliedOut==Out && LastChaseDark==ChaseDark) return;
     LastAppliedOut=Out; LastChaseDark=ChaseDark;
     auto Corridor=[](const FVector& At){return FMath::Abs(At.Y-NRLayout::CorridorY)<100;};
@@ -226,7 +224,7 @@ void ANRGameMode::TickDemo(float D)
         SetPower(true); ShowDocument(TEXT("blackout")); SaveCheckpoint();
     }
     FlickerTime=FMath::Max(0.f,FlickerTime-D);
-    const bool Off=FlickerTime>0 && FMath::Sin(FlickerTime*31)>.05f;
+    const bool Off=FlickerTime>0 && !Threat && !ReduceFlicker && LightCut(FlickerTime); // Never stacked on the chase cuts.
     ApplyLightState(PowerOut || Off);
     Once(TEXT("behind_breath"),PowerOut && At.X>2100 && At.Y<-950,TEXT("breath_near"),At-Player->GetActorForwardVector()*100);
     Once(TEXT("return_rattle"),PowerRepaired && NRLayout::InStore(At) && At.Y<-800,TEXT("metal_rattle"),FVector(NRLayout::StoreX(95),-790,160));

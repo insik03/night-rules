@@ -200,7 +200,9 @@ public:
     TSharedRef<SWidget> BuildCCTVPanel();
     void CCTVStackTest();
     float CaptureTime=0;
-    float MouseSensitivity=1, MasterVolume=1; bool SettingsOpen=false;
+    float MouseSensitivity=1, MasterVolume=1; bool SettingsOpen=false, ReduceFlicker=false;
+    // Shared light cut: 2.5 per second, under the three-flash-per-second photosensitivity limit.
+    static bool LightCut(float T) {return FMath::Fmod(T,.4f)<.12f;}
     void LoadPreferences(); void SavePreferences(); void ApplyVolume(float Value);
     UPROPERTY() UMaterialInstanceDynamic* RulesMaterial;
     UPROPERTY() UMaterialInstanceDynamic* RulesUIMaterial;

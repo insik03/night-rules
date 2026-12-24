@@ -960,6 +960,7 @@ void ANRGameMode::BuildScreen()
     // Keep the live objective readable over both lit wallpaper and dark corridors.
     const FLinearColor Brass(.93f,.68f,.35f);
     const FLinearColor Ink(.006f,.005f,.003f,.84f);
+    const FLinearColor CaptionBack(0,0,0,.62f); // Prompts and subtitles over light clothes, walls, and the flashlight.
     const auto DutyFont=[Ink](FSlateFontInfo Font){
         Font.OutlineSettings.OutlineSize=1;
         Font.OutlineSettings.OutlineColor=Ink;
@@ -1008,7 +1009,7 @@ void ANRGameMode::BuildScreen()
     Screen=SNew(SOverlay).Visibility(EVisibility::SelfHitTestInvisible)
     +SOverlay::Slot()[SNew(SOverlay).Visibility_Lambda([this]{if(bTitleActive)return EVisibility::Collapsed;return Page.IsEmpty()?EVisibility::HitTestInvisible:EVisibility::SelfHitTestInvisible;})
     +SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(24)
-    [SNew(STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Regular",16)).Text_Lambda([this]{return FText::FromString(Page.IsEmpty()?StatusText():FString());}).ColorAndOpacity(FLinearColor(.8f,.85f,.8f))]
+    [SNew(STextBlock).Font(OutlineFont(16)).Text_Lambda([this]{return FText::FromString(Page.IsEmpty()?StatusText():FString());}).ColorAndOpacity(FLinearColor(.8f,.85f,.8f))]
     +SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
     [SNew(STextBlock).Text(FText::FromString(TEXT("·"))).Font(OutlineFont(28)).ColorAndOpacity(FLinearColor(.9f,.92f,.84f))
      .Visibility_Lambda([this]{return Page.IsEmpty() && !Paused && !Dead && !Finished && !(DreamActive && DreamTime>=18)?EVisibility::HitTestInvisible:EVisibility::Collapsed;})]
@@ -1033,7 +1034,7 @@ void ANRGameMode::BuildScreen()
         [SNew(SButton).ContentPadding(16).Visibility_Lambda([this]{return !Finale.Active && FParse::Param(FCommandLine::Get(),TEXT("NRDebug"))?EVisibility::Visible:EVisibility::Collapsed;}).OnClicked_Lambda([this]{StartFinale();return FReply::Handled();})[SNew(STextBlock).Text(FText::FromString(TEXT("최종밤 엔딩 테스트 · 중간 날짜 생략"))).Font(FCoreStyle::GetDefaultFontStyle("Regular",18))]]
         +SVerticalBox::Slot().AutoHeight().Padding(0,0,0,10)
         [SNew(SButton).ContentPadding(14).OnClicked_Lambda([this]{SettingsOpen=!SettingsOpen; SavePreferences(); return FReply::Handled();})
-         [SNew(STextBlock).Text(FText::FromString(TEXT("설정 · 마우스 / 사운드"))).Font(FCoreStyle::GetDefaultFontStyle("Regular",20))]]
+         [SNew(STextBlock).Text(FText::FromString(TEXT("설정 · 마우스 / 사운드 / 화면"))).Font(FCoreStyle::GetDefaultFontStyle("Regular",20))]]
         +SVerticalBox::Slot().AutoHeight().Padding(0,8,0,20)
         [SNew(SVerticalBox).Visibility_Lambda([this]{return SettingsOpen?EVisibility::Visible:EVisibility::Collapsed;})
          +SVerticalBox::Slot().AutoHeight().Padding(0,0,0,8)
@@ -1043,7 +1044,10 @@ void ANRGameMode::BuildScreen()
          +SVerticalBox::Slot().AutoHeight().Padding(0,0,0,8)
          [SNew(STextBlock).Text_Lambda([this]{return FText::FromString(FString::Printf(TEXT("전체 음량  %.0f%%"),MasterVolume*100));}).Font(FCoreStyle::GetDefaultFontStyle("Regular",18))]
          +SVerticalBox::Slot().AutoHeight()
-         [SNew(SSlider).Value_Lambda([this]{return MasterVolume;}).OnValueChanged_Lambda([this](float V){ApplyVolume(V);}).OnMouseCaptureEnd_Lambda([this]{SavePreferences();})]]
+         [SNew(SSlider).Value_Lambda([this]{return MasterVolume;}).OnValueChanged_Lambda([this](float V){ApplyVolume(V);}).OnMouseCaptureEnd_Lambda([this]{SavePreferences();})]
+         +SVerticalBox::Slot().AutoHeight().Padding(0,18,0,0)
+         [SNew(SButton).ContentPadding(10).OnClicked_Lambda([this]{ReduceFlicker=!ReduceFlicker; SavePreferences(); return FReply::Handled();})
+          [SNew(STextBlock).Text_Lambda([this]{return FText::FromString(ReduceFlicker?TEXT("조명 깜빡임 줄이기  ·  켜짐"):TEXT("조명 깜빡임 줄이기  ·  꺼짐"));}).Font(FCoreStyle::GetDefaultFontStyle("Regular",18))]]]
         +SVerticalBox::Slot().AutoHeight().Padding(0,0,0,10)
         [SNew(SButton).ContentPadding(10).Visibility_Lambda([this]{return SettingsOpen?EVisibility::Visible:EVisibility::Collapsed;})
          .OnClicked_Lambda([this]{Sound(TEXT("phone_ring"),Player->GetActorLocation());return FReply::Handled();})
@@ -1058,13 +1062,14 @@ void ANRGameMode::BuildScreen()
      .Visibility_Lambda([this]{return !Page.IsEmpty() || Paused || Dead || Finished || (Notice.IsEmpty() && PromptText().IsEmpty())?EVisibility::Collapsed:EVisibility::HitTestInvisible;})
      [SNew(SBox).WidthOverride(960)
       [SNew(SVerticalBox)
-       +SVerticalBox::Slot().AutoHeight().Padding(0,0,0,12)
-       [SNew(STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Bold",20)).Justification(ETextJustify::Center).WrapTextAt(900)
-        .ShadowOffset(FVector2D(1,2)).ShadowColorAndOpacity(FLinearColor::Black)
-        .Text_Lambda([this]{return FText::FromString(PromptText());})
-        .Visibility_Lambda([this]{return PromptText().IsEmpty()?EVisibility::Collapsed:EVisibility::HitTestInvisible;})]
-       +SVerticalBox::Slot().AutoHeight()
-       [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor::Transparent).Padding(22,14)
+       +SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0,0,0,12)
+       [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(CaptionBack).Padding(14,6)
+        .Visibility_Lambda([this]{return PromptText().IsEmpty()?EVisibility::Collapsed:EVisibility::HitTestInvisible;})
+        [SNew(STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Bold",20)).Justification(ETextJustify::Center).WrapTextAt(900)
+         .ShadowOffset(FVector2D(1,2)).ShadowColorAndOpacity(FLinearColor::Black)
+         .Text_Lambda([this]{return FText::FromString(PromptText());})]]
+       +SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+       [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(CaptionBack).Padding(22,14)
         .Visibility_Lambda([this]{return Notice.IsEmpty()?EVisibility::Collapsed:EVisibility::HitTestInvisible;})
         [SNew(SVerticalBox)
          +SVerticalBox::Slot().AutoHeight().Padding(0,0,0,8)

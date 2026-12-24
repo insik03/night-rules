@@ -194,19 +194,25 @@ void ANRGameMode::FeedbackTest()
         if(FMath::Abs(At.Y-NRLayout::CorridorY)<5) Corridor=L;
         if(FMath::Abs(At.Y-(-340+NRLayout::OfficeShiftY))<5 && FMath::Abs(At.X-NRLayout::OfficeShift)<5) Office=L;
     }
-    ThreatTime=.05f; ApplyLightState(false);
+    ReduceFlicker=false; ThreatTime=.05f; ApplyLightState(false);
     Check(Corridor && Office && Corridor->Intensity==0 && Office->Intensity>0,TEXT("chase flicker affects corridor, not office"));
     ThreatTime=.57f; ApplyLightState(false);
     Check(Corridor && Corridor->Intensity>0,TEXT("corridor lights return between chase flashes"));
-    int32 Transitions=0; bool WasDark=false;
-    for(int32 I=0;I<120;++I) {
-        ThreatTime=I*.01f; ApplyLightState(false);
-        const bool IsDark=Corridor && Corridor->Intensity==0;
-        Transitions+=IsDark!=WasDark; WasDark=IsDark;
-    }
-    Check(Transitions>=16,TEXT("chase lights produce eight rapid flashes per burst"));
+    auto Cuts=[&]{
+        int32 Count=0; bool WasDark=false;
+        for(int32 I=0;I<1000;++I) {
+            ThreatTime=I*.01f+.005f; ApplyLightState(false);
+            const bool IsDark=Corridor && Corridor->Intensity==0;
+            Count+=IsDark && !WasDark; WasDark=IsDark;
+        }
+        return Count;
+    };
+    const int32 Flashes=Cuts();
+    Check(Flashes>=20 && Flashes<=30,TEXT("chase lights flicker at no more than three flashes per second"));
+    ReduceFlicker=true; Check(Cuts()==0,TEXT("reduced flicker keeps chase lights steady"));
+    ReduceFlicker=false;
     ThreatTime=3.65f; ApplyLightState(false);
-    Check(Corridor && Corridor->Intensity==0,TEXT("rapid flicker continues during pursuit"));
+    Check(Corridor && Corridor->Intensity==0,TEXT("flicker continues during pursuit"));
     auto* DarkTube=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/PrototypeAssets/M_Ceiling.M_Ceiling"));
     bool HasTube=false, TubesDark=true;
     for(const auto& Entry:FixtureMaterials) if(FMath::Abs(Entry.Key->GetComponentLocation().Y-NRLayout::CorridorY)<100)
