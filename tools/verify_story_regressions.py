@@ -117,6 +117,9 @@ assert 'checkpoint-preserved second-call hearing adds Minseo denial' in choice_t
 
 # B2: authored clues and actual prop placement agree, without changing RED triggers.
 assert '307호 문 앞' in end['final_manager']
+assert end['final_manager_key']==end['final_manager'].replace('열쇠는 307호 문 앞에 있어요.', '열쇠, 아직 가지고 계시죠?')
+assert '307호 문 앞' not in end['final_manager_key'] and '아직 가지고 계시죠?' in end['final_manager_key']
+assert 'ComplaintLog.Reports.Add(Key,Text)' in game and 'FString Entry=Report?*Report:*Text' in game
 assert '문 앞 열쇠와 방 안의 회선함' in end['final_plan']
 assert '문 앞에 떨어진 열쇠표' in end['final_box_locked']
 assert 'NRLayout::DoorAnchor(2,6)+FVector(0,-25,2)' in final
@@ -134,4 +137,29 @@ verification = (ROOT / 'docs/story-verification-2026-10-13.md').read_text(encodi
 assert verification.count('결정됨(2026-10-14)') == 3
 # No UHT-incompatible multi-declarator struct definitions.
 assert not re.search(r'}\s*\w+\s*,\s*\w+\s*;', (SRC / 'NRGame.h').read_text(encoding='utf-8'))
+# The patch cable can be seated even when the office supply is off.
+# Document selection is checked in FinaleTest. Check the actual written copy here.
+for state in ('connected','disconnected'):
+    cold = 'final_' + state + '_cold'
+    assert cold in final and end[cold].startswith('307호 회선함'), cold
+    assert '수화기에서 숨소리' not in end[cold] and '연결됐다' not in end[cold], cold
+assert '수화기에서 숨소리' in end['final_connected']
+assert '공구 자국' in end['final_tools_empty'] and '챙겼다' not in end['final_tools_empty']
+assert '챙겼다' in end['final_tools_taken']
+assert 'both leaves open on approval' in ending_tests
+assert 'revocation relocks both leaves' in ending_tests
+# The second-night signal is echoed from opposite sides of the exit.
+for key, count, paid in [('BLACK',3,True), ('BLACK_stairs',4,False),
+                         ('BLACK_pact',4,False), ('BLACK_report_pact',4,True),
+                         ('TRUE',4,False), ('TRUE_pact',5,False)]:
+    scene = end['final_scene_' + key]
+    assert len(scene.splitlines()) == count, key
+    assert ('급여' in scene) == paid, key
+    if key.startswith('BLACK') and key.endswith('_pact'):
+        assert '두 번' in scene and '열쇠 소리' in scene
+    if key.startswith('TRUE'):
+        assert '서윤아' in scene and '전화벨이 멎는다' in scene
+assert '밖에서 칠게요' in end['final_scene_TRUE_pact']
+assert '계단 아래 · 정숙' in final and '문자 · 민서' in final
+assert 'only unresolved pact gets a message from inside' in ending_tests
 print('STORY_REGRESSIONS_OK: A1-A16, RED hearing branches, conditional Minseo denial and key location; engine tests require a rebuilt package')

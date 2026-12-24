@@ -14,7 +14,7 @@ FString ANRGameMode::ObjectiveText() const
 {
     if(Shift.Mid())return ShiftObjective();
     if(Finale.Active)return FinaleObjective();
-    if(IntroComplete && FirstComplaintRequired()) return TEXT("민원 장부에 호수와 시간을 적자");
+    if(IntroComplete && FirstComplaintRequired()) return TEXT("민원 장부에 호수와 시간을 적자.");
     if(!IntroComplete) return IntroCallPending?TEXT("첫 통화를 끝까지 듣자."):TEXT("관리실 전화를 받자.");
     if(DreamActive) return TEXT("문밖의 소리를 듣자.");
     if(Evidence.Contains(TEXT("dream_wake")) && !Evidence.Contains(TEXT("wake_trace"))) return TEXT("관리실 책상에 없던 물건이 놓여 있다.");
@@ -36,11 +36,11 @@ FString ANRGameMode::ObjectiveText() const
     const bool CheckWitness=ComplaintLog.Plan!=2,CheckTechnical=ComplaintLog.Plan!=1;
     if(CheckTechnical && !Evidence.Contains(TEXT("log_recording_reviewed")) && !MonitorOff) return TEXT("3번 모니터의 2층 녹화를 되감아 확인하자.");
     if(!MonitorOff && !CCTVReset) return TEXT("모니터 옆 스위치로 CCTV 전원을 끄자.");
-    if(CheckWitness && !Evidence.Contains(TEXT("resident_105"))) return TEXT("민원 장부의 방침대로 105호 증언을 확인하자.");
-    if(CheckWitness && !Evidence.Contains(TEXT("resident_203")) && !Evidence.Contains(TEXT("resident_203_safe"))) return TEXT("민원 장부의 방침대로 203호 증언을 대조하자.");
-    if(CheckTechnical && !Evidence.Contains(TEXT("sealed_panel"))) return TEXT("민원 장부의 방침대로 2층 서쪽(왼쪽) 비상문 옆 점검구를 조사하자.");
-    if(!CCTVReset) return DemoSeconds-MonitorOffAt<60?TEXT("CCTV 전원이 꺼진 채로 1분이 지나기를 기다리자. 기록을 다시 볼 수 있다."):TEXT("관리실 CCTV 전원을 다시 켜자.");
-    if(!RoundFiled) return TEXT("관리실 PC에 민원 장부의 방침에 따른 조사 결과를 보고하자.");
+    if(CheckWitness && !Evidence.Contains(TEXT("resident_105"))) return TEXT("105호의 증언을 확인하자.");
+    if((CheckWitness || Evidence.Contains(TEXT("receipt_recheck"))) && !Evidence.Contains(TEXT("resident_203")) && !Evidence.Contains(TEXT("resident_203_safe"))) return TEXT("203호의 증언과 대조하자.");
+    if(CheckTechnical && !Evidence.Contains(TEXT("sealed_panel"))) return TEXT("2층 서쪽 비상문 옆 점검구를 살피자.");
+    if(!CCTVReset) return DemoSeconds-MonitorOffAt<60?TEXT("CCTV를 끈 채 1분간 기다리자.\n그동안 기록을 다시 볼 수 있다."):TEXT("관리실 CCTV 전원을 다시 켜자.");
+    if(!RoundFiled) return TEXT("관리실 PC에 조사 결과를 보고하자.");
     return EndingPending?TEXT("수화기 너머의 소리를 듣자."):TEXT("관리실 전화가 울린다.");
 }
 

@@ -35,7 +35,7 @@ void ANRGameMode::Choice202Test()
     auto* Door=Find(TEXT("door_202"));auto* Resident=Find(TEXT("door_203"));auto* PC=Find(TEXT("roster"));
     FirstCall=99999;IntroComplete=true;IntroCallPending=false;Clear();
     ShowDocument(TEXT("first_call"));FinishComplaintDialogue();Clear();OpenComplaintLog();
-    SelectComplaintKey(EKeys::One);SelectComplaintKey(EKeys::One);TickComplaintLog(10);Escape();
+    if(!ReadRules){SelectComplaintKey(EKeys::Five);Escape();}SelectComplaintKey(EKeys::One);SelectComplaintKey(EKeys::One);TickComplaintLog(10);Escape();
     Evidence.Add(TEXT("minseo"));Player->SetActorLocation(FVector(725,-153,410));Player->GetController()->SetControlRotation(FRotator(-18,90,0));Player->Camera->SetWorldRotation(FRotator(-18,90,0));
     Player->UVRemaining=45;Player->UV=true;Player->LightOn=true;
     Check(ReadUVClue() && Evidence.Contains(TEXT("uv")),TEXT("real UV aiming supplies the risk evidence"));Clear();Player->UV=false;
@@ -82,10 +82,20 @@ void ANRGameMode::Choice202Test()
         Evidence.Remove(TEXT("second_call"));Clear();ShowDocument(Key);
         Check(!Transcript().Contains(TEXT("전화요?")),TEXT("unheard second call never adds Minseo denial"));
         Evidence.Add(TEXT("second_call"));SaveCheckpoint();Evidence.Remove(TEXT("second_call"));RestoreCheckpoint();
+        Check(ComplaintLog.Reports.FindRef(Key)==Documents.FindRef(Key),TEXT("hearing later never rewrites a previous conversation"));
         Clear();ShowDocument(Key);
         Check(Transcript().Contains(TEXT("전화요?저관리실에전화한적없는데요.202호문도안열었어요.")),TEXT("checkpoint-preserved second-call hearing adds Minseo denial"));
+        Check(ComplaintLog.Reports.FindRef(Key)==Documents.FindRef(FString(Key)+TEXT("_second_call")),TEXT("journal remembers the actual denial"));
         Check(Evidence.Contains(Key) && !Evidence.Contains(FString(Key)+TEXT("_second_call")),TEXT("dialogue variants preserve canonical evidence and complaint keys"));
         Check(SubtitleLines.ContainsByPredicate([](const FSubtitleLine& Line){return Line.Text.StartsWith(TEXT("“전화요?")) && Line.Speaker!=TEXT("나 · 독백");}),TEXT("denial remains Minseo's spoken line"));
+    }
+    Clear();
+    auto* Wall=Find(TEXT("architecture_collision"));
+    Check(Wall!=nullptr,TEXT("invisible wall fixture exists"));
+    if(Wall){
+        Player->UV=false;
+        Use(Wall);
+        Check(!Evidence.Contains(Wall->Id) && Page.IsEmpty(),TEXT("wall is not recorded as a readable document"));
     }
     UE_LOG(LogTemp,Display,TEXT("NR_CHOICE202_COMPLETE failures=%d"),Failures);FPlatformMisc::RequestExitWithStatus(false,Failures?1:0);
 }

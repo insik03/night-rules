@@ -62,6 +62,28 @@ void ANRGameMode::RecentAssetsTest()
         int32 Failures=0,Toilets=0,Sinks=0,Recent=0,People=0;
         auto Check=[&](bool OK,const FString& Text){UE_LOG(LogTemp,Display,TEXT("NR_ASSETS %s %s"),OK?TEXT("PASS"):TEXT("FAIL"),*Text);if(!OK)++Failures;};
         for(const auto& Pair:ResidentActors)if(Pair.Value.IsValid())++People;
+        for(int32 F=0;F<3;++F){
+            const float X=F==0?900.f:1350.f,Z=320.f*F;
+            ANRProp* Worktop=nullptr;
+            ANRProp* Rice=nullptr;
+            for(auto* P:Props){
+                if(P->Id==TEXT("counter") && FMath::Abs(P->GetActorLocation().Z-Z)<2)Worktop=P;
+                if(P->Id==FString::Printf(TEXT("recent_rice_%d"),F))Rice=P;
+            }
+            Check(Worktop && Rice,TEXT("worktop and rice cooker present"));
+            if(!Worktop || !Rice)continue;
+            const auto B=Worktop->Mesh->Bounds.GetBox(),R=Rice->Mesh->Bounds.GetBox();
+            Check(B.GetSize().Equals(FVector(240,65,88),.05) && B.GetCenter().Equals(FVector(X,-840,Z+44),.05),TEXT("worktop envelope and origin"));
+            Check(FMath::Abs(R.Min.Z-B.Max.Z-.1)<.05 && R.Min.X>B.Min.X && R.Max.X<B.Max.X && R.Min.Y>B.Min.Y && R.Max.Y<B.Max.Y,TEXT("rice cooker sits entirely on counter"));
+            FCollisionQueryParams Params;Params.bTraceComplex=true;Params.AddIgnoredActor(Player);
+            for(float DX:{-88.5f,-29.5f,29.5f,88.5f}){
+                const FVector A(X+DX,-793,Z+68);
+                FHitResult Hit;
+                GetWorld()->LineTraceSingleByChannel(Hit,A,A-FVector(0,40,0),ECC_Visibility,Params);
+                UE_LOG(LogTemp,Display,TEXT("NR_COUNTER_CM floor=%d pullX=%.1f hitY=%.3f topZ=%.2f riceZ=%.2f"),F+1,X+DX,Hit.ImpactPoint.Y,B.Max.Z,R.Min.Z);
+                Check(Hit.GetActor()==Worktop && FMath::Abs(Hit.ImpactPoint.Y+807.5)<.1,TEXT("visible pull faces aisle within 65 cm"));
+            }
+        }
         Check(People==6,TEXT("six resident actors loaded"));
         for(auto* P:Props) {
             if(P->Id==TEXT("desk")) {

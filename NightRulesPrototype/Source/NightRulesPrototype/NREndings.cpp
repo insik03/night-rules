@@ -1,4 +1,7 @@
 #include "NRGame.h"
+#include "NRDoyunNote.h"
+#include "NRWallSwitch.h"
+#include "NRFinalPanels.h"
 #include "NRHandover.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -39,17 +42,30 @@ void ANRGameMode::SetupFinale()
         if(!Size.IsNearlyZero())P->SetActorScale3D(Size/(P->Mesh->GetStaticMesh()->GetBounds().BoxExtent*2));
         Face(P,Facing);P->AddActorWorldOffset(Center-P->Mesh->Bounds.Origin);P->Home=P->GetActorLocation();FinaleProps.Add(P);return P;
     };
-    auto* Port=Copy(TEXT("final_port"),TEXT("관리실 반환 단자 확인"),TEXT("breaker"),FVector(-25,-625,146),FVector2D(1,0),FVector(26,8,34));
-    auto* Isolator=Copy(TEXT("final_isolator"),TEXT("307호 회선 차단 / 복원"),TEXT("breaker"),FVector(-25,-770,146),FVector2D(1,0),FVector(26,8,34));
-    auto* Box=Copy(TEXT("final_box"),TEXT("307호 회선함"),TEXT("breaker"),FVector(NRLayout::RoomLeft(6)+9,78,790),FVector2D(1,0),FVector(35,8,46));
-    auto* Seal=Copy(TEXT("final_seal"),TEXT("비상문 봉인 잠금 / 해제"),TEXT("sealed_panel"),FVector(-490,-35,780),FVector2D(1,0),FVector(24,8,32));
-    auto* Tools=Copy(TEXT("final_tools"),TEXT("외부 비상계단 정비함"),TEXT("breaker"),FVector(3550,-188,1090),FVector2D(0,1),FVector(42,12,48));
+    auto Panel=[this](const TCHAR* Id,const TCHAR* Name,FVector Center,FVector2D Facing,FVector Size){
+        auto* P=Prop(Id,Name,Center,Size);
+        Face(P,Facing);
+        FinaleProps.Add(P);
+        return P;
+    };
+    auto* Port=Panel(TEXT("final_port"),TEXT("관리실 반환 단자 확인"),FVector(-25,-625,146),FVector2D(1,0),FVector(26,8,34));
+    auto* Isolator=Panel(TEXT("final_isolator"),TEXT("307호 회선 차단 / 복원"),FVector(-25,-770,146),FVector2D(1,0),FVector(26,8,34));
+    auto* Box=Panel(TEXT("final_box"),TEXT("307호 회선함"),FVector(NRLayout::RoomLeft(6)+9,78,790),FVector2D(1,0),FVector(35,8,46));
+    auto* Seal=Panel(TEXT("final_seal"),TEXT("비상문 봉인 잠금 / 해제"),FVector(-490,-35,780),FVector2D(1,0),FVector(24,8,32));
+    auto* Tools=Panel(TEXT("final_tools"),TEXT("외부 비상계단 정비함"),FVector(3550,-188,1090),FVector2D(0,1),FVector(42,12,48));
     auto* Key=Copy(TEXT("final_key"),TEXT("307호 회선함 열쇠"),TEXT("lost_tag"),NRLayout::DoorAnchor(2,6)+FVector(0,-25,2),FVector2D(0,-1));
     Key->AddActorWorldOffset(FVector(0,0,640.1f-Key->Mesh->Bounds.GetBox().Min.Z));Key->Home=Key->GetActorLocation();
-    auto* Note=Copy(TEXT("final_note"),TEXT("도윤의 마지막 점검 쪽지"),TEXT("service_ledger"),FVector::ZeroVector,FVector2D(0,-1));
+    // Keep the thin collision body separate from the printed surface.
+    auto Paper=[this](const TCHAR* Id,const TCHAR* Caption,FVector Size){
+        auto* P=Prop(Id,Caption,FVector::ZeroVector,Size);
+        P->Mesh->EmptyOverrideMaterials();
+        FinaleProps.Add(P);
+        return P;
+    };
+    auto* Note=Paper(TEXT("final_note"),TEXT("도윤의 마지막 점검 쪽지"),FVector(26.6,19,.35));
     auto* Phone=Copy(TEXT("final_phone"),TEXT("관리실로 직접 발신"),TEXT("phone"),FVector::ZeroVector,FVector2D(0,-1));
-    auto* Packet=Copy(TEXT("shift_packet"),TEXT("수리용 패킹 봉투"),TEXT("service_ledger"),FVector::ZeroVector,FVector2D(0,-1),FVector(16,12,1));
-    auto* Receipt=Copy(TEXT("shift_receipt"),TEXT("화재 복구 공사 내역서"),TEXT("service_ledger"),FVector::ZeroVector,FVector2D(0,-1),FVector(21,29.7,0.6));
+    auto* Packet=Paper(TEXT("shift_packet"),TEXT("수리용 패킹 봉투"),FVector(16,12,1));
+    auto* Receipt=Paper(TEXT("shift_receipt"),TEXT("화재 복구 공사 내역서"),FVector(21,29.7,.6));
     auto Desktop=[this](ANRProp* Item,ANRProp* Desk){
         // This desk mesh includes its high wall shelf. Trace beneath that shelf
         // to seat objects on the actual writing surface, not the overall bounds.
@@ -69,27 +85,30 @@ void ANRGameMode::SetupFinale()
         if(At.Equals(FVector(NRLayout::RoomLeft(8)+58,NRLayout::RoomBack-33,320),2))Desktop(Packet,Desk);
         if(At.Equals(FVector(NRLayout::RoomLeft(9)+58,NRLayout::RoomBack-33,640),2))Desktop(Receipt,Desk);
     }
-    auto* Depart=Copy(TEXT("final_depart"),TEXT("외부 계단으로 내려가기"),TEXT("sealed_panel"),FVector(-793,-135,788),FVector2D(1,0),FVector(24,4,20));
+    auto* Depart=Panel(TEXT("final_depart"),TEXT("외부 계단으로 내려가기"),FVector(-793,-135,788),FVector2D(1,0),FVector(24,4,20));
     for(auto* P:{Port,Isolator,Box,Seal,Tools,Depart}) {
         const FVector FaceVector=P->GetActorRightVector();
         P->Label->SetWorldLocation(P->Mesh->Bounds.Origin+FaceVector*9);P->Label->SetWorldRotation(FaceVector.Rotation());
         P->Label->SetText(FText::FromString(P==Port?TEXT("관리실 반환"):P==Isolator?TEXT("307 회선"):P==Box?TEXT("307 → 관리실"):P==Seal?TEXT("봉인 잠금"):P==Tools?TEXT("비상문 정비"):TEXT("계단 아래")));
         P->Label->SetWorldSize(5);P->Label->SetTextRenderColor(FColor(210,200,170));P->Label->SetVisibility(true);
+        NRFinalPanels::Build(P);
     }
     ApplyFinaleWorld();
 }
 
 void ANRGameMode::ApplyFinaleWorld()
 {
-    for(auto* P:FinaleProps){const bool Inspect=(Shift.Day==2 && P->Id==TEXT("shift_packet") && !Shift.Has(TEXT("part"))) ||
+    for(auto* P:FinaleProps){const bool Inspect=(Shift.Day==2 && P->Id==TEXT("final_tools") && Shift.Has(TEXT("west_route"))) ||
+            (Shift.Day==2 && P->Id==TEXT("shift_packet") && !Shift.Has(TEXT("part"))) ||
             (Shift.Day==4 && P->Id==TEXT("shift_receipt")) || (Shift.Day==3 && (P->Id==TEXT("final_port") || P->Id==TEXT("final_note") || P->Id==TEXT("final_box") || P->Id==TEXT("final_key"))) ||
             (Shift.Day==4 && (P->Id==TEXT("final_tools") || P->Id==TEXT("final_seal")));
         const bool Visible=((Finale.Active && !P->Id.StartsWith(TEXT("shift_"))) || Inspect) && !(P->Id==TEXT("final_key") && (Finale.KeyHeld || Shift.Has(TEXT("key"))));P->SetActorHiddenInGame(!Visible);P->SetActorEnableCollision(Visible);}
+    NRFinalPanels::Sync(this);
     if(!Finale.Active)return;
     for(auto* P:Props){
         if(P->Id.StartsWith(TEXT("door_arch_escape_")))P->SetDoor(P->Id==TEXT("door_arch_escape_2") && Finale.ExitOpen);
         if(P->Id==(Shift.Has(TEXT("repair"))?TEXT("door_arch_kitchen_2"):TEXT("door_arch_shower_2")) && Finale.MinseoRescued && !Shift.Has(TEXT("saved")))P->SetDoor(true);
-        if(P->Id==TEXT("door_office"))P->SetDoor(true);
+        if(P->Id==TEXT("entrance") && P->Open && !Finale.ReportSubmitted)P->SetDoor(false);
     }
     if(auto* P=FindFinal(this,TEXT("final_box")))P->Caption=Finale.LureConnected?TEXT("반환 회선 분리"):Finale.BoxUnlocked?TEXT("반환 회선 연결"):TEXT("307호 회선함 열기");
     if(auto* P=FindFinal(this,TEXT("final_isolator")))P->Caption=Finale.LineEnabled?TEXT("307호 회선 차단"):TEXT("307호 회선 복원");
@@ -99,13 +118,17 @@ void ANRGameMode::ApplyFinaleWorld()
 
 void ANRGameMode::ResetNight()
 {
-    ResetEvent();
+    ResetEvent();ResetEcho();
+    for(auto* P:Props)if(auto* Switch=Cast<ANRWallSwitch>(P))Switch->SetCircuit(*this,Switch->OnByDefault);
     Travel.Path.Reset();Travel.Exit.Reset();
     EndResidentConversation();Rescue.Pending=false;Rescue.Travel=0;
     CloseComplaintLog();StopVoice();SubtitleLines.Reset();Notice.Empty();Page.Empty();
     Finale=FFinaleState();FinaleConfirm=0;ExitUnlocked=false;
     // A retry must not carry final-night findings into a fresh ending attempt.
-    for(auto It=Evidence.CreateIterator();It;++It)if(It->StartsWith(TEXT("final_")) && *It!=TEXT("final_call") && *It!=TEXT("final_call_ignored"))It.RemoveCurrent();
+    for(auto It=Evidence.CreateIterator();It;++It)if(It->StartsWith(TEXT("final_")) && *It!=TEXT("final_call") && *It!=TEXT("final_call_ignored")){
+        ComplaintLog.Reports.Remove(*It);
+        It.RemoveCurrent();
+    }
     ResetExecution();
     Dead=Finished=Paused=Threat=ThreatPending=DreamActive=EndingPending=IntroCallPending=false;
     IntroComplete=true;PhoneStage=AnsweredStage=3;FinalRings=0;WitnessUntil=0;FlickerTime=0;
@@ -120,6 +143,7 @@ void ANRGameMode::StartFinale()
 {
     ResetNight();
     Finale.Active=true;
+    if(auto* Door=FindFinal(this,TEXT("door_office")))Door->SetDoor(true);
     if(Shift.Day==5){
         Finale.KeyHeld=Shift.Has(TEXT("key"));
         Finale.ReturnPortKnown=Shift.Has(TEXT("port"));
@@ -129,6 +153,11 @@ void ANRGameMode::StartFinale()
         Finale.MinseoLocated=Finale.MinseoRescued=Shift.Has(TEXT("saved"));
     }
     ApplyFinaleWorld();TickRescueLatch(0);SaveCheckpoint();
+    FinaleOpening.World=Checkpoint;
+    FinaleOpening.Night=SavedShift;
+    FinaleOpening.Journal=ComplaintCheckpoint;
+    FinaleOpening.State=FinaleCheckpoint;
+    FinaleOpening.Ready=HasCheckpoint;
     Page=Shift.Day==5?FString(TEXT("다섯째 밤  /  남은 사람들\n\n관리실 전화가 울린다.\n\n"))+FinaleReport():Documents.FindRef(TEXT("final_test_intro"));if(DocumentScroll)DocumentScroll->ScrollToStart();
     Record(TEXT("chapter"),Shift.Day==5?TEXT("night_5"):TEXT("final_night_test_start"));
 }
@@ -143,6 +172,18 @@ FString ANRGameMode::FinaleReport() const
     for(int32 F=0;F<3;++F)Text+=FString::Printf(TEXT("%d층 %d명: %s\n"),F+1,F==1?4:5,(Finale.EvacuatedFloors&(1<<F))?TEXT("외부 계단 인계 확인"):(Finale.CheckedFloors&(1<<F))?TEXT("응답 확인 / 대피 전"):TEXT("재실 미확인"));
     Text+=TEXT("203호 민서: ")+FString(Finale.MinseoEvacuated?TEXT("외부 계단 인계 확인"):Finale.MinseoRescued?TEXT("구조 완료 / 대피 전"):Finale.MinseoLocated?TEXT("3층에서 응답 / 구조 전"):TEXT("위치 미확인"));
     Text+=FString::Printf(TEXT("\n\n대피 확인 %d / 15명\n비상 통로: %s\n307호 회선: %s"),EvacuatedCount(),Finale.ExitOpen?TEXT("개방"):Finale.Sealed?TEXT("봉인"):TEXT("잠금 해제 / 닫힘"),Finale.LineEnabled?TEXT("연결됨"):TEXT("차단됨"));
+    if(Finale.Contacted){
+        Text+=TEXT("\n\n층별 연락  /  105 정숙   204 준호   301 태오");
+        if(!(Finale.CheckedFloors&4)){
+            if(Shift.Has(TEXT("rail_front")) && Shift.Has(TEXT("rail_rear")))
+                Text+=TEXT("\n3층 계단참  /  바깥을 보고 왼쪽 난간에서 두 조의 응답 대조");
+            else if(Shift.Has(TEXT("rail_front")))Text+=TEXT("\n311호  /  앞줄 세 명. 뒤쪽은 308호에 확인.");
+            else if(Shift.Has(TEXT("rail_rear")) || Shift.Has(TEXT("case_07_verified")))
+                Text+=TEXT("\n308호  /  난간 신호. 앞줄은 311호에 확인.");
+            else Text+=TEXT("\n3층 비상 연락망  /  301호 부재 시 311호와 308호");
+        }
+        if(Shift.Has(TEXT("rail_count")))Text+=TEXT("\n3층 난간  /  앞줄 세 명, 뒷줄 두 명. 민서는 별도.");
+    }
     return Text;
 }
 FString ANRGameMode::FinaleObjective() const
@@ -153,10 +194,28 @@ FString ANRGameMode::FinaleObjective() const
     if(Finale.ReportSubmitted)return TEXT("종료 보고를 제출했다. 현관에서 퇴근하거나 조사를 계속할 수 있다.");
     if(Finale.Evacuating && Finale.EvacTime>=16 && !Travel.Path.IsEmpty())return TEXT("민서가 1층에 도착하면 비상문에서 응답을 받자.");
     if(Finale.Evacuating)return TEXT("비상문에서 계단 쪽의 대피 응답을 확인하자.");
+    if(Finale.ExitOpen && EvacuatedCount()==15)return TEXT("서쪽 계단참 끝에서 내려가자.");
+    if(Finale.RailTime>=0)return TEXT("난간에 귀를 기울이자.");
+    if(Finale.ExitOpen && !(Finale.CheckedFloors&4) && Shift.Has(TEXT("rail_front")) && Shift.Has(TEXT("rail_rear")))
+        return TEXT("서쪽 계단참에서 밖을 보고 왼쪽 난간을 두드리자.");
+    if(Finale.ExitOpen && ((Finale.CheckedFloors & ~Finale.EvacuatedFloors) || (Finale.MinseoRescued && !Finale.MinseoEvacuated)))
+        return TEXT("서쪽 비상문에서 연락한 사람들을 부르자.");
     if(Finale.ExitOpen)return TEXT("남은 사람과 대피 상황을 확인하자. [J] 재실 기록");
+    if(Finale.LureConnected && !Finale.LineEnabled)return TEXT("307호 반환선은 꽂혀 있지만 관리실 차단기가 내려가 있다.");
     if(Finale.LureConnected)return TEXT("307호 회선이 연결됐다. 문과 발신 단자를 다시 살펴보자.");
     if(Finale.MinseoLocated && !Finale.MinseoRescued)return Shift.Has(TEXT("repair"))?TEXT("3층 주방 문을 열자."):TEXT("샤워실 문틀의 걸쇠를 살피자.");
     return TEXT("현재 사람과 비상문, 307호의 반환 회선을 조사하자.");
+}
+
+// Only echo a completed entry in the player's own hand. Older saves and
+// standalone finale runs may never have received the call.
+static FString FirstNightEntry(const ANRGameMode& Game)
+{
+    for(const auto& Row:Game.ComplaintLog.Rows){
+        if(Row.Source==TEXT("first_call") && Row.Written && !Row.Unauthored && !Row.Content.IsEmpty())
+            return Row.Time+TEXT("   ")+Row.Room+TEXT("   ")+Row.Content;
+    }
+    return {};
 }
 
 bool ANRGameMode::UseFinale(ANRProp* P)
@@ -170,14 +229,57 @@ bool ANRGameMode::UseFinale(ANRProp* P)
             Shift.Clues.Add(TEXT("line_warning"));
             Shift.Notes+=TEXT("305호가 전한 도윤의 말  /  307호 열쇠로 바깥문은 열리지 않는다.\n");
         }
-        if(Finale.KeyHeld && Shift.Day==5){
-            Page=TEXT("박성진  /  “서쪽 문 봉인은 그대로 두고 307 회선을 끄세요. PC에 보고하고 퇴근하면 돼요.”\n\n통화가 끝난 수화기에서 다른 목소리가 들린다.\n“열쇠, 아직 가지고 계시죠? 이번에는 끝까지 연결해 주세요.”");
-            SaveCheckpoint();return true;
-        }Read(TEXT("final_manager"));return true;}
-    if(Id==TEXT("complaint_log")){Paper(TEXT("final_plan"));Page+=TEXT("\n\n")+FinaleReport();return true;}
+        Read(TEXT("final_manager"));return true;}
+    if(Id==TEXT("complaint_log")){
+        Paper(TEXT("final_plan"));
+        const FString First=FirstNightEntry(*this);
+        if(!First.IsEmpty()){
+            FString Leaf=TEXT("첫날 장부에서 뜯어낸 종이\n")+First+TEXT("\n");
+            if(ComplaintLog.Plan==1)Leaf+=TEXT("뒷면에 105호와 203호 문패 번호가 눌려 있다.");
+            else if(ComplaintLog.Plan==2)Leaf+=TEXT("뒷면에 서쪽 점검구의 나사 자국이 네 개 찍혀 있다.");
+            else if(ComplaintLog.Plan==3)Leaf+=TEXT("뒷면에 적어 둔 두 방의 번호 옆에 점검구가 그려져 있다.");
+            Page=Leaf+TEXT("\n\n")+Page;
+        }
+        Page+=TEXT("\n\n")+FinaleReport();return true;
+    }
+    if(Id==TEXT("escape_guard")){
+        if(!Finale.ExitOpen || Finale.Evacuating || (Finale.CheckedFloors&4) || Finale.RailTime>=0 ||
+            !P->Home.Equals(FVector(-650,-45,695),1) || Player->GetActorLocation().X>=-540 ||
+            FVector::Dist(Player->GetActorLocation(),P->Home)>260)return true;
+        DemoSound(TEXT("metal_rattle"),P->Home,.48f);
+        if(!Shift.Has(TEXT("rail_front")) || !Shift.Has(TEXT("rail_rear"))){
+            Message(TEXT("‘311호랑 308호, 두 줄로 나눠서 불러 주세요.’"),3,TEXT("위쪽 난간"));
+            return true;
+        }
+        Finale.RailTime=0;Record(TEXT("knock"),TEXT("rail_begin"));return true;
+    }
+    if(Finale.Contacted && !(Finale.CheckedFloors&4) && (Id==TEXT("door_308") || Id==TEXT("door_311"))){
+        const bool Front=Id==TEXT("door_311");
+        const bool Ready=Shift.Has(TEXT("case_07_verified"));
+        const FString Key=Front?TEXT("rail_front"):TEXT("rail_rear");
+        const FString Line=Front?TEXT("“태오 씨랑 303호, 저까지 셋이 앞에 설게요.”\n“308호가 뒤를 봐요. 문 열면 바깥 난간을 두드려 주세요.”"):
+            Ready?TEXT("“어제 묶어 둔 소매, 아직 팽팽해요.”\n“311호가 앞줄이에요. 뒤에 저랑 305호, 두 번 울릴게요.”"):
+            TEXT("“311호한테 앞줄 몇 명인지 물어봐요.”\n“저랑 305호는 뒤에서 난간을 두 번 칠게요.”");
+        if(!Shift.Has(*Key)){
+            Shift.Clues.Add(Key);
+            Shift.Notes+=(Front?FString(TEXT("311호  /  301·303·311 세 명\n")):FString(TEXT("308호  /  305·308 두 명\n")));
+            if(Front && Ready && !Shift.Has(TEXT("rail_rear"))){
+                Shift.Clues.Add(TEXT("rail_rear"));
+                Shift.Notes+=TEXT("311호가 전한 308호 신호  /  305호와 둘이 소매를 당긴다.\n");
+            }
+            Record(TEXT("resident"),Key);
+        }
+        Message(Front && Ready?Line+TEXT("\n“어제 소매 잡은 두 분이 뒤에 있어요.”"):Line,2,Front?TEXT("311호"):TEXT("308호"));
+        BeginResidentConversation(Front?TEXT("incident_311"):TEXT("incident_308"));SaveCheckpoint();return true;
+    }
     if(Id==TEXT("door_105") || Id==TEXT("door_204") || Id==TEXT("door_301")){
         const int32 F=Id==TEXT("door_105")?0:Id==TEXT("door_204")?1:2;
+        if(Finale.EvacuatedFloors&(1<<F)){
+            DemoSound(TEXT("knock"),P->Home+FVector(0,0,125),.22f);
+            Message(TEXT("대답이 없다."),2,TEXT("문밖"));return true;
+        }
         Finale.CheckedFloors|=1<<F;
+        if(F==2)Finale.RailTime=-1;
         const TCHAR* Third=Finale.MinseoEvacuated?TEXT("final_floor3_out"):Finale.MinseoRescued?(Travel.Path.IsEmpty()?TEXT("final_floor3_safe"):TEXT("final_floor3_moving")):
             Shift.Has(TEXT("repair"))?TEXT("final_floor3_kitchen"):TEXT("final_floor3");
         const FString Extra=F==2 && Shift.Has(TEXT("case_07_verified")) && !(Finale.EvacuatedFloors&4)?
@@ -197,9 +299,14 @@ bool ANRGameMode::UseFinale(ANRProp* P)
         return true;
     }
     if(Id==TEXT("final_port")){Finale.ReturnPortKnown=true;Paper(TEXT("final_port_note"));return true;}
-    if(Id==TEXT("final_note")){Paper(TEXT("final_doyun"));return true;}
+    if(Id==TEXT("final_note")){NRDoyunNote::Open(*this,false);return true;}
     if(Id==TEXT("final_key")){Finale.KeyHeld=true;ApplyFinaleWorld();Read(TEXT("final_key_taken"));return true;}
-    if(Id==TEXT("final_tools")){Finale.Tools=true;Read(TEXT("final_tools_taken"));return true;}
+    if(Id==TEXT("final_tools")){
+        if(Finale.Tools){Paper(TEXT("final_tools_empty"));return true;}
+        Finale.Tools=true;
+        NRFinalPanels::Sync(this);
+        Read(TEXT("final_tools_taken"));return true;
+    }
     if(Id==TEXT("final_isolator")){
         const bool Submitted=Finale.ReportSubmitted;
         Finale.LineEnabled=!Finale.LineEnabled;Finale.ReportSubmitted=false;ApplyFinaleWorld();
@@ -209,7 +316,11 @@ bool ANRGameMode::UseFinale(ANRProp* P)
         if(!Finale.KeyHeld){Read(TEXT("final_box_locked"));return true;}
         if(!Finale.BoxUnlocked){Finale.BoxUnlocked=true;ApplyFinaleWorld();Paper(TEXT("final_box_label"));return true;}
         if(!Finale.ReturnPortKnown){Paper(TEXT("final_box_unknown"));return true;}
-        Finale.LureConnected=!Finale.LureConnected;ApplyFinaleWorld();Read(Finale.LureConnected?TEXT("final_connected"):TEXT("final_disconnected"));return true;
+        Finale.LureConnected=!Finale.LureConnected;
+        ApplyFinaleWorld();
+        if(Finale.LineEnabled)Read(Finale.LureConnected?TEXT("final_connected"):TEXT("final_disconnected"));
+        else Read(Finale.LureConnected?TEXT("final_connected_cold"):TEXT("final_disconnected_cold"));
+        return true;
     }
     if(Id==TEXT("final_phone")){
         auto* Door=FindFinal(this,TEXT("door_307"));
@@ -221,17 +332,17 @@ bool ANRGameMode::UseFinale(ANRProp* P)
         if(Finale.Sealed && !Finale.Tools){Read(TEXT("final_need_tools"));return true;}
         if(Finale.Evacuating){Read(TEXT("final_people_crossing"));return true;}
         const bool Submitted=Finale.ReportSubmitted;
-        Finale.Sealed=!Finale.Sealed;Finale.ExitOpen=false;Finale.ReportSubmitted=false;ApplyFinaleWorld();
+        Finale.RailTime=-1;Finale.Sealed=!Finale.Sealed;Finale.ExitOpen=false;Finale.ReportSubmitted=false;ApplyFinaleWorld();
         Read(Finale.Sealed?TEXT("final_resealed"):TEXT("final_unsealed"),Submitted && !Finale.Sealed?Documents.FindRef(TEXT("final_report_revoked")):FString());return true;
     }
     if(Id.StartsWith(TEXT("door_arch_escape_"))){
         if(Id!=TEXT("door_arch_escape_2")){Read(TEXT("final_other_exit"));return true;}
         if(Finale.Sealed){Read(TEXT("final_escape_locked"));return true;}
-        if(!Finale.ExitOpen){Finale.ExitOpen=true;Finale.ReportSubmitted=false;ApplyFinaleWorld();Read(TEXT("final_exit_open"),(Finale.CheckedFloors & 4)?Documents.FindRef(TEXT("final_exit_taeo")):FString());return true;}
+        if(!Finale.ExitOpen){Finale.ExitOpen=true;Finale.ReportSubmitted=false;ApplyFinaleWorld();Read(TEXT("final_exit_open"),(Finale.CheckedFloors & 4) && !(Finale.EvacuatedFloors & 4)?Documents.FindRef(TEXT("final_exit_taeo")):FString());return true;}
         if(!Finale.Evacuating){
             const int32 Missing=Finale.CheckedFloors & ~Finale.EvacuatedFloors;
             if(!Missing && !(Finale.MinseoRescued && !Finale.MinseoEvacuated)){Read(TEXT("final_no_group"));return true;}
-            Finale.Evacuating=true;Finale.EvacTime=0;Read(TEXT("final_evac_start"));
+            Finale.RailTime=-1;Finale.Evacuating=true;Finale.EvacTime=0;Read(TEXT("final_evac_start"));
         }
         return true;
     }
@@ -264,9 +375,25 @@ bool ANRGameMode::UseFinale(ANRProp* P)
 
 void ANRGameMode::ConfirmFinale()
 {
+    if(bTitleActive){ChooseStart(true);return;}
     if(Dead)return;
     if(FinaleConfirm==4){NRHandover::Resume(*this);return;}
-    if(Finished){if(Finale.Active)StartFinale();else NextNight();return;}
+    if(Finished){
+        if(!Finale.Active){NextNight();return;}
+        if(FinaleOpening.Ready){
+            Checkpoint=FinaleOpening.World;
+            SavedShift=FinaleOpening.Night;
+            ComplaintCheckpoint=FinaleOpening.Journal;
+            FinaleCheckpoint=FinaleOpening.State;
+            HasCheckpoint=true;
+            RestoreCheckpoint();
+            // Discard partial strokes too. Completed earlier nights are rebuilt from Shift.Clues.
+            RuleBands[3].Time=0;
+            TickNightlyInk(0);
+        }
+        StartFinale();
+        return;
+    }
     if(Shift.Mid() && FinaleConfirm==3 && !Paused && !Page.IsEmpty()){
         FinaleConfirm=0;Finished=true;Page+=TEXT("\n\n근무 기록을 넘겼다.");
         NRHandover::Store(*this);
@@ -296,7 +423,12 @@ void ANRGameMode::TickFinale(float D)
     if(Dead || Finished || Paused || (!Page.IsEmpty() && !CCTVView))return;
     auto* PC=Player->GetController<APlayerController>();
     if(!Finale.Outcome.IsEmpty()){
+        const float Before=Finale.SceneTime;
         Finale.SceneTime+=D;
+        // The second-night signal returns from opposite sides of the door.
+        const bool TrueEnd=Finale.Outcome==TEXT("TRUE");
+        const bool Signal=Shift.Has(TEXT("knock_pact")) && (TrueEnd ||
+            (Finale.Outcome==TEXT("BLACK") && !Finale.MinseoRescued && !Finale.MinseoEvacuated));
         if(Finale.SceneBeat==0 && Finale.SceneTime>=1){
             Finale.SceneBeat=1;
             if(Finale.Outcome==TEXT("RED")){
@@ -309,36 +441,94 @@ void ANRGameMode::TickFinale(float D)
             PC->PlayerCameraManager->SetManualCameraFade(0,FLinearColor::Black,false);
             TArray<FString> Speakers;
             FString SceneKey=TEXT("final_scene_")+Finale.Outcome;
-            if(Finale.Outcome==TEXT("TRUE")) Speakers={TEXT("계단 아래 · 정숙"),TEXT("나 · 독백"),TEXT("계단 쪽 · 목소리"),TEXT("나 · 독백")};
+            if(TrueEnd){
+                if(Signal){
+                    SceneKey=TEXT("final_scene_TRUE_pact");
+                    Speakers={TEXT("문밖 · 민서"),TEXT("나 · 독백"),TEXT("계단 아래 · 정숙"),TEXT("계단 아래 · 정숙"),TEXT("나 · 독백")};
+                }else Speakers={TEXT("계단 아래 · 정숙"),TEXT("나 · 독백"),TEXT("계단 아래 · 정숙"),TEXT("나 · 독백")};
+            }else if(Finale.Outcome==TEXT("BLACK")){
+                if(Signal){
+                    SceneKey=Finale.ReportSubmitted?TEXT("final_scene_BLACK_report_pact"):TEXT("final_scene_BLACK_pact");
+                    Speakers={TEXT("전화 너머 · 관리자"),TEXT("나 · 독백"),TEXT("문자 · 민서"),TEXT("문자 · 민서")};
+                }else if(!Finale.ReportSubmitted){
+                    SceneKey=TEXT("final_scene_BLACK_stairs");
+                    Speakers={TEXT("나 · 독백"),TEXT("나 · 독백"),TEXT("전화 너머 · 낯선 목소리"),TEXT("나 · 독백")};
+                }
+            }
             else if(Finale.Outcome==TEXT("RED")) {
                 // Missing DAY 1 history (including direct finale tests) means unheard.
                 const bool Heard=Evidence.Contains(TEXT("final_call"));
                 SceneKey=Heard?TEXT("final_scene_RED"):TEXT("final_scene_RED_unheard");
                 Speakers={Heard?TEXT("전화 너머 · 관리자"):TEXT("나 · 독백"),TEXT("나 · 독백"),TEXT("나 · 독백"),TEXT("나 · 독백"),TEXT("나 · 목소리")};
             }
+            Record(TEXT("ending_scene"),SceneKey);
             Message(Documents.FindRef(SceneKey),0,TEXT("전화 너머 · 관리자"),Speakers.IsEmpty()?nullptr:&Speakers);
         }
+        if(Signal){
+            const FVector Source=TrueEnd?FVector(55,384,116):FVector(0,208,154);
+            const float Start=TrueEnd?4.6f:7.f;
+            for(float Offset:{0.f,.45f,1.37f}){
+                const float Cue=Start+Offset;
+                if(Before<Cue && Finale.SceneTime>=Cue)
+                    DemoSound(Offset<1?TEXT("knock"):TEXT("metal_rattle"),Source,TrueEnd?.46f:.61f);
+            }
+        }
         if(Finale.SceneBeat==1 && Finale.SceneTime>=7){
-            Finale.SceneBeat=2;DemoSound(Finale.Outcome==TEXT("TRUE")?TEXT("metal_rattle"):TEXT("knock"),Player->GetActorLocation()+FVector(0,-70,0),.4f);
+            Finale.SceneBeat=2;
+            if(!Signal)DemoSound(TrueEnd?TEXT("metal_rattle"):TEXT("knock"),Player->GetActorLocation()+FVector(0,-70,0),.4f);
         }
         if(Finale.SceneTime>=15 && SubtitleLines.IsEmpty()){
             Finished=true;Page=Documents.FindRef(TEXT("final_ending_")+Finale.Outcome);
-            if(Finale.Outcome==TEXT("BLACK"))Page+=Finale.ReportSubmitted?TEXT("\n\n종료 보고를 승인한 뒤, 현관으로 나왔다.\n다음 총무에게 전화를 걸라는 문자가 도착했다."):TEXT("\n\n통로는 열었지만 대피가 끝나기 전에 계단을 내려갔다.\n전화 너머에서 다음 근무자의 목소리가 들렸다.");
+            if(Finale.Outcome==TEXT("BLACK")){
+                Page+=Finale.ReportSubmitted?TEXT("\n\n근무 종료 보고서  /  이상 없음."):TEXT("\n\n계단에서 받은 연락  /  발신지 확인 불가");
+                if(Signal)Page+=TEXT("\n203호  /  답장을 보낼 수 없는 번호입니다.");
+            }
+            const FString First=FirstNightEntry(*this);
+            if(!First.IsEmpty()){
+                Page+=TEXT("\n\n")+First;
+                if(TrueEnd)Page+=TEXT("\n그 아래, 민서가 자기 손으로 썼다. ‘밖에 나왔어요.’");
+                else if(Finale.Outcome==TEXT("RED"))Page+=TEXT("\n다음 줄에 같은 시각이 찍혔다. 이번엔 내가 전화를 걸 차례다.");
+                else Page+=TEXT("\n내가 적은 글씨 위로 ‘이상 없음’ 도장이 번졌다.");
+            }
             Page+=FString::Printf(TEXT("\n\n대피 확인: %d / 15명\n\n해담고시원  /  마지막 근무 종료"),EvacuatedCount());
             if(DocumentScroll)DocumentScroll->ScrollToStart();Record(TEXT("ending_complete"),Finale.Outcome);
         }
         return;
     }
     const FVector At=Player->GetActorLocation();
+    if(Finale.RailTime>=0){
+        if(!Finale.ExitOpen || Finale.Evacuating || Threat || At.X>=-540 || FMath::Abs(At.Z-730)>100 || At.Y<-230 || At.Y>-40){
+            Finale.RailTime=-1;
+        }else if(Page.IsEmpty() && SubtitleLines.IsEmpty()){
+            const float Last=Finale.RailTime;
+            Finale.RailTime+=FMath::Min(D,.1f);
+            for(float Beat:{.6f,.95f,1.3f,2.6f,3.1f}){
+                if(Last<Beat && Finale.RailTime>=Beat)
+                    DemoSound(TEXT("metal_rattle"),Beat<2?FVector(-575,-45,750):FVector(-755,-45,725),.52f);
+            }
+            if(Finale.RailTime>=3.65f){
+                Finale.RailTime=-1;
+                Finale.CheckedFloors|=4;
+                Shift.Clues.Add(TEXT("rail_count"));
+                Shift.Notes+=TEXT("서쪽 난간  /  세 번, 쉬었다가 두 번. 그 뒤에 안쪽에서 목소리 하나.\n");
+                DemoSound(TEXT("knock"),FVector(-398,-135,773),.46f);
+                Message(TEXT("‘저도 여기 있는데요.’"),2.5f,TEXT("비상문 안쪽"));
+                Record(TEXT("incident"),TEXT("rail_count"));SaveCheckpoint();
+            }
+        }
+    }
     // Stage evacuation acknowledgements only at the opened route. These are off-screen
     // residents using the stairs, not a simulated crowd navigation system.
-    if(Finale.Evacuating && Finale.ExitOpen && At.Z>640 && At.Z<900 && At.X<100 && SubtitleLines.IsEmpty()){
+    if(Finale.Evacuating && Finale.ExitOpen && At.Z>640 && At.Z<900 && At.X<-275 && FMath::Abs(At.Y+135)<130 && !Threat && Page.IsEmpty() && SubtitleLines.IsEmpty()){
         Finale.EvacTime+=D;
         for(int32 F=0;F<3;++F)if(Finale.EvacTime>=(F+1)*4 && (Finale.CheckedFloors&(1<<F)) && !(Finale.EvacuatedFloors&(1<<F))){
             Finale.EvacuatedFloors|=1<<F;DemoSound(TEXT("distant_steps"),FVector(-680,-135,640),.55f);
-            Message(FString::Printf(TEXT("‘%d층 %d명, 계단으로 나왔어요.’"),F+1,F==1?4:5),2.5f,F==0?TEXT("정숙"):F==1?TEXT("2층 입주민"):TEXT("태오"));SaveCheckpoint();break;
+            if(F==2 && Shift.Has(TEXT("rail_count")))
+                Message(TEXT("‘앞에 셋, 뒤에 둘. 다섯 명 내려왔어요.’"),3,TEXT("계단 아래 · 311호"));
+            else Message(FString::Printf(TEXT("‘%d층 %d명, 계단으로 나왔어요.’"),F+1,F==1?4:5),2.5f,F==0?TEXT("정숙"):F==1?TEXT("준호"):TEXT("태오"));
+            SaveCheckpoint();break;
         }
-        if(Finale.EvacTime>=16 && Travel.Path.IsEmpty()){
+        if(Finale.EvacTime>=16 && Travel.Path.IsEmpty() && SubtitleLines.IsEmpty() && !(Finale.CheckedFloors & ~Finale.EvacuatedFloors)){
             if(Finale.MinseoRescued && !Finale.MinseoEvacuated){Finale.MinseoEvacuated=true;Message(TEXT("‘저도 나왔어요. 총무님, 아직 안에 계세요?’"),3,TEXT("계단 아래 · 민서"));}
             Finale.Evacuating=false;SaveCheckpoint();
         }

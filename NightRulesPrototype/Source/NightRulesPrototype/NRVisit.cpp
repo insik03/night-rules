@@ -24,11 +24,17 @@ bool NRVisit::LookingAtMinseo(const ANRGameMode& G)
 void NRVisit::Talk(ANRGameMode& G)
 {
     const bool Echo=G.Shift.Has(TEXT("voice"));
-    const FString Line=G.Shift.Has(TEXT("repair"))?TEXT("“물이 멎었는데… 아직 위에서 두드리네요.”"):
+    const bool Agree=Echo && !G.Shift.Has(TEXT("knock_pact"));
+    const FString Line=Agree?TEXT("“제 방에서요? 저 계속 여기 있었는데요.”\n“다음엔 문 앞에서 잠깐만 기다려요.”\n“제가 두 번 치고 열쇠로 긁을게요.”"):
+        G.Shift.Has(TEXT("repair"))?TEXT("“물이 멎었는데… 아직 위에서 두드리네요.”"):
         Echo?TEXT("“제 방에서요? 저 아까부터 여기 있었어요.”\n“열쇠도 여기 있는데.”"):
         TEXT("“저 조리대 아래요. 아까부터 물이 새요.”\n“209호에 패킹이 있대요.”");
     const FString Key=Echo?TEXT("minseo_after"):TEXT("minseo_before");
     if(!G.Shift.Has(*Key)){G.Shift.Clues.Add(Key);G.Shift.Notes+=TEXT("2층 주방 · 민서\n")+Line+TEXT("\n\n");G.Record(TEXT("resident"),Key);}
+    if(Agree){
+        G.Shift.Clues.Add(TEXT("knock_pact"));
+        G.Record(TEXT("agreement"),TEXT("knock_pact"));
+    }
     G.Message(Line,2,TEXT("민서"));G.LockConversation();
 }
 
@@ -69,15 +75,34 @@ void NRVisit::Test(ANRGameMode& G)
     Start(2);
     auto* Minseo=G.ResidentActors.FindRef(203).Get();
     Check(Minseo && Minseo->GetActorLocation().Y<-700,TEXT("Minseo in kitchen"));
+    Talk(G);Check(G.Shift.Has(TEXT("minseo_before")) && !G.Shift.Has(TEXT("knock_pact")),TEXT("meeting alone is not corroboration"));
     Visit(1,2);
     Check(!G.Notice.Contains(TEXT("걸쇠")) && G.Shift.Has(TEXT("voice")),TEXT("203 no explanatory subtitle"));
+    G.Shift.Clues.Add(TEXT("wet"));G.Shift.Clues.Add(TEXT("pipe"));G.Shift.Clues.Add(TEXT("repair"));
+    Check(G.ShiftObjective().Contains(TEXT("주방에 있던 민서")) && !G.ShiftObjective().Contains(TEXT("열쇠")),TEXT("optional follow-up does not give away the knock code"));
     G.Player->SetActorLocation(FVector(1180,-585,410));G.TickResidentVisuals(.1f);
     Check(G.ResidentDoorChain.IsEmpty(),TEXT("walk away releases latch"));
     G.Player->Camera->SetWorldRotation(FRotator(-7,-90,0));
     Check(LookingAtMinseo(G),TEXT("kitchen eye ray"));
-    Talk(G);Check(G.Shift.Has(TEXT("minseo_after")),TEXT("contradictory testimony logged"));
+    Talk(G);Check(G.Shift.Has(TEXT("knock_pact")) && G.Shift.Has(TEXT("minseo_after")),TEXT("contradictory testimony logged"));
+    Check(!G.ShiftObjective().Contains(TEXT("주방에 있던 민서")),TEXT("after agreement the PC handover is the objective"));
+    G.Shift.Clues.Remove(TEXT("repair"));
     Check(!G.Player->CanMove() && G.Player->CanLook(),TEXT("kitchen conversation stops movement"));
     G.Tick(20);Check(G.Player->CanMove(),TEXT("subtitle completion releases movement"));
+    for(bool Stay:{false,true}){
+        G.Shift.Clues.Remove(TEXT("chain_attempt"));
+        Visit(1,2);
+        auto* Door=G.ResidentConversationDoor.Get();
+        if(!Door){Check(false,TEXT("missing 203"));break;}
+        G.Player->Camera->SetWorldRotation((Door->Mesh->Bounds.Origin-G.Player->Camera->GetComponentLocation()).Rotation());
+        for(int I=0;I<180 && !G.SubtitleLines.IsEmpty();++I)G.Tick(.05f);
+        Check(G.Player->CanMove() && G.ResidentConversationDoor.IsValid(),TEXT("step away during silent interval"));
+        if(!Stay)G.Player->SetActorLocation(G.Player->GetActorLocation()+FVector(270,0,0));
+        for(int I=0;I<60;++I){G.TickResidentVisuals(.05f);Door->Tick(.05f);}
+        Check(G.Shift.Has(TEXT("chain_caught"))==Stay && !G.Threat && !Door->Open &&
+            G.ResidentDoorChain.IsEmpty() && FMath::Abs(FMath::FindDeltaAngleDegrees(Door->GetActorRotation().Yaw,Door->ClosedYaw))<1,
+            Stay?TEXT("chain catches then closes"):TEXT("safe withdrawal from 203"));
+    }
     Start(3);Visit(0,4);Visit(2,0);
     Start(4);Visit(2,6);
     const float Time=G.ResidentConversationRemaining;G.Shift.RescueSeconds=419.95f;G.TickShift(.1f);

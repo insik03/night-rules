@@ -107,6 +107,8 @@ void ANRGameMode::BeginResidentConversation(const FString& Key)
     Door->SetActorTickEnabled(true);
     ResidentConversationRemaining=FMath::Max(1.f,MessageTime);
     for(int32 I=SubtitleIndex+1;I<SubtitleLines.Num();++I)ResidentConversationRemaining+=SubtitleLines[I].Duration;
+    // Let the player back away after the invitation, while the chain is still visible.
+    if(Shift.Day==2 && Room==203 && !Shift.Has(TEXT("chain_attempt")))ResidentConversationRemaining+=2.7f;
     if(auto* LinkMesh=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder"))) {
         for(int32 I=0;I<7;++I) {
             auto* Link=NewObject<UStaticMeshComponent>(Door);Door->AddInstanceComponent(Link);
@@ -160,8 +162,8 @@ void ANRGameMode::TickMinseoWalk(float Delta,AActor* Actor,USkeletalMeshComponen
     const bool Down=A.Z>B.Z;
     const double Len=FVector::Dist2D(A,B);
     const auto* Clip=Down?MinseoDown:MinseoWalk;
-    const double Speed=Clip?100./FMath::Max(.1f,Clip->GetPlayLength()):100.;
-    const double Step=FMath::Min(Len-Travel.Along,Speed*FMath::Clamp(Delta,0.f,.1f));
+    const double ResidentWalkSpeed=Clip?100./FMath::Max(.1f,Clip->GetPlayLength()):100.;
+    const double Step=FMath::Min(Len-Travel.Along,ResidentWalkSpeed*FMath::Clamp(Delta,0.f,.1f));
     const FVector Next=FMath::Lerp(A,B,(Travel.Along+Step)/Len);
     const FVector Other=Player->GetActorLocation();
     const bool Blocked=FMath::Abs(Other.Z-Next.Z-85)<150 && FVector::Dist2D(Other,Next)<48 &&
@@ -261,6 +263,38 @@ void ANRGameMode::TickResidentVisuals(float Delta)
                 Body->SetPlayRate(1);
             }
         }
+        if(Pair.Key==203 && Shift.Day==2 && !Finale.Active && Player && MinseoWalk && MinseoIdle){
+            auto& L=Life;
+            auto* Body=Actor->FindComponentByClass<USkeletalMeshComponent>();
+            const bool Freeze=Paused || Dead || Finished || (!Page.IsEmpty() && !CCTVView);
+            Body->bPauseAnims=Freeze;
+            if(Freeze)continue;
+            const FVector Other=Player->GetActorLocation();
+            At.X+=L.Along;
+            const bool Near=FMath::Abs(Other.Z-At.Z)<200 && FVector::Dist2D(Other,At)<135;
+            const bool Stop=Near || ConversationLocked() || Threat || ThreatPending;
+            if(!Stop)L.Wait=FMath::Max(0.f,L.Wait-Delta);
+            const bool Walk=!Stop && L.Wait<=0;
+            if(Walk){
+                const float Before=L.Along;
+                L.Along=FMath::Clamp(Before+L.Direction*FMath::Min(Delta,.1f)*100.f/FMath::Max(.1f,MinseoWalk->GetPlayLength()),0.f,275.f);
+                At.X+=L.Along-Before;
+                const float Last=L.Stride;
+                L.Stride=FMath::Fmod(L.Stride+FMath::Abs(L.Along-Before),100.f);
+                if((L.Stride<Last || (Last<50 && L.Stride>=50)) && FVector::Dist(Other,At)<550)
+                    DemoSound(TEXT("Footsteps/step_player_01"),At,.14f);
+                if(L.Along>=275 || L.Along<=0){L.Direction*=-1;L.Wait=L.Direction<0?8.f:13.f;}
+            }
+            if(Walk!=L.Walking){
+                Body->PlayAnimation(Walk?MinseoWalk:MinseoIdle,true);
+                Body->SetPlayRate(Walk?0.f:1.f);L.Walking=Walk;
+            }
+            if(Walk)Body->SetPosition(MinseoWalk->GetPlayLength()*L.Stride/100.f,false);
+            Actor->SetActorLocation(At);
+            const FVector Dir=Near?Other-At:Walk?FVector(L.Along>=275?1:L.Along<=0?-1:L.Direction,0,0):FVector(0,-1,0);
+            Actor->SetActorRotation(FMath::RInterpConstantTo(Actor->GetActorRotation(),FRotator(0,Dir.Rotation().Yaw-90,0),Delta,270));
+            continue;
+        }
         Actor->SetActorLocation(At);
         if(PublicSpace && Player){
             const FVector To=Player->GetActorLocation()-At;
@@ -272,7 +306,9 @@ void ANRGameMode::TickResidentVisuals(float Delta)
             Visual->bPauseAnims=Paused || Dead || Finished || (!Page.IsEmpty() && !CCTVView);
     }
     auto* Door=ResidentConversationDoor.Get();if(!Door)return;
-    if(Dead || Finished || Threat || DreamActive || (Finale.Active && (Finale.Evacuating || !Finale.Outcome.IsEmpty())) || SubtitleLines.IsEmpty() ||
+    const bool Invitation=Shift.Day==2 && Door->Id==TEXT("door_203") && !Shift.Has(TEXT("chain_attempt"));
+    const bool Waiting=Invitation && SubtitleLines.IsEmpty();
+    if(Dead || Finished || Threat || DreamActive || (Finale.Active && (Finale.Evacuating || !Finale.Outcome.IsEmpty())) || (!Waiting && SubtitleLines.IsEmpty()) ||
         FVector::Dist(Player->GetActorLocation(),Door->GetActorLocation()+FVector(0,0,85))>260) {
         EndResidentConversation();return;
     }
@@ -286,10 +322,23 @@ void ANRGameMode::TickResidentVisuals(float Delta)
         Door->TargetYaw=Door->ClosedYaw+Angle*NRLayout::FrontSign;
         Door->SetActorTickEnabled(true);
     };
-    if(Shift.Day==2 && Door->Id==TEXT("door_203")){
-        if(Crossed(2.4f)){Tug(6);DemoSound(TEXT("metal_rattle"),SoundAt,.38f);}
-        if(Crossed(2.15f))Tug(10);
-        if(Crossed(.35f)){Tug(0);DemoSound(TEXT("door_slam"),SoundAt,.28f);}
+    if(Invitation){
+        if(Crossed(2.92f))Tug(0);
+        if(Waiting){
+            if(FVector::Dist(Player->GetActorLocation(),Door->Mesh->Bounds.Origin)>182 ||
+                FVector::DotProduct(Player->Camera->GetForwardVector(),(Door->Mesh->Bounds.Origin-Player->Camera->GetComponentLocation()).GetSafeNormal())<.55f){
+                Shift.Clues.Add(TEXT("chain_attempt"));Record(TEXT("choice"),TEXT("203_stepped_away"));
+                EndResidentConversation();return;
+            }
+            if(Crossed(2.f))DemoSound(TEXT("metal_rattle"),SoundAt,.32f);
+            if(Crossed(.74f)){
+                Tug(11);DemoSound(TEXT("door_slam"),SoundAt,.65f);Record(TEXT("encounter"),TEXT("203_chain_caught"));
+                Shift.Clues.Add(TEXT("chain_caught"));
+            }
+            if(Crossed(.61f)){Tug(5);DemoSound(TEXT("metal_rattle"),SoundAt,.48f);}
+            if(Crossed(.39f))Tug(8);
+            if(Crossed(.22f)){Tug(0);Shift.Clues.Add(TEXT("chain_attempt"));}
+        }
     }
     if(Shift.Day==4 && Door->Id==TEXT("door_307")){
         for(float Beat:{3.05f,2.68f,2.05f}){

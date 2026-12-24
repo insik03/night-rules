@@ -16,7 +16,7 @@
 
 void ANRGameMode::DemoSound(const FString& Name,FVector At,float Volume)
 {
-    const FString Path=TEXT("/Game/Audio/")+Name+TEXT(".")+Name;
+    const FString Path=TEXT("/Game/Audio/")+Name+TEXT(".")+FPaths::GetCleanFilename(Name);
     if(auto* S=LoadObject<USoundBase>(nullptr,*Path))
         UGameplayStatics::PlaySoundAtLocation(this,S,At,FRotator::ZeroRotator,Volume,1.f,0.f,LocalAudioAttenuation);
 }
@@ -245,7 +245,7 @@ void ANRGameMode::DemoTest()
     auto Check=[&](bool OK,const TCHAR* Name){UE_LOG(LogTemp,Display,TEXT("NR_DEMO %s %s"),OK?TEXT("PASS"):TEXT("FAIL"),Name); if(!OK) ++Failures;};
     IntroComplete=true; IntroCallPending=false; Page.Empty(); Notice.Empty();
     ShowDocument(TEXT("first_call"));FinishComplaintDialogue();StopVoice();SubtitleLines.Reset();Notice.Empty();OpenComplaintLog();
-    SelectComplaintKey(EKeys::One);SelectComplaintKey(EKeys::One);TickComplaintLog(10);Escape();
+    if(!ReadRules){SelectComplaintKey(EKeys::Five);Escape();}SelectComplaintKey(EKeys::One);SelectComplaintKey(EKeys::One);TickComplaintLog(10);Escape();
     ANRProp *Fuse=nullptr,*Breaker=nullptr,*Ledger=nullptr,*Tag=nullptr,*PC=nullptr;
     for(auto* P:Props) { if(P->Id==TEXT("spare_fuse")) Fuse=P; if(P->Id==TEXT("breaker")) Breaker=P; if(P->Id==TEXT("service_ledger")) Ledger=P; if(P->Id==TEXT("lost_tag")) Tag=P; if(P->Id==TEXT("roster")) PC=P; }
     Check(Fuse && Breaker && Ledger && Tag && PC,TEXT("investigation props exist"));

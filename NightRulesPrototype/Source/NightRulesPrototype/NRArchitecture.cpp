@@ -161,7 +161,8 @@ void ANRGameMode::BuildArchitecture()
         Door(FString::Printf(TEXT("door_arch_shower_%d"),F),TEXT("샤워실"),FVector(SC,-200,Z),180);
         // Existing furniture only. Counters on far wall, away from entrances.
         const float CounterX=F==0?900:1350;
-        auto* Counter=Prop(TEXT("counter"),TEXT("주방 조리대"),FVector(CounterX,-840,Z),FVector(240,65,88));Counter->SetActorRotation(FRotator(0,180,0));
+        // FBX front points +Y in Unreal, toward the kitchen aisle.
+        Prop(TEXT("counter"),TEXT("주방 조리대"),FVector(CounterX,-840,Z),FVector(240,65,88));
         Prop(FString::Printf(TEXT("fridge_%d"),F),TEXT("냉장고 열기 / 닫기"),FVector(KEnd-55,-815,Z),FVector(1))->SetActorRotation(FRotator(0,180,0));
         for(float X:F==0?TArray<float>{760,1330}:TArray<float>{900,1700}) {
             auto* T=Prop(TEXT("dining"),TEXT("공용 식탁"),FVector(X,-550,Z),FVector(1));T->SetActorScale3D(FVector(4.f/3.f,4.f/3.f,1));

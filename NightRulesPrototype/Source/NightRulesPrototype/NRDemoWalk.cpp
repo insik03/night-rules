@@ -105,6 +105,9 @@ void ANRGameMode::DemoWalkTest()
         {
             const int32 Stage=S->GetIntegerField(TEXT("step")), Number=S->GetIntegerField(TEXT("key"));
             if(!ComplaintView || Page.IsEmpty()) { Fail(TEXT("complaint card is not open")); return; }
+            if(!ReadRules || RulesView){
+                Key(EKeys::Five,IE_Pressed);Key(EKeys::Five,IE_Released);return;
+            }
             if(Number<1 || Number>3) { Fail(TEXT("invalid complaint number key")); return; }
             if(Run->SentAt>=0) {
                 if(Now-Run->SentAt<.3f) return;

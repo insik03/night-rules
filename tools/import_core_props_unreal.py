@@ -14,6 +14,9 @@ for name in sorted(owned):
  t=unreal.AssetImportTask();t.filename=str(OUT/name);t.destination_path=DEST;t.automated=True;t.replace_existing=True;t.save=True
  if name.endswith('.fbx'):
   opt=unreal.FbxImportUI();opt.import_mesh=True;opt.import_as_skeletal=False;opt.import_materials=False;opt.import_textures=False;opt.import_animations=False
+  if name=='SM_CP_Flashlight.fbx':
+   # Commandlets have no StaticMeshEditorSubsystem. Compute on import.
+   opt.static_mesh_import_data.normal_import_method=unreal.FBXNormalImportMethod.FBXNIM_COMPUTE_NORMALS
   opt.static_mesh_import_data.combine_meshes=True;opt.static_mesh_import_data.auto_generate_collision=False;t.options=opt
  tasks.append(t)
 tools.import_asset_tasks(tasks)
@@ -23,6 +26,10 @@ materials={}
 for item in items:
  mesh=unreal.load_asset(DEST+'/'+item['mesh'])
  if not mesh:raise RuntimeError('Missing mesh '+item['mesh'])
+ if item['id']=='I01':
+  size=mesh.get_bounds().box_extent*2
+  unreal.log('FLASH_SIZE_CM '+str(size))
+  assert abs(size.x-25)<.1 and abs(size.y-7.5)<.1 and abs(size.z-7.5)<.1
  for entry in item['materials']:
   if item['id']=='B01':
    # Tiny Meshy UV islands bleed across faces in coarse streamed mips. All door

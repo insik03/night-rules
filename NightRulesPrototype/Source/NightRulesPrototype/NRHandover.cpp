@@ -1,5 +1,7 @@
 #include "NRHandover.h"
 #include "NRGame.h"
+#include "NRVisit.h"
+#include "Components/StaticMeshComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Serialization/MemoryReader.h"
 #include "Serialization/MemoryWriter.h"
@@ -75,6 +77,8 @@ bool Write(ANRGameMode& G){
     FRecord Data;Data.Serial=Previous.Serial+1;
     Data.Shift=G.Shift;Data.Log=G.ComplaintLog;Data.Evidence=G.Evidence;Data.Collected=G.Collected;
     for(const auto& Id:G.Evidence)if(const FString* Value=G.Documents.Find(Id))Data.Journal.Add(Id,*Value);
+    // Keep the original binary layout. This private entry never joins the player's documents.
+    Data.Journal.Add(TEXT("__run_id"),G.PlayRun);
     Data.Carts=G.Player->Cartridges;Data.UV=G.Player->UVRemaining;Data.Elapsed=G.Elapsed;Data.Ink=G.RuleInk;
     Data.ReadRules=G.ReadRules;Data.Red=G.Red;Data.Entered=G.RoomEntered;Data.Witnessed=G.Witnessed;Data.RoundFiled=G.RoundFiled;
     TArray<uint8> Bytes;FMemoryWriter Writer(Bytes,true);
@@ -88,6 +92,8 @@ bool Write(ANRGameMode& G){
 void Test(ANRGameMode* G){
     bool OK=true;
     if(const int32 Day=TestDay()){
+        const bool Video=FParse::Param(FCommandLine::Get(),TEXT("NRSaveCCTV"));
+        const bool Turned=!Video && FParse::Param(FCommandLine::Get(),TEXT("NRSaveTurnNote"));
         auto Act=[&](const TCHAR* Id,int Floor=-1){
             G->Page.Empty();
             for(auto* P:G->Props)if(P->Id==Id && (Floor<0 || FMath::Abs(P->GetActorLocation().Z-320*Floor)<110)){
@@ -96,33 +102,119 @@ void Test(ANRGameMode* G){
             }
             OK=false;
         };
+        const FKey EntryKey=Video?EKeys::Three:Turned?EKeys::Two:EKeys::One;
+        const FString EntryText=Video?TEXT("확인 불가"):Turned?TEXT("내 목소리가 들림"):TEXT("의자 끄는 소리");
         if(Day==1){
+            G->FirstCall=8;G->Elapsed=8;G->IntroComplete=true;G->IntroCallPending=false;
+            G->PhoneStage=G->AnsweredStage=1;
+            G->ShowDocument(TEXT("first_call"));G->FinishComplaintDialogue();
+            G->StopVoice();G->SubtitleLines.Reset();G->Notice.Empty();G->Page.Empty();
+            G->OpenComplaintLog();G->SelectComplaintKey(EKeys::Five);G->Escape();
+            G->SelectComplaintKey(EntryKey);G->SelectComplaintKey(EntryKey);G->TickComplaintLog(10);
+            OK=OK && G->FirstComplaintWritten();
+            G->Evidence.Add(TEXT("manager_call"));G->SelectComplaintKey(EKeys::Four);
+            G->SelectComplaintKey(EntryKey);G->CloseComplaintLog();G->Page.Empty();
+            if(Video){
+                G->Evidence.Add(TEXT("second_call"));
+                G->ShowDocument(TEXT("resident_203_safe"));
+                G->StopVoice();G->SubtitleLines.Reset();G->Notice.Empty();
+            }
             G->FinaleConfirm=0;G->Evidence.Add(TEXT("final_call"));G->EndDemo();
         }else{
             OK=G->Shift.Day==Day && G->Evidence.Contains(TEXT("final_call")) && !G->Page.IsEmpty();
+            OK=OK && G->Shift.Has(TEXT("meal_note"))==Video;
+            const FString Reply=G->ComplaintLog.Reports.FindRef(TEXT("resident_203_safe"));
+            const bool Match=Video ? Reply.Contains(TEXT("전화요?")) && Reply==G->Documents.FindRef(TEXT("resident_203_safe_second_call")) : Reply.IsEmpty();
+            UE_LOG(LogTemp,Display,TEXT("NR_REPLY_SAVED day=%d heard=%d match=%d"),Day,Video,Match);
+            OK=OK && Match;
+            if(Day>=3){
+                OK=OK && G->Shift.Has(TEXT("knock_pact"))==Video;
+                const bool EchoOK=G->Shift.Has(TEXT("pipe_upper"))==Turned && G->Shift.Has(TEXT("pipe_reply"))==Turned &&
+                    G->Shift.Notes.Contains(TEXT("3층 복도  CAM 06"))==Turned;
+                UE_LOG(LogTemp,Display,TEXT("NR_PIPE_SAVED day=%d heard=%d match=%d"),Day,Turned,EchoOK);
+                OK=OK && EchoOK;
+            }
+            if(Day>=4){
+                const bool Preserved=G->Shift.Has(TEXT("overlap"))==Video &&
+                    G->Shift.Has(TEXT("cam06_return"))==Video && G->Shift.Has(TEXT("note"))!=Video &&
+                    G->Shift.Has(TEXT("return_cut"))!=Video;
+                UE_LOG(LogTemp,Display,TEXT("NR_RETURN_SAVED day=%d video=%d match=%d"),Day,Video,Preserved);
+                const bool Front=G->Evidence.Contains(TEXT("doyun_front"));
+                const bool Back=G->Evidence.Contains(TEXT("doyun_reverse"));
+                const bool NoteOK=(Front==!Video) && (Back==Turned);
+                UE_LOG(LogTemp,Display,TEXT("NR_NOTE_SAVED day=%d front=%d back=%d match=%d"),Day,Front,Back,NoteOK);
+                OK=OK && Preserved && NoteOK;
+            }
             Act(TEXT("phone"));
             if(Day==2){
                 Act(TEXT("door_arch_shower_1"));Act(TEXT("counter"),1);Act(TEXT("door_203"));
+                if(Video)NRVisit::Talk(*G);
                 Act(TEXT("door_209"));Act(TEXT("shift_packet"));Act(TEXT("recent_washer"));Act(TEXT("counter"),1);
+                if(Turned){
+                    const FVector Home=G->Player->GetActorLocation();
+                    G->EndResidentConversation();G->Page.Empty();G->Notice.Empty();G->SubtitleLines.Reset();
+                    for(const TCHAR* Key:{TEXT("door_arch_shower_2"),TEXT("door_203")}){
+                        for(auto* Door:G->Props)if(Door->Id==Key){
+                            G->Player->SetActorLocation(Door->Mesh->Bounds.Origin+FVector(-17,Door->Id==TEXT("door_203")?-103:103,-14));
+                            G->Player->Focus=Door;
+                            for(int I=0;I<60;++I)G->TickShift(.05f);
+                            G->Player->Focus=nullptr;G->Notice.Empty();G->SubtitleLines.Reset();
+                            break;
+                        }
+                    }
+                    G->Player->SetActorLocation(Home);
+                    OK=OK && G->Shift.Has(TEXT("pipe_reply"));
+                }
             }else if(Day==3){
                 OK=OK && G->Shift.Has(TEXT("repair"));
-                Act(TEXT("door_105"));Act(TEXT("final_port"));Act(TEXT("final_note"));Act(TEXT("final_key"));Act(TEXT("final_box"));
+                Act(TEXT("door_105"));Act(TEXT("final_port"));
+                if(Video){
+                    G->EndResidentConversation();
+                    Act(TEXT("cctv"));G->SelectCCTV(5);
+                    for(int I=0;I<155;++I)G->TickEvent(.05f);
+                    G->SelectCCTV(0);
+                    for(int I=0;I<80;++I)G->TickEvent(.05f);
+                    G->Escape();
+                }else{
+                    Act(TEXT("cctv_power"));Act(TEXT("final_note"));
+                    OK=OK && G->Evidence.Contains(TEXT("doyun_front")) && !G->Evidence.Contains(TEXT("doyun_reverse"));
+                    if(Turned)G->Player->Interact();
+                    OK=OK && G->Evidence.Contains(TEXT("doyun_reverse"))==Turned;
+                    G->Escape();
+                }
+                Act(TEXT("final_key"));Act(TEXT("final_box"));
             }else if(Day==4){
                 OK=OK && G->Shift.Has(TEXT("key")) && G->Shift.Has(TEXT("box"));
                 Act(TEXT("counter"),2);Act(TEXT("door_310"));Act(TEXT("shift_receipt"));
                 Act(TEXT("door_arch_kitchen_2"));Act(TEXT("door_arch_kitchen_2"));Act(TEXT("final_tools"));Act(TEXT("final_seal"));
             }else{
                 OK=OK && G->Finale.MinseoRescued && G->Finale.KeyHeld && G->Finale.BoxUnlocked && !G->Finale.Sealed;
+                Act(TEXT("complaint_log"));
+                OK=OK && G->Page.Contains(EntryText) && G->Page.Contains(TEXT("02:13")) &&
+                    G->Page.Contains(Video?TEXT("그려져 있다"):Turned?TEXT("나사 자국"):TEXT("문패 번호"));
                 Act(TEXT("door_105"));Act(TEXT("door_204"));Act(TEXT("door_301"));
                 G->Player->SetActorLocation(FVector(-400,-135,730));Act(TEXT("door_arch_escape_2"));Act(TEXT("door_arch_escape_2"));G->Page.Empty();
                 for(int32 I=0;I<300 && G->Finale.Evacuating;++I)G->Tick(.5f);
                 G->Player->SetActorLocation(FVector(-650,-135,730));Act(TEXT("final_depart"));
                 for(int32 I=0;I<180 && !G->Finished;++I)G->Tick(.5f);
+                OK=OK && G->Page.Contains(EntryText) && G->Page.Contains(TEXT("밖에 나왔어요."));
                 OK=OK && G->Finished && G->EvacuatedCount()==15 && G->Finale.Outcome==TEXT("TRUE");
             }
             if(Day<5){Act(TEXT("roster"));G->ConfirmFinale();}
         }
         FRecord Data;OK=OK && G->Finished && Latest(Data)!=INDEX_NONE && Data.Shift.Day==FMath::Min(Day,4);
+        OK=OK && Data.Log.Plan==(Video?3:Turned?2:1) && Data.Log.Rows.ContainsByPredicate([&](const auto& Row){
+            return Row.Written && Row.Source==TEXT("first_call") && Row.Content==EntryText &&
+                Row.Room.StartsWith(Video?TEXT("모름"):Turned?TEXT("202호"):TEXT("203호"));
+        });
+        OK=OK && Data.Log.Reports.FindRef(TEXT("resident_203_safe")).Contains(TEXT("전화요?"))==Video;
+        OK=OK && Data.Journal.FindRef(TEXT("__run_id"))==G->PlayRun && !G->Documents.Contains(TEXT("__run_id"));
+        if(Day>=3){
+            OK=OK && Data.Journal.Contains(TEXT("doyun_front"))==!Video &&
+                Data.Journal.Contains(TEXT("doyun_reverse"))==Turned;
+            if(!Video)OK=OK && Data.Journal.FindRef(TEXT("doyun_front")).Contains(TEXT("내가 받았다."));
+            if(Turned)OK=OK && Data.Journal.FindRef(TEXT("doyun_reverse")).Contains(TEXT("문을 닫고 다시 걸어"));
+        }
         UE_LOG(LogTemp,Display,TEXT("NR_RESUME day=%d restored=%d outcome=%s evac=%d"),Day,G->Shift.Day,*G->Finale.Outcome,G->EvacuatedCount());
     }else if(FParse::Param(FCommandLine::Get(),TEXT("NRSaveWrite"))){
         G->Shift.Day=3;G->Shift.Notes=TEXT("민서의 연락");G->Shift.Clues.Add(TEXT("repair"));
@@ -182,6 +274,8 @@ void Resume(ANRGameMode& G){
     if(Latest(Data)==INDEX_NONE){G.Page=TEXT("인계 기록을 불러오지 못했습니다. [Esc] 첫날부터 시작");return;}
     G.Shift=MoveTemp(Data.Shift);G.ComplaintLog=MoveTemp(Data.Log);
     G.Evidence=MoveTemp(Data.Evidence);G.Collected=MoveTemp(Data.Collected);
+    FString Run;
+    if(Data.Journal.RemoveAndCopyValue(TEXT("__run_id"),Run) && Run.Len()==32)G.PlayRun=Run;
     G.Documents.Append(Data.Journal);
     G.Player->Cartridges=Data.Carts;G.Player->UVRemaining=Data.UV;G.Elapsed=Data.Elapsed;G.RuleInk=Data.Ink;
     G.ReadRules=Data.ReadRules;G.Red=Data.Red;G.RoomEntered=Data.Entered;G.Witnessed=Data.Witnessed;G.RoundFiled=Data.RoundFiled;

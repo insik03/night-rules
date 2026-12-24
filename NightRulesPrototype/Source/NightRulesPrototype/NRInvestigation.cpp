@@ -83,7 +83,7 @@ void ANRPlayer::TickCCTVBody(float D)
     const float Forward=FVector::DotProduct(Velocity,GetActorForwardVector());
     const float Side=FVector::DotProduct(Velocity,GetActorRightVector());
     const float Yaw=Speed>5?FMath::Clamp(FMath::RadiansToDegrees(FMath::Atan2(Side,FMath::Abs(Forward))),-75.f,75.f):0;
-    PlayerVisual->SetRelativeRotation(FMath::RInterpTo(PlayerVisual->GetRelativeRotation(),FRotator(0,-90+Yaw,0),D,10.f));
+    PlayerVisual->SetRelativeRotation(FMath::RInterpTo(PlayerVisual->GetRelativeRotation(),FRotator(0,-90+Yaw+RecorderYaw,0),D,10.f));
     if(auto* Anim=PlayerVisual->GetSingleNodeInstance()) {
         Anim->SetBlendSpacePosition(FVector(Speed,BodyCrouch,0));
         Anim->SetPlayRate(Forward< -5?-1.f:1.f);
@@ -156,10 +156,50 @@ void ANRGameMode::SetupInvestigation()
         Print->Mesh->SetVisibility(false);
         Print->AttachToActor(P,FAttachmentTransformRules::KeepWorldTransform);
     }
+    // Old paint line on the solid inner face at X=-494. Reuse the real west leaf
+    // as a brief reflection only. No replacement opening or invisible passage.
+    ANRProp* Leaf=nullptr;
+    for(auto* P:Props)if(P->Id==TEXT("door_arch_escape_1")){Leaf=P;break;}
+    if(Leaf){
+        auto* OldLeaf=Prop(TEXT("west_echo"),TEXT(""),FVector::ZeroVector,FVector(1));
+        OldLeaf->Mesh->SetStaticMesh(Leaf->Mesh->GetStaticMesh());OldLeaf->Mesh->EmptyOverrideMaterials();
+        OldLeaf->SetActorRotation(Leaf->GetActorRotation());OldLeaf->SetActorScale3D(Leaf->GetActorScale3D());
+        const FBox B=OldLeaf->Mesh->Bounds.GetBox();
+        OldLeaf->AddActorWorldOffset(FVector(-493.7-B.Min.X,101-B.GetCenter().Y,320.2-B.Min.Z));
+        OldLeaf->Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);OldLeaf->Mesh->SetCastShadow(false);
+        OldLeaf->SetActorHiddenInGame(true);West.Image=OldLeaf;
+    }
+    const FLinearColor Faded(.17f,.13f,.085f),Dye(.22f,.66f,.58f);
+    for(float Y:{57.5f,144.5f})West.Marks.Add(Metal(FVector(-493.45,Y,422.75),FVector(.24,1.4,205.5),Faded));
+    West.Marks.Add(Metal(FVector(-493.45,101,525.5),FVector(.24,88.4,1.4),Faded));
+    auto* Plate=Metal(FVector(-493,57.5,425),FVector(.8,6,19),Steel);
+    Plate->Id=TEXT("west_jamb");Plate->Caption=TEXT("벽에 남은 쇠붙이");
+    Plate->Mesh->SetCollisionResponseToAllChannels(ECR_Ignore);
+    Plate->Mesh->SetCollisionResponseToChannel(ECC_Visibility,ECR_Block);
+    West.Jamb=Plate;
+    West.Arrow.Add(Metal(FVector(-493.25,23,448),FVector(.24,30,1.8),Dye));
+    for(int Sign:{-1,1})West.Arrow.Add(Metal(FVector(-493.25,34,448+Sign*3.3),FVector(.24,11,1.8),Dye,FRotator(0,0,Sign*39)));
+    TickWest(0);
     // Place the second-floor corridor camera before 202/203 so the player's first investigation is visible.
     CCTVCameras[3]->SetWorldLocation(FVector(420,-185,560));
     CCTVCameras[3]->SetWorldRotation(FRotator(-15,8,0));
 }
+void ANRGameMode::TickWest(float D)
+{
+    auto* Plate=West.Jamb.Get();if(!Plate)return;
+    const bool Active=Shift.Day==2 && Shift.Has(TEXT("2")) && !Finale.Active && !Finished && !Dead;
+    if(!Active)West.Echo=0;
+    if(!Paused && Page.IsEmpty())West.Echo=FMath::Max(0.f,West.Echo-D);
+    const bool Image=West.Echo>0 && West.Echo<.94f;
+    if(auto* Skin=West.Image.Get())Skin->SetActorHiddenInGame(!Image);
+    if(Plate->IsHidden()==Active){
+        Plate->SetActorHiddenInGame(!Active);
+        Plate->Mesh->SetCollisionEnabled(Active?ECollisionEnabled::QueryOnly:ECollisionEnabled::NoCollision);
+        for(auto& Mark:West.Marks)if(Mark.IsValid())Mark->SetActorHiddenInGame(!Active);
+    }
+    for(auto& Stroke:West.Arrow)if(auto* M=Stroke.Get())M->SetActorHiddenInGame(!Active || Image || !UVVisible(M));
+}
+
 bool ANRGameMode::UVVisible(ANRProp* Mark,AActor* Surface) const
 {
     if(!Mark || !Player || !Player->CanMove() || !Player->UV || !Player->LightOn || Player->UVRemaining<=0) return false;
@@ -198,6 +238,13 @@ bool ANRGameMode::ReadUVClue()
     if(Key==TEXT("uv_shower")){
         Evidence.Add(Key);Documents.Add(Key,TEXT("3층 샤워실  /  문틀 옆, 복도 쪽. UV 조사 기록."));
         Record(TEXT("evidence"),Key);Message(TEXT("조사 위치를 기록했다.  [J]"),2.f,TEXT("기록"));return true;
+    }
+    if(Key==TEXT("uv_hand") && (Shift.Day!=1 || Finale.Active)){
+        if(Shift.Day==2 && Shift.Has(TEXT("2")) && !Shift.Has(TEXT("west_scan"))){
+            Shift.Clues.Add(TEXT("west_scan"));Shift.Notes+=TEXT("2층 서쪽 점검구  /  UV 조사 위치\n");
+            Record(TEXT("evidence"),TEXT("west_scan"));CheckWestRoute();
+        }
+        Message(TEXT("조사 위치를 기록했다.  [J]"),2.f,TEXT("기록"));return true;
     }
     if(Key==TEXT("uv_hand")) UseDemo(Cast<ANRProp>(UVHandMarker->GetAttachParentActor()));
     ShowDocument(Key);

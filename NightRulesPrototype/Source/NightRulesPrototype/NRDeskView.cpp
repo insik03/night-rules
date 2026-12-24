@@ -50,7 +50,7 @@ void ANRGameMode::DrawLedgerPages()
             LedgerSheet[I]=SNew(SBox).WidthOverride(340).HeightOverride(544)
             [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FLinearColor::White).Padding(0)
              [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly).HAlign(HAlign_Left).VAlign(VAlign_Top)
-              [SAssignNew(LedgerText[I],STextBlock).Font(FSlateFontInfo(FPaths::ProjectContentDir()/TEXT("Fonts/NanumBrushScript-Regular.ttf"),I?21:24))
+              [SAssignNew(LedgerText[I],STextBlock).Font(FSlateFontInfo(FPaths::ProjectContentDir()/TEXT("Fonts/NanumMyeongjo-Bold.ttf"),I?17:18))
                .ColorAndOpacity(FLinearColor::Black).WrapTextAt(340).LineHeightPercentage(I?1.f:1.12f)]]];
             auto* Sheet=NewObject<UStaticMeshComponent>(Log,I?TEXT("PageRight"):TEXT("PageLeft")); Log->AddInstanceComponent(Sheet); Sheet->SetupAttachment(Log->Mesh);
             Sheet->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Plane.Plane"))); Sheet->SetCollisionEnabled(ECollisionEnabled::NoCollision); Sheet->SetCastShadow(false); Sheet->RegisterComponent();
@@ -71,9 +71,69 @@ void ANRGameMode::DrawLedgerPages()
     }
 }
 
+// Only three small print surfaces. Refresh on a second frame for the initial render-target allocation.
+void ANRGameMode::DrawShiftPapers()
+{
+    if(ShiftPrintPass>=2 || !LedgerRenderer)return;
+    auto* Paper=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/PrototypeAssets/StoryProps/M_StoryPaper.M_StoryPaper"));
+    auto* Plane=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Plane.Plane"));
+    if(!Paper || !Plane)return;
+    for(auto* P:FinaleProps){
+        const bool Note=P->Id==TEXT("final_note"), Bag=P->Id==TEXT("shift_packet");
+        if(!Note && !Bag && P->Id!=TEXT("shift_receipt"))continue;
+        // Use the same five handwritten lines at the desk and in the reader.
+        TArray<FString> Lines;
+        FString Body;
+        if(Note){
+            Documents.FindRef(TEXT("doyun_front")).ParseIntoArrayLines(Lines,true);
+            if(Lines.Num()!=5)continue;
+            Body=Lines[1]+TEXT("\n")+Lines[2]+TEXT("\n")+Lines[3];
+        }
+        const FBox B=P->Mesh->Bounds.GetBox();
+        const int32 W=FMath::RoundToInt(B.GetSize().X*14),H=FMath::RoundToInt(B.GetSize().Y*14);
+        auto* Face=FindObject<UStaticMeshComponent>(P,TEXT("ShiftPrint"));
+        UTextureRenderTarget2D* Target=nullptr;
+        if(!Face){
+            Face=NewObject<UStaticMeshComponent>(P,TEXT("ShiftPrint"));P->AddInstanceComponent(Face);
+            Face->SetStaticMesh(Plane);Face->SetCollisionEnabled(ECollisionEnabled::NoCollision);Face->SetCastShadow(false);
+            Face->RegisterComponent();
+            Face->SetWorldLocationAndRotation(FVector(B.GetCenter().X,B.GetCenter().Y,B.Max.Z+.04),FRotator(0,180,0));
+            Face->SetWorldScale3D(FVector(B.GetSize().X/100,B.GetSize().Y/100,1));
+            Face->AttachToComponent(P->Mesh,FAttachmentTransformRules::KeepWorldTransform);
+            Target=NewObject<UTextureRenderTarget2D>(P);Target->ClearColor=FLinearColor::White;
+            Target->InitCustomFormat(W*2,H*2,PF_B8G8R8A8,false);
+            auto* Mat=UMaterialInstanceDynamic::Create(Paper,Face);Mat->SetTextureParameterValue(TEXT("Feed"),Target);Face->SetMaterial(0,Mat);
+        }else if(auto* Mat=Cast<UMaterialInstanceDynamic>(Face->GetMaterial(0))){
+            Target=Cast<UTextureRenderTarget2D>(Mat->K2_GetTextureParameterValue(TEXT("Feed")));
+        }
+        if(!Target)continue;
+        const FLinearColor Base=Bag?FLinearColor(.58f,.36f,.16f):Note?FLinearColor(.92f,.85f,.64f):FLinearColor(.83f,.85f,.80f);
+        const auto* Fill=FCoreStyle::Get().GetBrush("WhiteBrush");
+        const FString Fonts=FPaths::ProjectContentDir()/TEXT("Fonts");
+        auto Line=[&](const TCHAR* Text,int Size,FLinearColor Color,bool Hand=false){
+            return SNew(STextBlock).Text(FText::FromString(Text)).ColorAndOpacity(Color)
+                .Font(FSlateFontInfo(Fonts/(Hand?TEXT("NanumBrushScript-Regular.ttf"):TEXT("NanumMyeongjo-Bold.ttf")),Size));
+        };
+        const FLinearColor Ink(.025f,.035f,.054f),Stamp(.32f,.045f,.022f);
+        auto Widget=SNew(SBorder).BorderImage(Fill).BorderBackgroundColor(Base).Padding(14)
+        [SNew(SVerticalBox)
+            +SVerticalBox::Slot().AutoHeight()
+            [Line(Bag?TEXT("수전 패킹"):Note?*Lines[0]:TEXT("화재 복구 공사 내역서"),Bag?21:19,Ink,Note)]
+            +SVerticalBox::Slot().AutoHeight().Padding(0,7)
+            [SNew(SBox).HeightOverride(2)[SNew(SImage).Image(Fill).ColorAndOpacity(Ink)]]
+            +SVerticalBox::Slot().FillHeight(1)
+            [Line(Bag?TEXT("2층 주방  /  교체용\n옥상 먼저 잠글 것"):Note?*Body:TEXT("화재일     2015. 03. 14\n\n3층 복도     도배 및 장판\n307호        유류품 정리\n                인계처 없음\n\n비상문       기존 봉인 재사용"),Bag?16:Note?23:13,Ink,Bag||Note)]
+            +SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)
+            [Line(Bag?TEXT("설비반"):Note?*Lines[4]:TEXT("현장 보관용"),Note?26:14,Note?Ink:Stamp,Note)]];
+        LedgerRenderer->DrawWidget(Target,Widget,2.f,FVector2D(W*2,H*2),0.f);
+    }
+    ++ShiftPrintPass;
+}
+
 void ANRGameMode::TickDeskView()
 {
     DrawLedgerPages();
+    DrawShiftPapers();
     const int32 Want=Paused || Dead || Finished || ExecutionActive || Page.IsEmpty()?0:CCTVView?1:ComplaintView?2:0;
     if(Want==DeskView) return;
     auto* PC=Player->GetController<APlayerController>(); if(!PC) return;
@@ -133,7 +193,10 @@ TSharedRef<SWidget> ANRGameMode::BuildDeskOverlay()
     auto Font=[](const TCHAR* Weight,int32 Size){return FCoreStyle::GetDefaultFontStyle(Weight,Size);};
     auto OSD=[](int32 Size){auto F=FCoreStyle::GetDefaultFontStyle("Bold",Size);F.OutlineSettings.OutlineSize=2;F.OutlineSettings.OutlineColor=FLinearColor(0,0,0,.85f);return F;};
     auto White=FCoreStyle::Get().GetBrush("WhiteBrush");
-    auto Status=[this]{return FText::FromString(MonitorOff?FString(TEXT("NO SIGNAL")):ReplayIndex>=0?TEXT("▶ PLAY  ")+ShiftClock(ReplayTime,true):ReportFiled && !CCTVReset?TEXT("■ STOP  ")+ShiftClock(CCTVStoppedAt,true):TEXT("● REC  ")+ShiftClock(Elapsed,true));};
+    auto Status=[this]{
+        if(!MonitorOff && ReplayIndex<0 && (NightEvent.Kind==7 || NightEvent.Kind==8))
+            return FText::FromString(NightEvent.Kind==7 && NightEvent.Time<3.85f?TEXT("● REC  03:14:00"):TEXT("● REC  03:14:07"));
+        return FText::FromString(MonitorOff?FString(TEXT("NO SIGNAL")):ReplayIndex>=0?TEXT("▶ PLAY  ")+ShiftClock(ReplayTime,true):ReportFiled && !CCTVReset?TEXT("■ STOP  ")+ShiftClock(CCTVStoppedAt,true):TEXT("● REC  ")+ShiftClock(Elapsed,true));};
     auto Feed=[this](int32 Channel){return SNew(SImage).Image_Lambda([this,Channel]{return &CCTVBrushes[Channel<0?CCTVSelected:Channel];}).Visibility_Lambda([this]{return MonitorOff?EVisibility::Hidden:EVisibility::HitTestInvisible;});};
     auto Step=[this,OSD,Ink](const TCHAR* Glyph,int32 Direction)
     {

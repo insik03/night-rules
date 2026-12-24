@@ -50,12 +50,29 @@ void ANRGameMode::ComplaintLogTest()
     Check(!ReportFiled && !Evidence.Contains(TEXT("night_report")),TEXT("PC cannot replace mandatory first writing"));
     if(Log) Use(Log); else OpenComplaintLog();
     Check(Page.Contains(TEXT("__:__ / ___호 / ______")) && ComplaintView,TEXT("E opens enlarged notebook with blanks and choices"));
+    SelectComplaintKey(EKeys::Five);
+    Check(RulesView && ComplaintView && ReadRules && Evidence.Contains(TEXT("rules")),TEXT("consult real rule board from receipt"));
+    SelectComplaintKey(EKeys::Three);
+    Check(!ComplaintStep && ComplaintWriting==INDEX_NONE,TEXT("board blocks accidental writing"));
+    Escape();Check(ComplaintView && !RulesView && ComplaintEditing==0,TEXT("Esc restores blank at current step"));
     SelectComplaintKey(EKeys::Two);
     Check(ComplaintStep==1 && !FirstComplaintWritten(),TEXT("room choice alone does not finish line"));
+    SelectComplaintKey(EKeys::Five);SelectComplaintKey(EKeys::Five);
+    Check(ComplaintStep==1 && ComplaintView && !RulesView && ComplaintLog.Rows[0].Room.StartsWith(TEXT("202")),TEXT("rule lookup preserves selected room"));
     SelectComplaintKey(EKeys::Three); TickComplaintLog(.05f);
     Check(ComplaintWriting!=INDEX_NONE && ComplaintLog.Rows[0].InkChars==1 && !FirstComplaintWritten(),TEXT("ink reveals one character per 0.05 seconds"));
     TickComplaintLog(10);
     Check(FirstComplaintWritten() && Evidence.Contains(TEXT("complaint_choice_first_call_room_2")) && Evidence.Contains(TEXT("complaint_choice_first_call_content_3")),TEXT("any room and content choice completes without truth grading"));
+    Check(Evidence.Contains(TEXT("receipt_recheck")),TEXT("noise source as caller flags later contact"));
+    {
+        const auto Before=Evidence;
+        ComplaintLog.Plan=2;
+        Evidence.Add(TEXT("sealed_panel"));Evidence.Add(TEXT("log_recording_reviewed"));
+        Check(!InvestigationPlanComplete(),TEXT("unmatched caller needs a resident even on equipment route"));
+        Evidence.Add(TEXT("resident_203_safe"));
+        Check(InvestigationPlanComplete(),TEXT("203 response clears outstanding identity check"));
+        Evidence=Before;ComplaintLog.Plan=0;
+    }
     const FString Chosen=ComplaintLog.Rows[0].Room;
     Check(!ComplaintPlanning && !Page.Contains(TEXT("[4]")) && !Page.Contains(TEXT("105호와 203호")),TEXT("first receipt does not reveal manager investigation options"));
     SelectComplaintKey(EKeys::Four);SelectInvestigationPlan(1);
@@ -126,7 +143,7 @@ void ANRGameMode::InvestigationPlanTest()
     if(!PC || !Monitor){FPlatformMisc::RequestExitWithStatus(false,1);return;}
     // Establish a real completed receipt through the same notebook controls.
     ShowDocument(TEXT("first_call"));FinishComplaintDialogue();Clear();OpenComplaintLog();
-    SelectComplaintKey(EKeys::One);SelectComplaintKey(EKeys::One);TickComplaintLog(10);
+    if(!ReadRules){SelectComplaintKey(EKeys::Five);Escape();}SelectComplaintKey(EKeys::One);SelectComplaintKey(EKeys::One);TickComplaintLog(10);
     SelectComplaintKey(EKeys::Two);Check(ComplaintLog.Plan==0,TEXT("planning is unavailable before manager call"));Escape();
     RecordTimer=0;TickDisplays(.51f);RecordTimer=0;TickDisplays(.51f);
     Use(Monitor);ReplayCCTV(0);
@@ -174,7 +191,7 @@ void ANRGameMode::InvestigationPlanTest()
     for(bool Entered:{false,true}) for(int32 Plan:{1,2,3}) {
         Checkpoint=FreshCheckpoint;ComplaintCheckpoint=FreshComplaint;FinaleCheckpoint=FreshFinale;RestoreCheckpoint();
         FirstCall=8;Tick(8);Use(Find(TEXT("phone")));Listen();
-        OpenComplaintLog();SelectComplaintKey(EKeys::One);SelectComplaintKey(EKeys::One);TickComplaintLog(10);Escape();
+        OpenComplaintLog();if(!ReadRules){SelectComplaintKey(EKeys::Five);Escape();}SelectComplaintKey(EKeys::One);SelectComplaintKey(EKeys::One);TickComplaintLog(10);Escape();
         Check(FirstComplaintWritten() && ComplaintLog.Plan==0,TEXT("route fixture writes receipt before manager planning"));
         // Record genuine pre-report CCTV frames for the later rewind.
         RecordTimer=0;TickDisplays(.51f);RecordTimer=0;TickDisplays(.51f);

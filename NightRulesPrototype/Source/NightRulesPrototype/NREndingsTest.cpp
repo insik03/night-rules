@@ -40,7 +40,27 @@ void ANRGameMode::FinaleTest()
         Check(History==1 || SubtitleLines[0].Speaker==TEXT("나 · 독백"),TEXT("unheard RED starts with inner monologue"));
     }
     Evidence.Remove(TEXT("final_call"));Evidence.Remove(TEXT("final_call_ignored"));Reset();
+    // Dialogue-only fixtures. The physical route checks below still use actual interactions.
+    for(int32 Variant=0;Variant<6;++Variant){
+        Reset();
+        Shift.Clues.Add(TEXT("knock_pact"));
+        Finale.ReportSubmitted=Variant==1 || Variant==3;
+        Finale.MinseoRescued=Variant>=2;
+        Finale.MinseoEvacuated=Variant>=4;
+        FinishFinale(Variant==5?TEXT("TRUE"):TEXT("BLACK"));
+        TickFinale(1.1f);
+        const FString Lines=Transcript();
+        Check(Lines.Contains(TEXT("열쇠 소리도"))==(Variant<2),TEXT("only unresolved pact gets a message from inside"));
+        Check(Lines.Contains(TEXT("급여"))==Finale.ReportSubmitted,TEXT("stairs do not imply a wage settlement"));
+        Check(Lines.Contains(TEXT("밖에서 칠게요"))==(Variant==5),TEXT("pact returns from outside after evacuation"));
+        Check(SubtitleLines.ContainsByPredicate([](const FSubtitleLine& L){
+            return L.Text.Contains(TEXT("서윤아")) && L.Speaker==TEXT("계단 아래 · 정숙");
+        })==(Variant==5),TEXT("Jeongsuk calls Seoyun in the pact ending"));
+    }
+    Shift.Clues.Remove(TEXT("knock_pact"));Reset();
     auto Card=[&](const TCHAR* Outcome){
+        auto& Entry=ComplaintLog.Rows.AddDefaulted_GetRef();
+        Entry.Source=TEXT("first_call");Entry.Room=TEXT("203호");Entry.Content=TEXT("의자 끄는 소리");Entry.Written=true;Entry.Time=TEXT("02:13");
         bool Reviewed=false;
         for(int32 I=0;I<180 && !Finished;++I) {
             Tick(.5f);
@@ -50,6 +70,10 @@ void ANRGameMode::FinaleTest()
                 if(Finale.Outcome==TEXT("RED")) Check(SubtitleLines.Last().Speaker==TEXT("나 · 목소리"),TEXT("RED player's spoken line has player's label"));
             }
         }
+        Check(Page.Contains(TEXT("02:13   203호   의자 끄는 소리")) &&
+              Page.Contains(Finale.Outcome==TEXT("RED")?TEXT("같은 시각"):Finale.Outcome==TEXT("TRUE")?TEXT("밖에 나왔어요."):TEXT("도장이 번졌다")),
+              TEXT("first handwritten receipt returns with outcome-specific last line"));
+        ComplaintLog.Rows.Pop();
         Check(Finished && Page.Contains(Outcome) && !Page.Contains(TEXT("방침")),TEXT("ending card completes without DAY1 investigation plan"));
     };
     Evidence.Add(TEXT("202_avoided"));Evidence.Add(TEXT("final_call_ignored"));Reset();
@@ -57,16 +81,49 @@ void ANRGameMode::FinaleTest()
     Check(Documents.Contains(TEXT("final_ending_TRUE")) && Documents.Contains(TEXT("final_ending_RED")) && Documents.Contains(TEXT("final_ending_BLACK")),TEXT("packaged final-night story data loaded"));
     for(const TCHAR* Id:{TEXT("final_phone"),TEXT("final_note")}){auto* P=FindEnd(this,Id);Check(P && P->Mesh->Bounds.GetBox().Min.Z>700 && P->Mesh->Bounds.GetBox().Min.Z<740,TEXT("phone and note rest on desktop rather than high shelf"));}
     Act(TEXT("phone"));Check(Finale.Contacted && Finale.Outcome.IsEmpty(),TEXT("answering a call is not RED"));
-    Check(SubtitleLines.Last().Speaker==TEXT("수화기 · 다른 목소리"),TEXT("key instruction is not labelled as manager"));
+    Check(!SubtitleLines.IsEmpty() && SubtitleLines.Last().Speaker==TEXT("수화기 · 다른 목소리"),TEXT("key instruction is not labelled as manager"));
     Check(!Documents.FindRef(TEXT("final_minseo_rescued")).Contains(TEXT("307")),TEXT("rescue does not invent unimplemented voice impersonation"));
-    Act(TEXT("final_isolator"));Act(TEXT("final_isolator"));
+    auto VisiblePart=[this](const TCHAR* Id,FName Tag){
+        auto* P=FindEnd(this,Id);
+        if(!P || P->IsHidden())return false;
+        TInlineComponentArray<UStaticMeshComponent*> Parts(P);
+        for(auto* C:Parts)if(C->ComponentHasTag(Tag) && C->IsVisible())return true;
+        return false;
+    };
+    Act(TEXT("final_note"));
+    Check(Page==Documents.FindRef(TEXT("doyun_front")) && !Page.IsEmpty(),TEXT("same front on last night"));
+    Player->Interact();
+    Check(Page.Contains(TEXT("뒷면")) && Page.Contains(TEXT("문을 닫고 다시 걸어")),TEXT("optional reverse on last night"));
+    Escape();OpenJournal();
+    const FString BeforeTurn=Page;
+    Player->Interact();
+    Check(Page==BeforeTurn && Page.Contains(TEXT("내가 받았다.")) && Page.Contains(TEXT("뒷면")),TEXT("notes retained without journal taking paper input"));
+    Escape();
+    Check(VisiblePart(TEXT("final_port"),TEXT("Live")) && VisiblePart(TEXT("final_box"),TEXT("Shut")) && !VisiblePart(TEXT("final_box"),TEXT("Loose")),TEXT("active lamp and closed return cover"));
+    Act(TEXT("final_isolator"));
+    Check(!VisiblePart(TEXT("final_port"),TEXT("Live")) && VisiblePart(TEXT("final_isolator"),TEXT("Off")),TEXT("lever and lamp both follow power"));
+    Act(TEXT("final_isolator"));
     Check(!Transcript().Contains(TEXT("취소")),TEXT("line restore without submitted report never claims cancellation"));
     Act(TEXT("final_box"));Check(!Finale.BoxUnlocked,TEXT("box needs its physical key"));
     auto* Key=FindEnd(this,TEXT("final_key"));
     Check(Key && Key->Mesh->Bounds.GetBox().Min.Z>640 && Key->Mesh->Bounds.GetBox().Min.Z<642 && Key->Mesh->Bounds.Origin.Y<-65,TEXT("307 key lies on corridor floor outside room"));
-    Act(TEXT("final_key"));Act(TEXT("final_box"));Act(TEXT("final_box"));Check(!Finale.LureConnected,TEXT("key and box alone do not connect unknown return line"));
+    Act(TEXT("final_key"));Act(TEXT("phone"));
+    Check(!SubtitleLines.IsEmpty() && SubtitleLines.Last().Speaker==TEXT("수화기 · 다른 목소리") && Transcript().Contains(TEXT("아직")),TEXT("second voice knows about retrieved key"));
+    ClearEnd(this);OpenJournal();
+    Check(Page.Contains(TEXT("열쇠, 아직 가지고 계시죠?")) && !Page.Contains(TEXT("열쇠는 307호 문 앞에 있어요.")),TEXT("journal keeps only the latest phone conversation"));
+    Escape();
+    Act(TEXT("final_box"));Act(TEXT("final_box"));Check(!Finale.LureConnected,TEXT("key and box alone do not connect unknown return line"));
     ClearEnd(this);Check(Finale.KeyHeld && Finale.Outcome.IsEmpty() && !Finished && Player->CanMove(),TEXT("key pickup is safe and independent of entry or door closing"));
-    Act(TEXT("final_port"));Act(TEXT("final_box"));Check(Finale.LureConnected && Finale.Outcome.IsEmpty(),TEXT("connection remains reversible before calling"));
+    Check(VisiblePart(TEXT("final_box"),TEXT("Loose")) && !VisiblePart(TEXT("final_box"),TEXT("Shut")),TEXT("unlocked patch cord"));
+    Act(TEXT("final_port"));Act(TEXT("final_box"));
+    Act(TEXT("final_isolator"));
+    Act(TEXT("final_box"));
+    Check(Evidence.Contains(TEXT("final_disconnected_cold")) && !Finale.LureConnected,TEXT("cold disconnect"));
+    Act(TEXT("final_box"));
+    Check(Evidence.Contains(TEXT("final_connected_cold")) && Finale.LureConnected && !Transcript().Contains(TEXT("숨소리")),TEXT("unpowered cable makes no phone noise"));
+    Act(TEXT("final_isolator"));
+    Check(VisiblePart(TEXT("final_box"),TEXT("Linked")) && !VisiblePart(TEXT("final_box"),TEXT("Loose")),TEXT("plug seated"));
+    Check(Finale.LureConnected && Finale.Outcome.IsEmpty(),TEXT("connection remains reversible before calling"));
     auto* Door=FindEnd(this,TEXT("door_307"));Check(Door!=nullptr,TEXT("307 door exists"));
     Player->SetActorLocation(NRLayout::RoomCenter(2,6)+FVector(0,0,90));
     if(Door){Door->SetDoor(true);Door->Tick(1);}
@@ -76,7 +133,14 @@ void ANRGameMode::FinaleTest()
     Act(TEXT("final_isolator"));Act(TEXT("final_phone"));Check(Finale.Outcome==TEXT("RED") && !Finished && !Player->CanMove(),TEXT("closed room plus live return call starts RED scene"));Card(TEXT("RED"));
     ConfirmFinale();ClearEnd(this);Check(Finale.Outcome.IsEmpty() && !Finished && !Finale.KeyHeld && Player->CanMove(),TEXT("Enter restarts an independent ending attempt"));
     Act(TEXT("final_seal"));Check(Finale.Sealed,TEXT("escape seal requires rooftop tool"));
-    Act(TEXT("final_tools"));Act(TEXT("final_seal"));Act(TEXT("door_arch_escape_2"));
+    Check(VisiblePart(TEXT("final_seal"),TEXT("Bolted")) && !VisiblePart(TEXT("final_seal"),TEXT("Released")),TEXT("no tools leaves bolt in keeper"));
+    Check(VisiblePart(TEXT("final_tools"),TEXT("Kit")),TEXT("kit on hooks"));
+    Act(TEXT("final_tools"));
+    Check(!VisiblePart(TEXT("final_tools"),TEXT("Kit")),TEXT("hooks empty on pickup"));
+    Act(TEXT("final_tools"));
+    Check(Page.Contains(TEXT("공구 자국")) && Finale.Tools,TEXT("empty cabinet after collection"));
+    Act(TEXT("final_seal"));Act(TEXT("door_arch_escape_2"));
+    Check(!VisiblePart(TEXT("final_seal"),TEXT("Bolted")) && VisiblePart(TEXT("final_seal"),TEXT("Released")),TEXT("bolt clears keeper after using kit"));
     Check(!Transcript().Contains(TEXT("태오")),TEXT("opening exit before Taeo contact does not invent his reply"));
     Player->SetActorLocation(FVector(-650,-135,730));Act(TEXT("final_depart"));
     Check(FinaleConfirm==2 && Finale.Outcome.IsEmpty() && Page.Contains(TEXT("15")),TEXT("leaving residents behind requires visible confirmation"));
@@ -84,8 +148,16 @@ void ANRGameMode::FinaleTest()
     Act(TEXT("final_depart"));ConfirmFinale();Check(Finale.Outcome==TEXT("BLACK"),TEXT("confirmed partial evacuation exit gives BLACK"));Card(TEXT("BLACK"));
     Reset();Act(TEXT("final_isolator"));Act(TEXT("roster"));Check(FinaleConfirm==1 && !ExitUnlocked,TEXT("report is not silently filed on PC use"));
     ConfirmFinale();Check(Finale.ReportSubmitted && ExitUnlocked && Finale.Outcome.IsEmpty(),TEXT("report unlocks front door but is not itself an ending"));
+    Act(TEXT("entrance"));
+    int32 Leaves=0;
+    for(auto* P:Props)if(P->Id==TEXT("entrance") && P->Open)++Leaves;
+    Check(Leaves==2,TEXT("both leaves open on approval"));
+    Act(TEXT("door_office"));
     Act(TEXT("final_isolator"));Check(!Finale.ReportSubmitted && !ExitUnlocked,TEXT("restoring line revokes closure report"));
+    for(auto* P:Props)if(P->Id==TEXT("entrance") || P->Id==TEXT("door_office"))
+        Check(!P->Open,TEXT("revocation relocks both leaves without reopening office"));
     Check(Transcript().Contains(TEXT("취소")),TEXT("line restore mentions cancellation only after real submission"));
+    Check(ComplaintLog.Reports.FindRef(TEXT("final_line_on")).Contains(TEXT("취소")),TEXT("journal records actual report cancellation"));
     Act(TEXT("final_isolator"));Act(TEXT("roster"));ConfirmFinale();Act(TEXT("entrance"));ClearEnd(this);
     Player->SetActorLocation(FVector(0,300,90));Tick(.1f);Check(Finale.Outcome==TEXT("BLACK"),TEXT("crossing front exit after unresolved report gives BLACK"));Card(TEXT("BLACK"));
     Reset();Act(TEXT("door_105"));Act(TEXT("door_204"));Act(TEXT("door_301"));
@@ -109,6 +181,74 @@ void ANRGameMode::FinaleTest()
     TickFinale(3);Check(Threat && Finale.ChaseSpent,TEXT("corridor return after exit opened triggers one pursuit"));
     Ghost->SetActorLocation(Player->GetActorLocation());TickFinale(2);Check(Dead && Finale.Outcome.IsEmpty(),TEXT("ghost contact kills instead of awarding an ending"));
     RestoreCheckpoint();ClearEnd(this);Check(!Dead && !Threat && Finale.ExitOpen,TEXT("retry resumes before chase without redoing exit tools"));
+    for(int Variant=0;Variant<3;++Variant){
+        Shift=FShift();Shift.Day=5;
+        if(Variant==2)Shift.Clues.Add(TEXT("case_07_verified"));
+        Reset();Act(TEXT("phone"));Act(TEXT("door_105"));Act(TEXT("door_204"));
+        Act(TEXT("final_tools"));Act(TEXT("final_seal"));Act(TEXT("door_arch_escape_2"));
+        ANRProp* Rail=nullptr;
+        for(auto* P:Props)if(P->Id==TEXT("escape_guard") && P->Home.Equals(FVector(-650,-45,695),1))Rail=P;
+        Check(Rail!=nullptr,TEXT("landing rail exists"));if(!Rail)continue;
+        auto Ring=[&]{ClearEnd(this);Use(Rail);};
+        auto Listen=[&](int Frames){for(int I=0;I<Frames;I++)TickFinale(.05f);};
+        const FVector Landing(-650,-135,730);
+        Player->SetActorLocation(Landing);
+        FCollisionQueryParams Query;Query.bTraceComplex=true;Query.AddIgnoredActor(Player);
+        FHitResult Trace;
+        GetWorld()->LineTraceSingleByChannel(Trace,Landing+FVector(0,0,60),Rail->Home+FVector(0,5,20),ECC_Visibility,Query);
+        Check(Trace.GetActor()==Rail,TEXT("north rail reachable at eye height"));
+        UE_LOG(LogTemp,Display,TEXT("NR_RAIL_CM center=%s size=%s"),*Rail->Mesh->Bounds.Origin.ToString(),*Rail->Mesh->Bounds.GetBox().GetSize().ToString());
+        Ring();Check(Finale.RailTime<0 && Finale.CheckedFloors==3,TEXT("metal alone is not a count"));
+        auto Meet=[&](int Room){
+            const FVector Anchor=NRLayout::DoorAnchor(2,Room-301);
+            Player->SetActorLocation(Anchor+FVector(0,-92,90));
+            Act(Room==311?TEXT("door_311"):TEXT("door_308"));
+            Check(ResidentDoorChain.Num()==7 && ConversationLocked(),TEXT("signal witness through chained door"));
+            EndResidentConversation();
+        };
+        Meet(Variant==1?308:311);
+        if(Variant!=2)Meet(Variant==1?311:308);
+        Check(Shift.Has(TEXT("rail_front")) && Shift.Has(TEXT("rail_rear")),TEXT("both rows accounted for"));
+        Ring();Check(Finale.RailTime<0,TEXT("cannot signal remotely"));
+        Player->SetActorLocation(Landing);Ring();Listen(31);
+        Paused=true;Listen(80);Paused=false;
+        Check(Finale.RailTime>1 && Finale.RailTime<2 && Finale.CheckedFloors==3,TEXT("pause between replies"));
+        Player->SetActorLocation(FVector(-390,-135,730));Listen(2);
+        Check(Finale.RailTime<0 && Finale.CheckedFloors==3,TEXT("partial signal discarded"));
+        Player->SetActorLocation(Landing);Ring();Listen(76);
+        Check(Finale.CheckedFloors==7 && Shift.Has(TEXT("rail_count")) && EvacuatedCount()==0 && Transcript().Contains(TEXT("저도")),TEXT("five checked despite sixth voice"));
+        if(Variant==2){
+            SaveCheckpoint();Die();RestoreCheckpoint();ClearEnd(this);
+            Check(Shift.Has(TEXT("rail_count")) && Finale.CheckedFloors==7 && EvacuatedCount()==0,TEXT("checkpoint remembers rows but not premature evacuation"));
+            Act(TEXT("door_arch_shower_2"));Act(TEXT("rescue_bolt"));TickRescueLatch(.5f);
+            Check(Finale.MinseoRescued,TEXT("independent rescue after railing"));
+            Player->SetActorLocation(Landing);
+        }
+        Act(TEXT("door_arch_escape_2"));ClearEnd(this);
+        Player->SetActorLocation(FVector(-310,100,730));TickFinale(30);
+        Check(Finale.EvacTime==0,TEXT("cannot hear from neighbouring room"));
+        Player->SetActorLocation(Landing);TickFinale(25);
+        Check(Finale.Evacuating && EvacuatedCount()==5,TEXT("long frame cannot skip reports"));
+        for(int I=0;I<300 && Finale.Evacuating;++I)Tick(.5f);
+        if(Variant==2){
+            Check(!Finale.Evacuating && EvacuatedCount()==15,TEXT("rail and independent rescue"));
+            Act(TEXT("final_depart"));Check(Finale.Outcome==TEXT("TRUE"),TEXT("rail route reaches TRUE without 301"));
+            Card(TEXT("TRUE"));
+            ConfirmFinale();ClearEnd(this);
+            Check(!Shift.Has(TEXT("rail_front")) && !Shift.Has(TEXT("rail_rear")) && !Shift.Has(TEXT("rail_count"))
+                && !Shift.Notes.Contains(TEXT("서쪽 난간")) && Shift.Has(TEXT("case_07_verified")),
+                TEXT("ending retry keeps the prior night but clears both rail interviews and count"));
+            Check(!Finale.Contacted && !Finale.ExitOpen && Finale.Sealed && !Finale.Tools &&
+                Finale.CheckedFloors==0 && EvacuatedCount()==0 && !Evidence.Contains(TEXT("final_manager")),
+                TEXT("ending retry resets the actual door, phone and evacuation decisions"));
+            continue;
+        }
+        Check(!Finale.Evacuating && EvacuatedCount()==14,TEXT("Minseo remains independent"));
+        for(const auto* Empty:{TEXT("door_105"),TEXT("door_204"),TEXT("door_301")}){
+            Act(Empty);
+            Check(Transcript().Contains(TEXT("대답이 없다")) && !ConversationLocked(),TEXT("no stale reply from evacuated group"));
+        }
+    }
     UE_LOG(LogTemp,Display,TEXT("NR_FINALE_COMPLETE failures=%d"),Failures);FPlatformMisc::RequestExitWithStatus(false,Failures?1:0);
 }
 
@@ -123,6 +263,8 @@ void ANRGameMode::FinaleWalkTest()
         auto* P=FindEnd(this,R.Id);if(!P){Check(false,R.Id);continue;}FHitResult Hit;FCollisionQueryParams Q;Q.bTraceComplex=true;Q.AddIgnoredActor(Player);
         const FVector Aim=P->Mesh->Bounds.Origin;GetWorld()->LineTraceSingleByChannel(Hit,R.Eye,Aim+(Aim-R.Eye).GetSafeNormal()*5,ECC_Visibility,Q);
         const bool OK=Hit.GetActor()==P && FVector::Dist(R.Eye,Aim)<260;
+        UE_LOG(LogTemp,Display,TEXT("NR_PROP_CM %s center=%s size=%s reach=%.1f ok=%d"),
+            R.Id,*Aim.ToString(),*P->Mesh->Bounds.GetBox().GetSize().ToString(),FVector::Dist(R.Eye,Aim),OK);
         if(!OK)UE_LOG(LogTemp,Warning,TEXT("NR_FINALE_WALK blocked %s by %s at %s target %s"),R.Id,*GetNameSafe(Hit.GetActor()),*Hit.ImpactPoint.ToString(),*Aim.ToString());Check(OK,R.Id);
     }
     Player->SetActorLocation(FVector(-365,-135,730));Player->GetController()->SetControlRotation(FRotator(0,180,0));Player->GetController()->SetIgnoreLookInput(true);

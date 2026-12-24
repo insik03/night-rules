@@ -154,7 +154,7 @@ void ANRGameMode::TickCrawlScare(float D)
         CrawlLight=-1; float Best=MAX_flt; const FVector Mid=(Spawn+Far)*.5f;
         for(int32 I=0;I<InteriorLights.Num();++I) if(InteriorLights[I]) {
             const FVector L=InteriorLights[I]->GetComponentLocation(); const float Dz=L.Z-At.Z;
-            if(Dz>0 && Dz<300 && FVector::Dist2D(L,Mid)<Best) { Best=FVector::Dist2D(L,Mid); CrawlLight=I; }
+            if(FMath::Abs(L.Y-NRLayout::CorridorY)<100 && Dz>0 && Dz<300 && FVector::Dist2D(L,Mid)<Best) { Best=FVector::Dist2D(L,Mid); CrawlLight=I; }
         }
         return;
     }

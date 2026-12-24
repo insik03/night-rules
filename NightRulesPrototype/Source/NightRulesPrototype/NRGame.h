@@ -78,6 +78,9 @@ public:
     UPROPERTY() TArray<UStaticMeshComponent*> CorePanels;
     float CorePanelAngle=0;
     void SetupCorePanels(); void ApplyCorePanelPose();
+    UPROPERTY() UStaticMeshComponent* Receiver=nullptr;
+    UPROPERTY() TArray<UStaticMeshComponent*> Cord;
+    void LayCord();
     bool Open = false;
     float ClosedYaw = 0, TargetYaw = 0;
     virtual void Tick(float Delta) override;
@@ -96,6 +99,13 @@ public:
     UPROPERTY() UCameraComponent* Camera;
     UPROPERTY() USpotLightComponent* Lamp;
     UPROPERTY() UStaticMeshComponent* FlashlightVisual;
+    UPROPERTY() UStaticMeshComponent* RightGrip;
+    UPROPERTY() UStaticMeshComponent* LeftGrip;
+    UPROPERTY() UStaticMeshComponent* ViewCell;
+    float ReloadTime=-1.f, ArmWeight=0, ArmRun=0, ArmPhase=0, ArmBreath=0;
+    void CreateViewArms();
+    void TickViewArms(float D);
+    void FinishReload();
     UPROPERTY() ANRProp* Focus;
     bool LightOn = true, UV = false;
     bool SprintHeld=false;
@@ -109,7 +119,7 @@ public:
     UFUNCTION(BlueprintCallable, Category="Prototype")
     static bool ConfigurePlayerLODs(USkeletalMesh* PlayerMesh);
     float BodyPhase=0;
-    void BuildCCTVBody(); void TickCCTVBody(float Delta);
+    float RecorderYaw=0; void BuildCCTVBody(); void TickCCTVBody(float Delta);
     int32 Cartridges = 0;
     bool CanMove() const;
     bool CanLook() const;
@@ -136,6 +146,13 @@ public:
     UPROPERTY() ANRProp* UVMarker;
     UPROPERTY() ANRProp* UVWakeMarker;
     UPROPERTY() ANRProp* UVHandMarker;
+    struct FWestTrace {
+        TWeakObjectPtr<ANRProp> Jamb, Image;
+        TArray<TWeakObjectPtr<ANRProp>> Marks, Arrow;
+        float Echo=0;
+    } West;
+    void TickWest(float D);
+    void CheckWestRoute();
     struct FRescueLatch {
         TWeakObjectPtr<ANRProp> Door, Bolt, Palm;
         TArray<TWeakObjectPtr<ANRProp>> Fixed;
@@ -197,6 +214,17 @@ public:
     float RuleInk=0, RuleScratchTime=0; static constexpr float ReplyStart=.55f;
     FString RuleInkText(bool Reply) const;
     void TickRuleAnnotations(float Delta);
+    struct FRuleBand {
+        int32 Y=0,Clause=0,Shown=0;
+        FString First,Reply,FirstKey,ReplyKey;
+        float Time=0;
+    };
+    FRuleBand RuleBands[4];
+    UPROPERTY() UTexture2D* PrintedRules=nullptr;
+    TArray<uint8> RulePrintData;
+    void InitNightlyInk();
+    void TickNightlyInk(float Delta);
+    void NightlyInkTest();
     UPROPERTY() TArray<UTextureRenderTarget2D*> CCTVHistory;
     UPROPERTY() TArray<UMaterialInstanceDynamic*> CCTVCopyMaterials;
     UPROPERTY() UMaterialInstanceDynamic* MonitorMaterial;
@@ -212,6 +240,17 @@ public:
 
     TMap<FString,FString> Documents;
     TSet<FString> Evidence, Collected;
+    UPROPERTY() ANRProp* ReachTarget=nullptr;
+    UPROPERTY() UStaticMeshComponent* ReachHand=nullptr;
+    UPROPERTY() UStaticMeshComponent* ReachSleeve=nullptr;
+    float HandLower=0, ReachClock=0, ReturnClock=-1, ReachSide=1;
+    bool ReachUsed=false;
+    void InstallHandProps(); bool BeginReach(ANRProp* Target); void StopReach(); void TickReach(float D); void HandsTest();
+    bool bTitleActive=false,OpeningLoaded=false,ResumeRequested=false;
+    float OpeningTime=-1;
+    FRotator TitleView=FRotator::ZeroRotator,StartView=FRotator::ZeroRotator;
+    void OfferTitle(); void TickOpening(float D); void ChooseStart(bool Continue);
+    TSharedRef<SWidget> BuildTitle();
     TSharedPtr<SWidget> Screen;
     TSharedPtr<SScrollBox> DocumentScroll;
     TSharedPtr<SButton> PauseResume;
@@ -254,6 +293,16 @@ public:
         TWeakObjectPtr<AActor> Figure;
     } NightEvent;
     void ResetEvent();
+    struct FAfterSound {
+        float Watch=0, Rest=0, Still=0, Steps=0, Moving=0, Bed=0, DoorTime=0;
+        FVector LastStep=FVector::ZeroVector;
+        TWeakObjectPtr<ANRProp> Door,Chair;
+        FTransform Seat;
+        bool Passed=false;
+    } Echo;
+    void ResetEcho();
+    void TickEcho(float Delta);
+    void CloseKitchenFridge();
     void TickEvent(float D);
     bool InvestigateEvent(ANRProp* P);
     FString EventHint(bool Full) const;
@@ -329,6 +378,15 @@ public:
     void StartMinseoWalk(ANRProp* Exit,bool Kitchen);
     void TickMinseoWalk(float Delta,AActor* Actor,class USkeletalMeshComponent* Body);
     void MinseoWalkTest();
+    UPROPERTY() USceneCaptureComponent2D* Basin=nullptr;
+    UPROPERTY() AActor* LaundryFigure=nullptr;
+    struct FLife {
+        float Stare=0,Refresh=0,Glimpse=0,Along=0,Wait=2,Stride=0;
+        int Floor=-1,Direction=1;
+        bool Walking=false;
+    } Life;
+    void BuildDailyLife();
+    void TickDailyLife(float D);
     void BuildResidentVisuals(); void TickResidentVisuals(float Delta);
     void BuildRecentAssets(); void RecentAssetsTest();
     void BuildRepairedAssets(); void RepairedAssetsTest(); void RepairedAssetsPreview();
@@ -341,6 +399,8 @@ public:
     UPROPERTY() TArray<UTextureRenderTarget2D*> LedgerPages;
     TSharedPtr<class STextBlock> LedgerText[2]; TSharedPtr<SWidget> LedgerSheet[2]; FString LedgerShown[2];
     void DrawLedgerPages();
+    void DrawShiftPapers();
+    int32 ShiftPrintPass=0;
     int32 CCTVSelected=0; void SelectCCTV(int32 Channel); void CCTVKey(FKey Key);
     void BeginResidentConversation(const FString& Key); void EndResidentConversation();
     void BuildWorld(); void BuildArchitecture(); void BuildScreen(); void LoadData();
@@ -408,12 +468,14 @@ public:
     void ComplaintLogTest();
     void SelectInvestigationPlan(int32 Plan); FString InvestigationPlanName() const;
     bool InvestigationPlanComplete() const; void InvestigationPlanTest();
-    // Playable final-night slice. Intermediate nights are explicitly not simulated.
+    // Clues and notes survive handover. Partial door responses are local to the shift.
+    FString PlayRun;
+    bool PlaytestAutomation=false;
     struct FShift {
         int32 Day=1;
         TSet<FString> Clues;
         FString Notes;
-        float RescueSeconds=0;
+        float RescueSeconds=0, ListenSeconds=0;
         bool Mid() const {return Day>=2 && Day<=4;}
         bool Has(const TCHAR* Key) const {return Clues.Contains(Key);}
     }; FShift Shift; FShift SavedShift;
@@ -425,11 +487,21 @@ public:
         bool MinseoLocated=false, MinseoRescued=false, MinseoEvacuated=false;
         bool Evacuating=false, ReportSubmitted=false, ChaseSpent=false;
         int32 CheckedFloors=0, EvacuatedFloors=0, SceneBeat=0;
-        float EvacTime=0, PursuitTime=0, SceneTime=0;
+        float EvacTime=0, PursuitTime=0, SceneTime=0, RailTime=-1;
         FString Outcome;
     };
     FFinaleState Finale;
     FFinaleState FinaleCheckpoint;
+    // Death resumes the latest safe checkpoint. Replaying an ending uses the original handover.
+    struct FFinaleOpening
+    {
+        FCheckpoint World;
+        FShift Night;
+        FComplaintState Journal;
+        FFinaleState State;
+        bool Ready=false;
+    };
+    FFinaleOpening FinaleOpening;
     UPROPERTY() TArray<ANRProp*> FinaleProps;
     int32 FinaleConfirm=0; // 1 manager report, 2 leave with unresolved residents
     void SetupFinale(); void StartFinale(); void ConfirmFinale(); void ApplyFinaleWorld();

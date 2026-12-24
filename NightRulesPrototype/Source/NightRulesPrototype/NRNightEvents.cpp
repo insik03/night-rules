@@ -1,4 +1,5 @@
 #include "Components/CapsuleComponent.h"
+#include "Components/SceneCaptureComponent2D.h"
 #include "Engine/SkeletalMesh.h"
 #include "NRGame.h"
 #include "NRShakes.h"
@@ -100,7 +101,7 @@ FString ANRGameMode::EventHint(bool Full) const
     FString Out;
     for(int Pass=0;Pass<2;++Pass)for(int I=FirstCase(*this);I<FirstCase(*this)+2;++I){
         if(Shift.Has(*CaseKey(I,TEXT("closed"))) || Live(*this,I)!=(Pass==0))continue;
-        if(!Full)return TEXT("\n[J] ")+Lead(*this,I);
+        if(!Full)return Lead(*this,I);
         Out+=FString::Printf(TEXT("선택 민원   /   %s\n%s\n"),Cases[I].Title,*Lead(*this,I));
     }
     return Out.IsEmpty()?Out:Out+TEXT("현장에서 잠시 소리를 듣거나 다른 주민에게 물어본 뒤 돌아가자.\n조사하지 않은 건은 그대로 인계할 수 있다.\n\n");
@@ -170,7 +171,11 @@ void Layer(ANRGameMode& G,int I,int N,FVector Origin)
     auto Play=[&](const TCHAR* Id,FVector At,float Gain){G.DemoSound(Id,At,Gain);};
     if(N==0){Play(Cases[I].Sound,Origin+FVector(0,0,65),.56f);return;}
     if(I==0){if(N==4)Play(TEXT("chair_drag"),Back,.72f);}
-    else if(I==1){if(N==1 || N==4 || N==5)Play(TEXT("pipe_knock"),Origin+FVector(0,0,120),.46f);}
+    else if(I==1){
+        if(N==1)Play(TEXT("pipe_knock"),Origin+FVector(0,0,120),.32f);
+        if(N>=3 && N<=5)Play(N==3?TEXT("Footsteps/step_player_01"):N==4?TEXT("Footsteps/step_ghost_02"):TEXT("Footsteps/step_ghost_00"),
+            Origin+FVector(0,0,80+55*(N-3)),.35f+.1f*(N-3));
+    }
     else if(I==2 || I==7){if(N==2 || N==5)Play(TEXT("metal_rattle"),Origin-FVector(215,0,20),.7f);}
     else if(I==3){if(N==3)Play(TEXT("metal_rattle"),Back,.44f);}
     else if(I==4){if(N==4)Play(TEXT("breath_near"),Back,.46f);}
@@ -180,6 +185,195 @@ void Layer(ANRGameMode& G,int I,int N,FVector Origin)
     else if(N<=3 || N==6)Play(TEXT("knock"),N==6?Back:Origin,.51f);
 }
 }
+void ANRGameMode::ResetEcho()
+{
+    if(Player)Player->RecorderYaw=0;
+    if(auto* Chair=Echo.Chair.Get())Chair->SetActorTransform(Echo.Seat);
+    if(auto* Door=Echo.Door.Get();Door && !Door->Open)Door->SetDoor(false);
+    Echo={};
+    if(Life.Walking && MinseoIdle){
+        if(auto* Actor=ResidentActors.FindRef(203).Get())
+            if(auto* Body=Actor->FindComponentByClass<USkeletalMeshComponent>()){
+                Body->PlayAnimation(MinseoIdle,true);Body->SetPlayRate(1);
+            }
+    }
+    Life={};
+    if(LaundryFigure)LaundryFigure->SetActorHiddenInGame(true);
+}
+
+void ANRGameMode::CloseKitchenFridge()
+{
+    if(Shift.Day!=1 || !Available(*this) || Echo.Rest>0 || NightEvent.Kind || ConversationLocked() ||
+       Shift.Has(TEXT("moved_chair")) || !SubtitleLines.IsEmpty() || Echo.Chair.IsValid())return;
+    for(auto* P:Props){
+        if(P->Id!=TEXT("commonchair") || !P->GetActorLocation().Equals(FVector(1330,-415,0),3))continue;
+        // Stay on the table side of the main aisle. Never move it under a player.
+        const FVector To=P->GetActorLocation()-Player->GetActorLocation();
+        if(To.Size2D()<180 || FVector::DotProduct(To.GetSafeNormal2D(),Player->Camera->GetForwardVector())>-.2)return;
+        Echo.Seat=P->GetActorTransform();
+        P->SetActorLocationAndRotation(P->GetActorLocation()+FVector(-38,34,0),P->GetActorRotation()+FRotator(0,56,0));
+        Echo.Chair=P;Echo.Rest=9;
+        Shift.Clues.Add(TEXT("moved_chair"));Record(TEXT("scare"),TEXT("moved_chair"));
+        DemoSound(TEXT("chair_drag"),P->GetActorLocation(),.55f);return;
+    }
+}
+
+void ANRGameMode::TickEcho(float D)
+{
+    auto& A=Echo;
+    if(Paused)return;
+    const float Dt=FMath::Clamp(D,0.f,.1f);
+    const FVector At=Player->GetActorLocation();
+    const bool Ready=Shift.Day==1 && Available(*this) && !NightEvent.Kind && !ConversationLocked() &&
+        SubtitleLines.IsEmpty() && CrawlTime<0 && (!Ghost || Ghost->IsHidden());
+    const bool Watch=Ready && CCTVView && CCTVSelected==0 && ReplayIndex<0 && !MonitorOff && !Shift.Has(TEXT("cam_turn"));
+    A.Watch=Watch?A.Watch+Dt:0;
+    Player->RecorderYaw=165.f*FMath::SmoothStep(1.4f,2.4f,A.Watch)*(1-FMath::SmoothStep(3.45f,4.1f,A.Watch));
+    if(A.Watch>=4.1f){
+        Shift.Clues.Add(TEXT("cam_turn"));Record(TEXT("scare"),TEXT("cam_turn"));A.Rest=8;
+    }
+    if(auto* Door=A.Door.Get()){
+        A.DoorTime+=Dt;
+        if(Door->Open || !Ready || A.DoorTime>=3.8f){
+            if(!Door->Open)Door->SetDoor(false);
+            A.Door.Reset();
+        }else{
+            Door->TargetYaw=Door->ClosedYaw+NRLayout::FrontSign*13.f*FMath::SmoothStep(0.f,1.25f,A.DoorTime);
+            Door->SetActorTickEnabled(true);
+        }
+    }
+    if(!Ready || CCTVView || !Page.IsEmpty()){
+        A.Bed=A.Still=A.Steps=A.Moving=0;A.Passed=false;return;
+    }
+    A.Rest=FMath::Max(0.f,A.Rest-Dt);
+    if(A.Steps>0){
+        A.Steps-=Dt;
+        if(A.Steps<=0)DemoSound(TEXT("Footsteps/step_ghost_03"),A.LastStep+FVector(0,0,-20),.55f);
+    }
+    if(A.Rest>0)return;
+    auto Mark=[&](const TCHAR* Key){Shift.Clues.Add(Key);Record(TEXT("scare"),Key);A.Rest=9;};
+    if(At.X>3510 && At.X<3890 && At.Y<-210 && At.Y>-890 && !Shift.Has(TEXT("extra_steps"))){
+        if(Player->GetVelocity().Size2D()>40){
+            A.Still=0;A.Moving+=Dt;A.LastStep=At-Player->GetVelocity().GetSafeNormal2D()*105-FVector(0,0,76);
+        }else if(A.Moving>.36f && Player->GetVelocity().Size2D()<4 && (A.Still+=Dt)>.24f){
+            Mark(TEXT("extra_steps"));DemoSound(TEXT("Footsteps/step_ghost_01"),A.LastStep,.43f);A.Steps=.49f;
+        }
+    }else A.Still=A.Moving=0;
+    if(At.Z>235 || At.Z<0)return;
+    const FVector DoorAt=NRLayout::DoorAnchor(0,5);
+    if(At.Y<-78 && At.Y>-195 && !Shift.Has(TEXT("empty_door"))){
+        const double Gap=At.X-DoorAt.X;
+        if(FMath::Abs(Gap)<68)A.Passed=true;
+        if(A.Passed && FMath::Abs(Gap)>160 && FMath::Abs(Gap)<350 &&
+           Gap*Player->Camera->GetForwardVector().X>90){
+            for(auto* P:Props)if(P->Id==TEXT("door_106") && !P->Open){
+                A.Door=P;A.DoorTime=0;Mark(TEXT("empty_door"));
+                DemoSound(TEXT("metal_rattle"),DoorAt+FVector(0,0,100),.24f);return;
+            }
+        }
+    }else A.Passed=false;
+    // Only empty rooms with an actual bed frame.
+    bool Near=false;
+    if(At.Y>-35 && At.Y<218 && !Shift.Has(TEXT("under_bed"))){
+        for(int Index:{2,5,8}){
+            const float X=At.X-NRLayout::RoomLeft(Index);
+            if(X<8 || X>176)continue;
+            const FVector Under(NRLayout::RoomLeft(Index)+179,113,14);
+            if(FVector::Dist2D(At,Under)<148){
+                Near=true;
+                if((A.Bed+=Dt)>.95f){Mark(TEXT("under_bed"));DemoSound(TEXT("breath_near"),Under,.53f);}
+            }
+        }
+    }
+    if(!Near)A.Bed=0;
+}
+
+namespace
+{
+// An impossible timestamp belongs to the signal, not to the live shift clock.
+// Only the selected LIVE feed advances the incident. A replay can show frames
+// that were actually recorded, but cannot finish the investigation by itself.
+bool WatchReturnLine(ANRGameMode& G,float Delta)
+{
+    auto& E=G.NightEvent;
+    constexpr int Hall=7, Office=8;
+    const bool Active=E.Kind==Hall || E.Kind==Office;
+    if(E.Kind && !Active)return false;
+    if(G.Paused)return Active;
+    const bool First= !G.Shift.Has(TEXT("cam06_return"));
+    const bool Watching=G.Shift.Day==3 && G.Shift.Has(TEXT("3")) && G.CCTVView &&
+        !G.MonitorOff && G.ReplayIndex<0 && !G.Shift.Has(TEXT("overlap")) &&
+        !G.Shift.Has(TEXT("return_cut")) && G.CCTVSelected==(First?5:0);
+    if(!Watching)
+    {
+        if(Active)G.ResetEvent();
+        return false;
+    }
+    E.Kind=First?Hall:Office;
+    E.Time+=FMath::Clamp(Delta,0.f,.1f);
+    const float T=E.Time;
+    if(T<.65f)return true;
+    auto* Figure=E.Figure.Get();
+    if(!Figure)
+    {
+        auto* Model=G.Player->PlayerVisual?G.Player->PlayerVisual->GetSkeletalMeshAsset():nullptr;
+        auto* Walk=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/PrototypeAssets/Protagonist/A_PlayerWalk.A_PlayerWalk"));
+        if(!Model || !Walk){G.ResetEvent();return false;}
+        Figure=G.GetWorld()->SpawnActor<AActor>();
+        if(!Figure){G.ResetEvent();return false;}
+        E.Figure=Figure;
+        auto* Body=NewObject<USkeletalMeshComponent>(Figure);
+        Figure->SetRootComponent(Body);Figure->AddInstanceComponent(Body);
+        Body->SetSkeletalMesh(Model);Body->SetCanEverAffectNavigation(false);
+        Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Body->SetVisibleInSceneCaptureOnly(true);Body->SetCastShadow(false);
+        Body->VisibilityBasedAnimTickOption=EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+        Body->RegisterComponent(); Body->PlayAnimation(Walk,true);
+        G.DemoSound(TEXT("radio_static"),G.Player->GetActorLocation(),.18f);
+    }
+    const auto Leg=[&](FVector A,FVector B,float Start,float End){
+        const float F=FMath::Clamp((T-Start)/(End-Start),0.f,1.f);
+        Figure->SetActorLocationAndRotation(FMath::Lerp(A,B,F),FRotator(0,(B-A).Rotation().Yaw-90,0));
+        auto* Body=CastChecked<USkeletalMeshComponent>(Figure->GetRootComponent());
+        Body->SetPlayRate(F>=1?0.f:float(FVector::Dist(A,B)/(End-Start)/145.));
+    };
+    if(First)
+    {
+        const FVector Door=NRLayout::DoorAnchor(2,6); // includes the floor elevation
+        if(T<3.25f)Leg(Door+FVector(-325,-62,0),Door+FVector(0,-62,0),.65f,3.25f);
+        else if(T<3.85f)Leg(Door+FVector(0,-62,0),Door+FVector(0,-12,0),3.25f,3.85f);
+        else if(T<4.36f)
+        {
+            Figure->SetActorHiddenInGame(true);
+            if(!E.Hit){E.Hit=true;G.DemoSound(TEXT("radio_static"),G.Player->GetActorLocation(),.32f);}
+        }
+        else
+        {
+            Figure->SetActorHiddenInGame(false);
+            Leg(FVector(969,-137,640),FVector(651,-137,640),4.36f,6.96f);
+        }
+        if(T<7.45f)return true;
+        G.Shift.Clues.Add(TEXT("cam06_return"));
+        G.Page=TEXT("03:14:07   CAM 06   307호 앞\n03:14:07   CAM 01   관리실 동작 감지");
+        G.Shift.Notes+=TEXT("03:14  /  307호 앞에서 사라진 회색 점퍼가 계단 쪽에 다시 잡혔다. 관리실 감지 시각도 같은 초였다.\n");
+        G.Record(TEXT("sighting"),TEXT("cam06_return"));
+        G.DemoSound(TEXT("distant_steps"),FVector(NRLayout::OfficeDoorX,-432,12),.34f);
+    }
+    else
+    {
+        Leg(FVector(389,-790,0),FVector(250,-619,0),.65f,2.68f);
+        if(T<3.8f)return true;
+        G.DemoSound(TEXT("metal_rattle"),G.Player->GetActorLocation()-G.Player->GetActorForwardVector()*65,.22f);
+        G.Shift.Clues.Add(TEXT("overlap"));
+        G.Page=TEXT("03:14:07   관리실   수신\n03:14:07   307호   발신\n03:14:07   관리실   수신");
+        G.Shift.Notes+=TEXT("03:14  /  관리실 카메라 밑에 같은 점퍼가 멈췄다. 307호에서 돌아온 전화가 두 번 찍혔다. 등 뒤에서 수화기 내려놓는 소리가 났다.\n");
+        G.Record(TEXT("sighting"),TEXT("cam01_return"));
+    }
+    G.ResetEvent();G.NightEvent.Quiet=10;
+    return true;
+}
+}
+
 void ANRGameMode::TickEvent(float D)
 {
     auto& E=NightEvent;
@@ -196,10 +390,11 @@ void ANRGameMode::TickEvent(float D)
         SwitchCCTVChannel(1,1);
     }
     if(FeedShot && CCTVView && ReplayIndex<0 && GetWorld()->GetTimeSeconds()>5.3f)ReplayCCTV(.59f);
+    if(WatchReturnLine(*this,D))return;
     // Night three: render the echo into the kitchen recorder. Replay copies the actual recorded frames.
-    if(!Paused && Shift.Day==3 && (E.Kind==6 || (!E.Kind && CCTVView && CCTVChannels[1]==2 &&
+    if(!Paused && Shift.Day==3 && (E.Kind==6 || (!E.Kind && CCTVView && (CCTVSelected==2 || FeedShot) &&
        ReplayIndex<0 && !MonitorOff && Shift.Has(TEXT("3")) && !Shift.Has(TEXT("kitchen_echo"))))){
-        if(!CCTVView || ReplayIndex>=0 || MonitorOff){ResetEvent();return;}
+        if(!CCTVView || ReplayIndex>=0 || MonitorOff || (CCTVSelected!=2 && !FeedShot)){ResetEvent();return;}
         E.Kind=6;
         E.Time+=FMath::Min(D,.1f);
         if(E.Time>=3.45f){ResetEvent();NightEvent.Quiet=10;return;}
@@ -253,7 +448,7 @@ void ANRGameMode::TickEvent(float D)
             if(FMath::Abs(Feet.Z-Floor*320)>20 || Floor<0 || Floor>2)return;
             const bool Armed=Day==1?(Floor==0 && (Evidence.Contains(TEXT("minseo")) || Shift.Has(TEXT("case_00_call")))):
                 Day==2?(Floor==1 && Shift.Has(TEXT("voice"))):
-                Day==3?(Floor==2 && Shift.Has(TEXT("note"))):
+                Day==3?(Floor==2 && (Shift.Has(TEXT("note")) || Shift.Has(TEXT("overlap")))):
                 Day==4?(Floor==2 && (Shift.Has(TEXT("receipt")) || Shift.Has(TEXT("saved")) || Shift.Has(TEXT("late")))):
                 (Floor==1 && (Finale.CheckedFloors&2));
             const FString Key=FString::Printf(TEXT("night_sighting_%d"),Day);
@@ -377,6 +572,94 @@ void ANRGameMode::EventTest()
         Verify(!NightEvent.Kind && Hit && !Seen && !Threat && !Dead && !NightEvent.Tilt,TEXT("retract without pursuit"),Day);
         Clear();NightEvent.Quiet=0;TickEvent(.05f);
         Verify(!NightEvent.Kind,TEXT("only once"),Day);
+    }
+    ResetNight();Clear();Shift=FShift();Shift.Day=1;Evidence.Remove(TEXT("first_call"));
+    auto WaitEcho=[&](int N){for(int I=0;I<N;++I)TickEcho(.1f);};
+    CCTVView=true;CCTVSelected=0;ReplayIndex=-1;
+    WaitEcho(27);Verify(Player->RecorderYaw>150,TEXT("live monitor turn"),0);
+    WaitEcho(17);Verify(Shift.Has(TEXT("cam_turn")) && Player->RecorderYaw==0,TEXT("camera reset"),0);
+    CCTVView=false;ResetEcho();
+    Go(FVector(1625,-680,90));Player->Camera->SetWorldRotation(FRotator(0,-90,0));
+    CloseKitchenFridge();Verify(Echo.Chair.IsValid(),TEXT("kitchen chair"),0);
+    ResetEcho();Go(FVector(1555,-135,90));WaitEcho(2);Go(FVector(1760,-135,90));WaitEcho(17);
+    auto* Empty=Find(TEXT("door_106"));
+    Verify(Empty && Echo.Door.IsValid() && !Empty->Open && FMath::Abs(Empty->TargetYaw-Empty->ClosedYaw)>12,TEXT("door ajar"),0);
+    WaitEcho(28);Verify(Empty && Empty->TargetYaw==Empty->ClosedYaw,TEXT("door closes"),0);
+    ResetEcho();Go(FVector(910,95,90));WaitEcho(13);Verify(Shift.Has(TEXT("under_bed")),TEXT("breath"),0);
+    ResetEcho();Go(FVector(3610,-450,150));Echo.Moving=.6f;WaitEcho(4);
+    Verify(Echo.Steps>0,TEXT("first step"),0);WaitEcho(6);Verify(Echo.Steps<=0,TEXT("second step"),0);
+    ResetNight();Clear();Shift=FShift();Shift.Day=2;Shift.Clues.Add(TEXT("2"));
+    Go(FVector(1300,-408,410));
+    for(int N=0;N<32;++N)TickResidentVisuals(.1f);
+    Verify(Life.Walking && Life.Along>1,TEXT("kitchen routine"),2);
+    const float WasAlong=Life.Along;Go(FVector(1190+WasAlong,-684,410));TickResidentVisuals(.1f);
+    Verify(!Life.Walking && Life.Along==WasAlong,TEXT("yields to player"),2);
+    auto LookAt=[&](FVector Target){Player->Camera->SetWorldRotation((Target-Player->Camera->GetComponentLocation()).Rotation());};
+    Go(FVector(2730,-620,410));LookAt(FVector(2585,-620,477));
+    TickDailyLife(.1f);Verify(Basin && Life.Floor==1 && Life.Stare==0,TEXT("basin before call"),2);
+    Shift.Clues.Add(TEXT("case_03_call"));for(int N=0;N<29;++N)TickDailyLife(.1f);
+    Verify(Shift.Has(TEXT("basin_echo")),TEXT("basin echo"),2);
+    Go(FVector(2100,14,1050));LookAt(FVector(1970,-300,995));TickDailyLife(.1f);
+    Verify(LaundryFigure && LaundryFigure->IsHidden(),TEXT("empty clothesline"),2);
+    Shift.Clues.Add(TEXT("pipe"));for(int N=0;N<5;++N)TickDailyLife(.1f);
+    Verify(LaundryFigure && !LaundryFigure->IsHidden(),TEXT("laundry glimpse"),2);
+    Player->Camera->SetWorldRotation(FRotator::ZeroRotator);TickDailyLife(.1f);
+    Verify(LaundryFigure && LaundryFigure->IsHidden() && Shift.Has(TEXT("linen_feet")),TEXT("glimpse gone"),2);
+    // Sample the actual figure inside the camera frustum and trace the chest to
+    // check corridor partitions and office fixtures even on the no-render test runner.
+    auto CheckFrame=[&](int Channel){
+        auto* A=NightEvent.Figure.Get();
+        Verify(A && CCTVCameras.IsValidIndex(Channel),TEXT("figure camera"),Channel);
+        if(!A || !CCTVCameras.IsValidIndex(Channel))return;
+        auto* Camera=CCTVCameras[Channel];
+        Verify(FMath::IsNearlyEqual(A->GetActorLocation().Z,Channel==5?640.:0.,.1),TEXT("feet on monitored floor"),Channel);
+        const FVector Chest=A->GetActorLocation()+FVector(0,0,125);
+        const FVector Local=Camera->GetComponentTransform().InverseTransformPosition(Chest);
+        const float Half=Local.X*FMath::Tan(FMath::DegreesToRadians(Camera->FOVAngle*.5f));
+        FCollisionQueryParams Q;Q.bTraceComplex=true;Q.AddIgnoredActor(Player);
+        FHitResult Hit;
+        const bool Blocked=GetWorld()->LineTraceSingleByChannel(Hit,Camera->GetComponentLocation(),Chest,ECC_Visibility,Q);
+        auto* Block=Cast<ANRProp>(Hit.GetActor());
+        UE_LOG(LogTemp,Display,TEXT("NR_ECHO_CAM %d cm=%s camera=%s blocked=%s"),Channel+1,*Chest.ToString(),*Local.ToString(),Block?*Block->Id:*GetNameSafe(Hit.GetActor()));
+        Verify(Local.X>0 && FMath::Abs(Local.Y)<Half && FMath::Abs(Local.Z)<Half*9/16,TEXT("inside camera frame"),Channel);
+        Verify(!Blocked,TEXT("camera unobstructed"),Channel);
+    };
+    // Day 3: no evidence merely for opening CCTV. Exercise both branches and retries.
+    for(int Mode=0;Mode<2;++Mode)
+    {
+        ResetNight();Clear();Shift=FShift();Shift.Day=3;Finale=FFinaleState();
+        auto Act=[&](const TCHAR* Key){auto* P=Find(Key);Verify(P!=nullptr,Key,Mode);if(P)Use(P);};
+        auto Wait=[&](int Frames){for(int N=0;N<Frames;++N)TickEvent(.05f);};
+        Act(TEXT("phone"));Clear();Act(TEXT("cctv"));SelectCCTV(0);Wait(20);
+        Verify(CCTVView && !Shift.Has(TEXT("overlap")) && !NightEvent.Kind,TEXT("office alone grants no evidence"),Mode);
+        SelectCCTV(5);Wait(21);
+        Verify(NightEvent.Kind==7 && NightEvent.Figure.IsValid(),TEXT("hall figure"),Mode);
+        CheckFrame(5);auto FirstFigure=NightEvent.Figure;
+        const float Before=NightEvent.Time;Paused=true;Wait(10);Paused=false;
+        Verify(Before==NightEvent.Time,TEXT("pause freezes incident"),Mode);
+        ReplayIndex=0;Wait(2);LiveCCTV();
+        Verify(!FirstFigure.IsValid() && !Shift.Has(TEXT("cam06_return")),TEXT("replay clears unfinished shot"),Mode);
+        Wait(69);CheckFrame(5);Wait(66);CheckFrame(5);Wait(18);
+        Verify(Shift.Has(TEXT("cam06_return")) && !Shift.Has(TEXT("overlap")) && !NightEvent.Figure.IsValid(),TEXT("hall alone incomplete"),Mode);
+        if(Mode==0)
+        {
+            SelectCCTV(0);Wait(26);CheckFrame(0);Wait(38);CheckFrame(0);Wait(16);
+            Verify(Shift.Has(TEXT("overlap")) && !NightEvent.Figure.IsValid() && !Threat,TEXT("matched both feeds"),Mode);
+            const FString Journal=Shift.Notes;
+            Wait(100);Verify(Journal==Shift.Notes,TEXT("no duplicate entry"),Mode);
+            Escape();Act(TEXT("roster"));Verify(!FinaleConfirm,TEXT("still needs real witnesses"),Mode);Clear();
+        }
+        else
+        {
+            Escape();Act(TEXT("cctv_power"));Clear();Act(TEXT("cctv_power"));Clear();
+            Act(TEXT("cctv"));SelectCCTV(0);Wait(100);
+            Verify(Shift.Has(TEXT("return_cut")) && !Shift.Has(TEXT("overlap")) && !NightEvent.Figure.IsValid(),TEXT("power erases anomaly"),Mode);
+            Escape();Act(TEXT("door_301"));Clear();Act(TEXT("final_note"));Clear();
+            Verify(Shift.Has(TEXT("301")) && Shift.Has(TEXT("note")),TEXT("physical backup"),Mode);
+        }
+        Act(TEXT("door_105"));Clear();Act(TEXT("final_port"));Clear();Act(TEXT("roster"));
+        Verify(FinaleConfirm==3,TEXT("both routes can submit"),Mode);
+        Escape();
     }
     UE_LOG(LogTemp,Display,TEXT("NR_EVENTS_COMPLETE failures=%d"),Failures);
     FPlatformMisc::RequestExitWithStatus(false,Failures?1:0);

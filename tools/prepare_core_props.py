@@ -111,9 +111,9 @@ for source in sorted((BASE/'models').glob('*/source.glb')):
  meshes=[o for o in bpy.context.scene.objects if o.type=='MESH'];obj=join(meshes,'SM_CP_'+label)
  activate(obj);bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
  obj.rotation_mode='XYZ'
- if id=='B01':
+ if id in ('B01','I01'):
   # glTF duplicates vertices at UV seams. Decimating those disconnected islands
-  # independently tore the door into triangles; weld geometry before reduction.
+  # independently tore holes in the door and flashlight; weld geometry before reduction.
   # UV coordinates remain per-face-loop, so the original texture seams survive.
   bm=bmesh.new();bm.from_mesh(obj.data)
   bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.00001)
@@ -186,6 +186,18 @@ for source in sorted((BASE/'models').glob('*/source.glb')):
   bm=bmesh.new();bm.from_mesh(obj.data)
   print('DOOR_TOPOLOGY',len(bm.verts),'boundary_edges',sum(e.is_boundary for e in bm.edges),flush=True)
   bm.free()
+ if id=='I01':
+  # Check the final surface after decimation and mirroring, before writing FBX.
+  bm=bmesh.new();bm.from_mesh(obj.data)
+  bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+  defects=sum(not e.is_contiguous for e in bm.edges)
+  volume=bm.calc_volume(signed=True)
+  print('FLASH_TOPOLOGY',len(bm.faces),defects,volume,flush=True)
+  if defects or volume<=0:
+   raise RuntimeError('Flashlight surface has torn or reversed faces; refusing to export')
+  bm.to_mesh(obj.data);bm.free();obj.data.update()
+  activate(obj)
+  if obj.data.has_custom_normals:bpy.ops.mesh.customdata_custom_splitnormals_clear()
  for p in parts:export(p,p.name,id)
  bpy.ops.wm.save_as_mainfile(filepath=str(source.parent/'prepared.blend'))
  render(parts,source.parent/'prepared-preview.png')

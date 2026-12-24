@@ -23,6 +23,7 @@ void ANRGameMode::SetupComplaintLog()
         PC->InputComponent->BindKey(EKeys::Two,IE_Pressed,this,&ANRGameMode::SelectComplaintKey);
         PC->InputComponent->BindKey(EKeys::Three,IE_Pressed,this,&ANRGameMode::SelectComplaintKey);
         PC->InputComponent->BindKey(EKeys::Four,IE_Pressed,this,&ANRGameMode::SelectComplaintKey);
+        PC->InputComponent->BindKey(EKeys::Five,IE_Pressed,this,&ANRGameMode::SelectComplaintKey);
     }
 }
 
@@ -153,6 +154,9 @@ FString ANRGameMode::ComplaintLogText(bool Choices) const
 
 void ANRGameMode::SelectComplaint(int32 Choice)
 {
+    if(RulesView)return;
+    if(ComplaintView && !ReadRules && !ComplaintPlanning && ComplaintLog.Rows.IsValidIndex(ComplaintEditing)
+        && ComplaintLog.Rows[ComplaintEditing].Source==TEXT("first_call")){SelectComplaintKey(EKeys::Five);return;}
     if(ComplaintView && ComplaintPlanning && !Paused && !Dead && !Finished) { SelectInvestigationPlan(Choice+1); return; }
     if(!ComplaintView || Page.IsEmpty() || Paused || Dead || Finished || ComplaintWriting!=INDEX_NONE || !ComplaintLog.Rows.IsValidIndex(ComplaintEditing)) return;
     auto& Row=ComplaintLog.Rows[ComplaintEditing];
@@ -172,6 +176,13 @@ void ANRGameMode::SelectComplaint(int32 Choice)
 
 void ANRGameMode::SelectComplaintKey(FKey Key)
 {
+    if(!ComplaintView || Paused || Dead || Finished || ComplaintWriting!=INDEX_NONE)return;
+    if(RulesView){if(Key==EKeys::Five)Escape();return;}
+    if(Key==EKeys::Five){
+        ReadRules=true;
+        ShowDocument(TEXT("rules"));
+        return;
+    }
     if(Key==EKeys::Four) {
         if(ComplaintView && !Paused && !Dead && !Finished && !RoundFiled && FirstComplaintWritten() && Evidence.Contains(TEXT("manager_call")) && ComplaintWriting==INDEX_NONE) {ComplaintPlanning=true;Page=ComplaintLogText(true);if(DocumentScroll)DocumentScroll->ScrollToEnd();}
         return;
@@ -201,6 +212,7 @@ void ANRGameMode::TickComplaintLog(float Delta)
         ComplaintWriting=INDEX_NONE;
         if(ComplaintPen) { ComplaintPen->Stop(); ComplaintPen=nullptr; }
         if(Row.Source==TEXT("first_call")) {
+            if(!Row.Room.StartsWith(TEXT("203호"))) Evidence.Add(TEXT("receipt_recheck"));
             for(auto* P:Props) if(P->Id==TEXT("door_office")) P->SetDoor(true);
             ComplaintPlanning=Evidence.Contains(TEXT("manager_call")) && ComplaintLog.Plan==0;
         }
@@ -235,6 +247,7 @@ FString ANRGameMode::ComplaintReportText(const FString& Template) const
         Rows+=Row.Time+TEXT(" 접수. ")+Row.Room+TEXT(" — ")+Row.Content+(NRMechanics::NeedsEuro(Row.Content.IsEmpty()?0:Row.Content[Row.Content.Len()-1])?TEXT("으로"):TEXT("로"))+TEXT(" 장부에 기록했다.\n");
     if(Rows.IsEmpty()) Rows=TEXT("기입한 민원 없음.\n");
     FString Findings=TEXT("조사 방침: ")+InvestigationPlanName()+TEXT("\n");
+    if(Evidence.Contains(TEXT("receipt_recheck")))Findings+=TEXT("발신지 대조 필요 · 203호 재확인 대상.\n");
     if(Evidence.Contains(TEXT("resident_105")))Findings+=TEXT("105호: 문밖 진술 청취.\n");
     if(Evidence.Contains(TEXT("resident_203")) || Evidence.Contains(TEXT("resident_203_safe")))Findings+=TEXT("203호: 두 번째 문밖 진술 청취.\n");
     if(Evidence.Contains(TEXT("log_recording_reviewed")))Findings+=TEXT("CCTV: 2층 녹화 화면을 직접 되감아 확인.\n");
@@ -261,5 +274,6 @@ bool ANRGameMode::InvestigationPlanComplete() const
     if(ComplaintLog.Plan<1 || ComplaintLog.Plan>3) return false;
     const bool Witness=Evidence.Contains(TEXT("resident_105")) && (Evidence.Contains(TEXT("resident_203")) || Evidence.Contains(TEXT("resident_203_safe")));
     const bool Technical=Evidence.Contains(TEXT("sealed_panel")) && Evidence.Contains(TEXT("log_recording_reviewed"));
+    if(Evidence.Contains(TEXT("receipt_recheck")) && !Evidence.Contains(TEXT("resident_203")) && !Evidence.Contains(TEXT("resident_203_safe")))return false;
     return (ComplaintLog.Plan==2 || Witness) && (ComplaintLog.Plan==1 || Technical);
 }
